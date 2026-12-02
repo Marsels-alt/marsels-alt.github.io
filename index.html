@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-DjIU4rKV22NJR1om5X81gfClbO1cQamwGkw38HZ+mlE=' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' blob: data: https://crsvvpklbpfdxndksogi.supabase.co https://cdn.jsdelivr.net https://huggingface.co https://*.huggingface.co https://*.hf.co https://world.openfoodfacts.org https://fastly.jsdelivr.net; font-src 'self' data:; media-src 'self' blob:; manifest-src 'self' data:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-hzg1Kqo6Hlee1Z5vYpIHigGapvIMrG7mnHoEJc+7VLQ=' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' blob: data: https://crsvvpklbpfdxndksogi.supabase.co https://cdn.jsdelivr.net https://huggingface.co https://*.huggingface.co https://*.hf.co https://world.openfoodfacts.org https://fastly.jsdelivr.net; font-src 'self' data:; media-src 'self' blob:; manifest-src 'self' data:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Today — Calora</title>
 <meta name="description" content="Snap a photo or describe your meal and Calora estimates its calories, protein, carbs and fat.">
@@ -65,6 +65,7 @@ h3{font-size:19px;margin:0 0 4px;font-weight:800}
 .lead{color:var(--ink2);margin:6px 2px 16px;font-size:16px}
 .sub{color:var(--ink2);font-size:15px;font-weight:500}
 .note{font-size:13px;color:var(--ink2);margin:10px 4px;font-weight:500}
+.co{text-align:center;font-size:12px;line-height:1.6;margin:8px 0 0}.co a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 .card{background:var(--card);border-radius:var(--r);padding:20px;box-shadow:inset 0 1px 0 var(--hi),0 0 0 1px var(--edge),0 18px 38px -22px var(--sh)}
 .glass{background:var(--glass);backdrop-filter:blur(22px) saturate(190%);-webkit-backdrop-filter:blur(22px) saturate(190%);box-shadow:inset 0 1px 0 var(--hi),inset 0 0 0 1px var(--edge),0 16px 40px -16px var(--sh)}
 .bub{transition:transform .35s var(--out)}
@@ -330,10 +331,10 @@ main{container-type:inline-size}
 <template id="privacy-page"><main class="pp">
 <a class="brand" href="./" style="text-decoration:none;color:inherit"><svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><rect x="1" y="1" width="62" height="62" rx="16" fill="#F4F0E9"/><g fill="#141414" transform="translate(4.5 0) skewX(-7)"><rect x="17" y="34" width="8" height="15" rx="4"/><rect x="28.5" y="25" width="8" height="24" rx="4"/><rect x="40" y="15" width="8" height="34" rx="4"/></g></svg>Calora</a>
 <h1>Privacy Policy</h1>
-<p class="sub">Last updated 25 November 2026</p>
+<p class="sub">Last updated 2 December 2026</p>
 <div class="card">
 <h2>Who we are</h2>
-<p>Calora is a calorie and macro tracker run by the Calora team in Latvia (European Union). We are responsible for your data (the "controller" under the GDPR). Questions? Email <a href="mailto:calora.scan@gmail.com">calora.scan@gmail.com</a>.</p>
+<p>Calora is a calorie and macro tracker run by SIA "Fitsypro" (registration No. 40203120888, VAT No. LV40203120888), Alberta iela 1-17, Rīga, Latvia, in the European Union. We are responsible for your data (the "controller" under the GDPR). Questions? Email <a href="mailto:calora.scan@gmail.com">calora.scan@gmail.com</a>.</p>
 
 <h2>What we collect</h2>
 <ul>
@@ -367,6 +368,9 @@ main{container-type:inline-size}
 <h2>Photos</h2>
 <p>When you log a scanned meal, a small thumbnail is saved with that day's log: on your device and, if you have an account, in your private account. Your photos are never put in public storage. (Images in our own news posts are public, because everyone can see them anyway.) Deleting the food, erasing your data or deleting your account removes the thumbnail.</p>
 
+<h2>If you buy something</h2>
+<p>When you pay for a paid feature, we process your name (or company name and VAT number for business purchases), email address, billing address and country. We use them to deliver what you bought, send your receipt and invoice, and keep the accounting records Latvian law requires (GDPR Article 6(1)(b) and (c)). We never see or store your card details: payments are handled by Stripe Payments Europe, Limited (1 Grand Canal Street Lower, Grand Canal Dock, Dublin, Ireland), which meets the PCI-DSS card security standard.</p>
+
 <h2>Where your data is stored</h2>
 <p>With an account, your data is stored by Supabase in a data centre in the European Union. Row-level security means only you can read or change your data. Without an account, your data stays only in your browser on that device.</p>
 
@@ -377,15 +381,16 @@ main{container-type:inline-size}
 <li><b>GitHub Inc.</b>: hosts this website (GitHub Pages).</li>
 <li><b>jsDelivr</b> and <b>Hugging Face</b>: deliver the app's code libraries and, when you download it, the built-in AI model.</li>
 <li><b>Groq, Inc.</b> or <b>Anthropic PBC</b>: only when we use AI to help draft a reply to a support message.</li>
+<li><b>Stripe Payments Europe, Limited</b>: only if you buy something, to take the payment and send your receipt.</li>
 </ul>
 <p>Like any website, these services can see your IP address and basic browser details when your browser connects to them. Some are US companies. Where data leaves the EU, it's protected by the safeguards the GDPR requires, such as the EU's Standard Contractual Clauses.</p>
-<p>The Calora team can see a list of accounts (name, email address, sign-in method, sign-up date and last sign-in), simple activity counts (how many days you've logged food and when you last used the app, never what you ate), and the support messages you send us. We use this to run, improve and protect the service. We don't look at your food logs, weight or other health information.</p>
+<p>Our team can see a list of accounts (name, email address, sign-in method, sign-up date and last sign-in), simple activity counts (how many days you've logged food and when you last used the app, never what you ate), and the support messages you send us. We use this to run, improve and protect the service. We don't look at your food logs, weight or other health information.</p>
 
 <h2>Cookies and storage on your device</h2>
 <p>Calora doesn't use cookies. It uses your browser's local storage to keep you signed in, save your data on the device, let you keep using your account offline, and keep the built-in AI model after you download it. These are all strictly necessary for features you ask for, so no cookie banner is needed. There's no advertising or analytics storage.</p>
 
 <h2>How long we keep it</h2>
-<p>Until you delete it. Deleting food, erasing your data or deleting your account removes it from our database straight away; deleting your account also deletes your support messages. Supabase may keep copies in its backups for a short time before they're overwritten.</p>
+<p>Until you delete it. Deleting food, erasing your data or deleting your account removes it from our database straight away; deleting your account also deletes your support messages. Supabase may keep copies in its backups for a short time before they're overwritten. Records of purchases (invoices and payment details, never card numbers) are kept for 5 years, as the Latvian Accounting Law requires, even if you delete your account.</p>
 
 <h2>Your rights</h2>
 <ul>
@@ -404,15 +409,16 @@ main{container-type:inline-size}
 <h2>Changes</h2>
 <p>If this policy changes, we'll update this page and the date at the top, and tell you in the app if the change is important.</p>
 </div>
-<p style="margin-top:24px"><a href="?terms">Terms of Service</a> · <a href="./">Back to Calora</a></p>
+<p style="margin-top:24px"><a href="?terms">Terms of Service</a> · <a href="?refunds">Refunds and withdrawal</a> · <a href="./">Back to Calora</a></p>
+<p class="sub" style="margin-top:8px">SIA "Fitsypro" · Reg.&nbsp;No.&nbsp;40203120888 · VAT&nbsp;No.&nbsp;LV40203120888 · Alberta iela 1-17, Rīga, Latvia · <a href="mailto:calora.scan@gmail.com">calora.scan@gmail.com</a></p>
 </main></template>
 <template id="terms-page"><main class="pp">
 <a class="brand" href="./" style="text-decoration:none;color:inherit"><svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><rect x="1" y="1" width="62" height="62" rx="16" fill="#F4F0E9"/><g fill="#141414" transform="translate(4.5 0) skewX(-7)"><rect x="17" y="34" width="8" height="15" rx="4"/><rect x="28.5" y="25" width="8" height="24" rx="4"/><rect x="40" y="15" width="8" height="34" rx="4"/></g></svg>Calora</a>
 <h1>Terms of Service</h1>
-<p class="sub">Last updated 25 November 2026</p>
+<p class="sub">Last updated 2 December 2026</p>
 <div class="card">
 <h2>About these terms</h2>
-<p>These terms are an agreement between you and the Calora team, Latvia (European Union), contact <a href="mailto:calora.scan@gmail.com">calora.scan@gmail.com</a>. By using Calora you agree to them and to our <a href="?privacy">Privacy Policy</a>.</p>
+<p>These terms are an agreement between you and SIA "Fitsypro" (registration No. 40203120888, VAT No. LV40203120888), Alberta iela 1-17, Rīga, Latvia, contact <a href="mailto:calora.scan@gmail.com">calora.scan@gmail.com</a>. By using Calora you agree to them and to our <a href="?privacy">Privacy Policy</a>.</p>
 
 <h2>Who can use Calora</h2>
 <p>You must be 13 or older. If you're under 18, use Calora together with a parent or guardian, and talk to a doctor before trying to lose weight. For under-18s and anyone underweight, Calora sets goals to keep your weight steady instead of losing weight.</p>
@@ -435,16 +441,27 @@ main{container-type:inline-size}
 </ul>
 
 <h2>Price, payments and refunds</h2>
-<p>Calora is free. There are no hidden fees or trials, and we never charge you without your clear agreement. If we add paid features, we'll show the price, what's included and the refund and cancellation terms before you pay. Cancelling will be as easy as signing up, and your legal rights as a consumer will always apply.</p>
+<ul>
+<li>Calora's main features are free. Some features may be paid. Before you pay, we show the price, what's included and how to cancel. There are no hidden fees, and we never charge you without your clear agreement.</li>
+<li>Prices are set in euros (EUR) and include Latvian VAT (21%) where it applies. At checkout, Stripe may show the price converted to your own currency.</li>
+<li>Payments are made online through Stripe (cards, Apple Pay, Google Pay). Our contract starts when we receive confirmation that your payment went through.</li>
+<li>What you buy is delivered electronically: it's switched on in your Calora account right after payment, and at the latest within 24 hours.</li>
+<li><b>Free trials:</b> if a plan starts with a free trial, we show how long it lasts and the price after it before you start. Cancel before the trial ends and you won't be charged. If you don't cancel, the subscription starts when the trial ends and renews automatically until you cancel.</li>
+<li>If you have a subscription, you can cancel at any time, as easily as you signed up, and it won't renew after that.</li>
+<li>Your right to withdraw and how refunds work are explained in <a href="?refunds">Refunds and withdrawal</a>. Your legal rights as a consumer always apply.</li>
+</ul>
 
 <h2>Your data and our app</h2>
-<p>Your data belongs to you. You let us store and process it only to run Calora for you. Calora's name, logo, design and code belong to the Calora team.</p>
+<p>Your data belongs to you. You let us store and process it only to run Calora for you. Calora's name, logo, design and code belong to SIA "Fitsypro". You may use Calora for your own personal use, but not copy, resell or publish it.</p>
 
 <h2>Availability</h2>
 <p>We work to keep Calora running well, but it's provided as it is, and features may change. If we ever shut Calora down, we'll tell you in advance so you can delete your data.</p>
 
 <h2>Liability</h2>
-<p>To the extent the law allows, the Calora team isn't liable for indirect losses, or for decisions you make based on Calora's estimates. Nothing in these terms limits liability that can't legally be limited, or your rights as a consumer.</p>
+<p>To the extent the law allows, SIA "Fitsypro" isn't liable for indirect losses, or for decisions you make based on Calora's estimates. Nothing in these terms limits liability that can't legally be limited, or your rights as a consumer.</p>
+
+<h2>Problems and disputes</h2>
+<p>If something goes wrong, email <a href="mailto:calora.scan@gmail.com">calora.scan@gmail.com</a> first and we'll try to sort it out. If we can't agree, you can contact Latvia's Consumer Rights Protection Centre (<a href="https://www.ptac.gov.lv/en">ptac.gov.lv</a>) or go to court.</p>
 
 <h2>Law</h2>
 <p>These terms are governed by the law of Latvia. If you live in another EU country, you keep the consumer protection of your country's law and can go to court there.</p>
@@ -452,7 +469,37 @@ main{container-type:inline-size}
 <h2>Changes</h2>
 <p>If we change these terms, we'll update this page and the date at the top, and tell you in the app if the change is important.</p>
 </div>
-<p style="margin-top:24px"><a href="?privacy">Privacy Policy</a> · <a href="./">Back to Calora</a></p>
+<p style="margin-top:24px"><a href="?privacy">Privacy Policy</a> · <a href="?refunds">Refunds and withdrawal</a> · <a href="./">Back to Calora</a></p>
+<p class="sub" style="margin-top:8px">SIA "Fitsypro" · Reg.&nbsp;No.&nbsp;40203120888 · VAT&nbsp;No.&nbsp;LV40203120888 · Alberta iela 1-17, Rīga, Latvia · <a href="mailto:calora.scan@gmail.com">calora.scan@gmail.com</a></p>
+</main></template>
+<template id="refunds-page"><main class="pp">
+<a class="brand" href="./" style="text-decoration:none;color:inherit"><svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><rect x="1" y="1" width="62" height="62" rx="16" fill="#F4F0E9"/><g fill="#141414" transform="translate(4.5 0) skewX(-7)"><rect x="17" y="34" width="8" height="15" rx="4"/><rect x="28.5" y="25" width="8" height="24" rx="4"/><rect x="40" y="15" width="8" height="34" rx="4"/></g></svg>Calora</a>
+<h1>Refunds and withdrawal</h1>
+<p class="sub">Last updated 2 December 2026</p>
+<div class="card">
+<h2>Who sells to you</h2>
+<p>Paid features in Calora are sold by SIA "Fitsypro" (registration No. 40203120888, VAT No. LV40203120888), Alberta iela 1-17, Rīga, Latvia, contact <a href="mailto:calora.scan@gmail.com">calora.scan@gmail.com</a>.</p>
+
+<h2>Your 14-day right to withdraw</h2>
+<p>Under Latvian consumer law (Cabinet of Ministers Regulation No. 255 on distance contracts), you can withdraw from a purchase within 14 days, without giving a reason. To withdraw, email us within those 14 days and say what you bought.</p>
+
+<h2>When you ask us to start straight away</h2>
+<ul>
+<li><b>One-off digital content:</b> if you ask us to deliver it immediately and confirm at checkout that you understand you then lose the right to withdraw, you can't withdraw once delivery has started.</li>
+<li><b>Subscriptions:</b> if you ask us to start immediately and then withdraw within the 14 days, we refund what you paid minus the part for the days you already used.</li>
+</ul>
+
+<h2>If something doesn't work</h2>
+<p>If something you paid for doesn't work or isn't as described, email us with your order number and what's wrong. We'll fix it, or refund you in full to the same card or account you paid with, within 5 business days of agreeing the refund. This doesn't limit your legal rights as a consumer.</p>
+
+<h2>How refunds are paid</h2>
+<p>Refunds go back to the card or account you paid with, through Stripe. Depending on your bank, it can take a few more days to show up.</p>
+
+<h2>Cancelling a subscription</h2>
+<p>You can cancel a subscription at any time, as easily as you signed up, and it won't renew after that.</p>
+</div>
+<p style="margin-top:24px"><a href="?terms">Terms of Service</a> · <a href="?privacy">Privacy Policy</a> · <a href="./">Back to Calora</a></p>
+<p class="sub" style="margin-top:8px">SIA "Fitsypro" · Reg.&nbsp;No.&nbsp;40203120888 · VAT&nbsp;No.&nbsp;LV40203120888 · Alberta iela 1-17, Rīga, Latvia · <a href="mailto:calora.scan@gmail.com">calora.scan@gmail.com</a></p>
 </main></template>
 <main id="app"></main>
 <button id="fab" class="fab bub away" hidden data-log="describe" data-fab><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Log food</button>
@@ -460,8 +507,8 @@ main{container-type:inline-size}
 <dialog id="sheet" aria-labelledby="shtitle"><input type="file" id="file" accept="image/*" hidden><input type="file" id="barfile" accept="image/*" capture="environment" hidden><input type="file" id="labelfile" accept="image/*" hidden><input type="file" id="prodfile" accept="image/*" capture="environment" hidden><div class="sh" id="sh" tabindex="-1" autofocus></div></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 <script>
-const LEGAL=location.search.match(/[?&](privacy|terms)\b/)?.[1];
-if(LEGAL){document.body.replaceChildren(document.getElementById(LEGAL+'-page').content.cloneNode(true));document.title=(LEGAL==='terms'?'Terms of Service':'Privacy Policy')+' — Calora'}else{
+const LEGAL=location.search.match(/[?&](privacy|terms|refunds)\b/)?.[1];
+if(LEGAL){document.body.replaceChildren(document.getElementById(LEGAL+'-page').content.cloneNode(true));document.title=({terms:'Terms of Service',privacy:'Privacy Policy',refunds:'Refunds and withdrawal'})[LEGAL]+' — Calora'}else{
 // ================= Calora account settings =================
 // Paste the two PUBLIC values from Supabase → Project Settings → API Keys (see SETUP.md, step 2).
 // The publishable key is meant to live in the app: the database's Row Level Security decides what it can reach.
@@ -471,6 +518,7 @@ const CALORA_CONFIG={
  supabaseKey:'sb_publishable_nRz5LF9brdDEAa-TgdPV0Q_nfmd9NJn', // publishable key: safe in the app; the secret key never goes here
  appleSignIn:false,   // set to true only after Sign in with Apple is set up in Apple Developer and Supabase (SETUP.md, step 6)
  googleSignIn:true,
+ stripe:{monthly:'',yearly:''}, // Stripe Payment Link URLs (https://buy.stripe.com/...); empty = the free-trial button stays off
 };
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1011,7 +1059,7 @@ profile(){const p=S.profile,g=S.goals,ch=(f,v,l)=>`<button class="chip bub" data
  if(premiumOn()&&sb&&USER&&!USER.offline&&WAIT===null){WAIT=undefined;loadWait()}
  return top()+`<h1>Profile</h1>${acctCard()}
  <h2>You</h2><div class="card rows">${row('body',body)}${row('goals',`${fmt(g.kcal)} kcal · ${g.p} g protein`)}${row('allergies',esc(allergyNames().join(', '))||'None')}${diaryOn()?row('memory',S.favs.length||S.meals.length?`${n(S.favs.length,'favourite')} · ${n(S.meals.length,'saved meal')}`:'Nothing saved yet'):''}</div>
- <h2>App</h2><div class="card rows">${row('look',`${TH[S.theme]||'Automatic'} · ${TS[S.size||'m']} text`)}${row('ai',AI?'Using Claude':S.devReady?'Ready on this device':'Not downloaded')}${row('reminders',S.rem?`Meals at ${S.rem.b}, ${S.rem.l} and ${S.rem.d}${S.rem.water?' · water':''}`:'Meals and water, in your calendar')}<button class="bub" data-act="home"><span class="rt"><span>Add to Home Screen</span><span class="sub">Open Calora like an app</span></span>${CHEV}</button>${premiumOn()?row('premium',WAIT?'On the waitlist':'Join the waitlist'):''}</div>
+ <h2>App</h2><div class="card rows">${row('look',`${TH[S.theme]||'Automatic'} · ${TS[S.size||'m']} text`)}${row('ai',AI?'Using Claude':S.devReady?'Ready on this device':'Not downloaded')}${row('reminders',S.rem?`Meals at ${S.rem.b}, ${S.rem.l} and ${S.rem.d}${S.rem.water?' · water':''}`:'Meals and water, in your calendar')}<button class="bub" data-act="home"><span class="rt"><span>Add to Home Screen</span><span class="sub">Open Calora like an app</span></span>${CHEV}</button>${premiumOn()?row('premium',payLink(PLAN)?`${TRIAL}-day free trial`:WAIT?'On the waitlist':'Join the waitlist'):''}</div>
  ${helpRows()}${legalRows()}${acctRows()}`},
 };
 
@@ -1116,7 +1164,8 @@ function authView(){const thm=`<div class="top" style="justify-content:flex-end"
  else body=`${hero(1)}<ul class="perks">${[['cam','Snap a photo','Estimate calories and macros'],['warn','Allergy alerts','Flags foods that may contain your allergens'],['cal','Your month at a glance','Streaks, goals and progress']].map(([i,a,b])=>`<li><span class="ic">${I(i)}</span><span><b>${a}</b><span class="sub">${b}</span></span></li>`).join('')}</ul>${fileWarn}${msg}
   ${SB_ON?`<div class="stack" style="gap:10px">${CALORA_CONFIG.appleSignIn?`<button class="btn sso apple bub" data-auth="apple" ${dis}>${busy==='apple'?spin+'Opening Apple…':'Continue with Apple'}</button>`:''}${CALORA_CONFIG.googleSignIn?`<button class="btn sso google bub" data-auth="google" ${dis}>${busy==='google'?spin+'Opening Google…':'Continue with Google'}</button>`:''}<button class="btn pri bub" data-auth="signup" ${dis}>Create account</button><button class="btn sec bub" data-auth="signin" ${dis}>I already have an account</button><button class="link" data-auth="guest" style="justify-self:center;min-height:44px;padding:0 14px" ${dis}>Continue without an account</button></div>`
   :`<div class="card stack"><b>Accounts aren't connected yet</b><p class="sub" style="margin:0">This copy of Calora isn't linked to its account service, so sign-in is off. You can still use Calora, and your data stays on this device.</p><button class="btn pri bub" data-auth="guest">Continue without an account</button></div>`}
-  <p class="note" style="text-align:center;margin:0">${SB_ON?'Only you can see your data.':'Your data stays private on this device.'} By continuing, you agree to the <a href="?terms" class="link" style="font-weight:800">Terms</a> and <a href="?privacy" class="link" style="font-weight:800">Privacy Policy</a>.</p>`;
+  <p class="note" style="text-align:center;margin:0">${SB_ON?'Only you can see your data.':'Your data stays private on this device.'} By continuing, you agree to the <a href="?terms" class="link" style="font-weight:800">Terms</a> and <a href="?privacy" class="link" style="font-weight:800">Privacy Policy</a>.</p>
+  <footer class="note co"><a href="?terms">Terms</a> · <a href="?privacy">Privacy</a> · <a href="?refunds">Refunds</a><br>SIA "Fitsypro" · Reg.&nbsp;No.&nbsp;40203120888 · VAT&nbsp;No.&nbsp;LV40203120888<br>Alberta iela 1-17, Rīga, Latvia · <a href="mailto:calora.scan@gmail.com">calora.scan@gmail.com</a></footer>`;
  return thm+`<div class="signin">${body}</div>`}
 
 const pwOk=p=>p.length>=8&&/[a-z]/i.test(p)&&/\d/.test(p);
@@ -1172,7 +1221,7 @@ async function changePassword(){const f=A.f,pw=f.pw||'';A.err='';
 const acctCard=()=>USER?`<div class="card acct" style="margin-top:18px"><span class="avatar" aria-hidden="true">${esc((USER.name||USER.email).split(/[\s@.]+/).filter(Boolean).map(w=>w[0]).slice(0,2).join('').toUpperCase())}</span><div><b style="display:block;overflow:hidden;text-overflow:ellipsis">${esc(USER.name||'Your account')}</b><span class="sub" style="display:block;overflow:hidden;text-overflow:ellipsis">${esc(USER.email)}${USER.provider!=='email'?` · ${USER.provider==='apple'?'Apple':'Google'}`:''}</span><span class="sub" id="syncstate" role="status" style="display:block;font-size:13px">${SYNC_TXT[sync]}</span>${isOwner()?'<span class="utag" style="background:var(--acc-bg);color:var(--acc)">Owner · everything is free for you</span>':''}</div></div>${isOwner()?'<div class="card rows" style="margin-top:var(--gap)"><a class="bub" href="/admin" target="_blank" rel="noopener">Admin panel<span class="chev" aria-hidden="true">'+I('out',2.4)+'</span></a></div>':''}`
  :`<div class="card acct" style="margin-top:18px"><span class="avatar" aria-hidden="true">${I('user')}</span><div><b style="display:block">Not signed in</b><span class="sub">Your data is saved only on this device.</span></div>${SB_ON?'<button class="btn pri bub" data-auth="login" style="width:auto;min-height:44px;padding:0 18px;font-size:15px">Sign in</button>':''}</div>`;
 const helpRows=()=>`<h2>Updates & help</h2><div class="card rows">${APPCFG.news_enabled!==false?`<button data-act="newslist">News & updates${NEWS.length?`<span class="sub">${NEWS.length}</span>`:CHEV}</button>`:''}<button data-act="support">Help & support${(TIX||[]).some(newReply)?'<span class="utag" style="background:var(--acc-bg);color:var(--acc)">New reply</span>':CHEV}</button></div>`;
-const legalRows=()=>`<h2>About</h2><div class="card rows"><a href="?terms">Terms of Service${CHEV}</a><a href="?privacy">Privacy Policy${CHEV}</a><a href="mailto:calora.scan@gmail.com">Contact us<span class="sub">Email</span></a></div><p class="note">Calora is run by the Calora team in Latvia. Its numbers are estimates, not medical advice.</p>`;
+const legalRows=()=>`<h2>About</h2><div class="card rows"><a href="?terms">Terms of Service${CHEV}</a><a href="?privacy">Privacy Policy${CHEV}</a><a href="?refunds">Refunds and withdrawal${CHEV}</a><a href="mailto:calora.scan@gmail.com">Contact us<span class="sub">Email</span></a></div><p class="note">Calora is run by the Calora team in Latvia. Its numbers are estimates, not medical advice.</p>`;
 const acctRows=()=>{const er=`<button class="bad" data-act="erase">Erase my logs and chats</button>`;
  return USER?`<h2>Account</h2><div class="card rows">${USER.provider==='email'&&!USER.offline?'<button data-auth="chpw">Change password'+CHEV+'</button>':''}<button data-auth="signout">${A.outForce?'Tap again to sign out anyway':'Sign out'}</button>${er}${USER.offline?'':'<button class="bad" data-auth="delete">Delete account</button>'}</div>`
  :`<h2>Your data</h2><div class="card rows">${er}<button class="bad" data-act="wipe">Delete all data on this device</button></div>`};
@@ -1619,16 +1668,31 @@ function weeklyHTML(){const a=weekStats(T),b=weekStats(add(T,-7)),g=S.goals;
   row('Average a day',`${fmt(r(a.kcal))} kcal of your ${fmt(g.kcal)} goal${vs(a.kcal,b.kcal,' kcal')}`)+
   row('Protein a day',`${r(a.p)} g of your ${g.p} g goal${vs(a.p,b.p,' g')}`)+
   (a.top.length?row('You log most often',esc(a.top.join(', '))):'')}</div>`}
-// ---------- Phase 6 · Premium waitlist (no payments yet) ----------
+// ---------- Calora Premium: plans, free trial and waitlist ----------
 // Signed-in customers can say they're interested; owners see the list in /admin → Revenue & Plans.
-// Nothing is charged and there is no checkout. Switch: "Premium waitlist" in /admin → App configuration.
+// Nothing is charged until the Stripe links are set. Switch: "Premium waitlist" in /admin → App configuration.
 const premiumOn=()=>APPCFG.premium_waitlist!==false;
 let WAIT=null; // null: not checked yet, undefined: checking, true/false: on the list or not
 async function loadWait(){const {data}=await sb.from('premium_waitlist').select('user_id').maybeSingle();WAIT=!!data;if(tab==='profile')render()}
-function premiumHTML(){if(!premiumOn())return'';const signed=!!(sb&&USER&&!USER.offline);if(signed&&WAIT===null){WAIT=undefined;loadWait()}
- return`<h2>Calora Premium</h2><div class="card stack"><p class="sub" style="margin:0">Coming later: more AI coach messages and recipes, deeper weekly insights and more personal plans. Everything you use today stays free, and nothing is charged.</p>${
-  !signed?'<p class="sub" style="margin:0">Sign in to join the waitlist.</p>':WAIT?`<p style="margin:0">${I('check',2.4)} You're on the waitlist. We'll tell you when it's ready.</p><button class="link bub" data-act="leavewait" style="min-height:44px;justify-self:start">Leave the waitlist</button>`
-  :`<button class="btn sec bub" data-act="joinwait" ${WAIT===undefined?'disabled':''}>Join the waitlist</button>`}</div>`}
+// Plans and the free-trial button. Checkout is a Stripe Payment Link per plan, set in CALORA_CONFIG.stripe;
+// until both links are there the button stays off and says payments open soon (no pretend checkout).
+const PLANS={yearly:{name:'Yearly',price:49.99,per:'year'},monthly:{name:'Monthly',price:7.99,per:'month'}},TRIAL=14;
+let PLAN='yearly';
+const eur=n=>new Intl.NumberFormat('en-IE',{style:'currency',currency:'EUR'}).format(n);
+const planSave=()=>Math.round((1-PLANS.yearly.price/(PLANS.monthly.price*12))*100);
+const payLink=k=>{const u=CALORA_CONFIG.stripe?.[k]||'';return/^https:\/\/buy\.stripe\.com\//.test(u)?u:''};
+function premiumHTML(){if(!premiumOn())return'';const signed=!!(sb&&USER&&!USER.offline),p=PLANS[PLAN],link=payLink(PLAN);
+ if(signed&&!link&&WAIT===null){WAIT=undefined;loadWait()}
+ const opts=[['yearly',`${eur(PLANS.yearly.price)} a year · ${eur(PLANS.yearly.price/12)} a month`,`Save ${planSave()}%`],['monthly',`${eur(PLANS.monthly.price)} a month`,'']]
+  .map(([k,d,b])=>`<button class="opt bub" data-plan="${k}" aria-pressed="${PLAN===k}"><b>${PLANS[k].name}${b?` <span class="badge">${b}</span>`:''}</b><span class="sub">${d}</span></button>`).join('');
+ const go=!signed?'<p class="sub" style="margin:0">Sign in to start your free trial.</p>'
+  :link?`<a class="btn pri bub" href="${esc(`${link}?client_reference_id=${encodeURIComponent(USER.id)}&prefilled_email=${encodeURIComponent(USER.email||'')}`)}">Start ${TRIAL}-day free trial</a>`
+  :`<button class="btn pri bub" disabled>Start ${TRIAL}-day free trial</button><p class="sub" style="margin:0;text-align:center">Payments open very soon.</p>`;
+ const wait=!signed||link?'':WAIT?`<p style="margin:0">${I('check',2.4)} You're on the waitlist. We'll tell you when it's ready.</p><button class="link bub" data-act="leavewait" style="min-height:44px;justify-self:start">Leave the waitlist</button>`
+  :`<button class="btn sec bub" data-act="joinwait" ${WAIT===undefined?'disabled':''}>Join the waitlist</button>`;
+ return`<h2>Calora Premium</h2><div class="card stack"><p class="sub" style="margin:0">More AI coach messages and recipes, deeper weekly insights and more personal plans. Everything you use today stays free.</p>
+  <div class="stack" role="group" aria-label="Plan" style="gap:10px">${opts}</div>${go}
+  <p class="note" style="margin:0">Free for ${TRIAL} days, then ${eur(p.price)} a ${p.per}. Renews automatically until you cancel. Cancel any time before the trial ends and you pay nothing. <a class="link" href="?terms">Terms</a> · <a class="link" href="?refunds">Refunds</a></p>${wait}</div>`}
 async function setWait(on){const q=on?sb.from('premium_waitlist').insert({}):sb.from('premium_waitlist').delete().eq('user_id',USER.id),{error}=await q;
  if(error)return toast("Couldn't update the waitlist. Check your connection and try again.");WAIT=on;render();toast(on?"You're on the Premium waitlist.":'You left the Premium waitlist.')}
 // ---------- reminders: your phone's calendar does the reminding, so they work even when Calora is closed ----------
@@ -1665,6 +1729,7 @@ function weightTrendHTML(){const ws=Object.entries(S.weights||{}).sort(),cut=add
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.tab)return go(d.tab);
  if(d.day){sel=d.day;return render()}
+ if(d.plan){PLAN=d.plan;render();$(`[data-plan="${PLAN}"]`)?.focus();return}
  if(d.psec!==undefined){const from=PSEC;PSEC=d.psec||null;render();scrollTo(0,0);(PSEC?$('.back'):$(`[data-psec="${from}"]`))?.focus({preventScroll:!PSEC});return}
  if(d.memrm)return memoryRemove(d.memrm);
  if(d.palg){keepProdFields();const L=PROD.allergens=PROD.allergens||[],i=L.indexOf(d.palg);i<0?L.push(d.palg):L.splice(i,1);return renderSheet()}
