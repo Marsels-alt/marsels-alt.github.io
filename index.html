@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-n8Ao1VPpab9aCJYrKeD0u2y1iqdJPi5OHyZk8IZ7ews=' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' blob: data: https://crsvvpklbpfdxndksogi.supabase.co https://cdn.jsdelivr.net https://huggingface.co https://*.huggingface.co https://*.hf.co https://world.openfoodfacts.org https://fastly.jsdelivr.net; font-src 'self' data:; media-src 'self' blob:; manifest-src 'self' data:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-TU9EuM1HIXy6reyHZEpKR94TkXn4LT9/2mqGEkIsDug=' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' blob: data: https://crsvvpklbpfdxndksogi.supabase.co https://cdn.jsdelivr.net https://huggingface.co https://*.huggingface.co https://*.hf.co https://world.openfoodfacts.org https://fastly.jsdelivr.net; font-src 'self' data:; media-src 'self' blob:; manifest-src 'self' data:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Today — Calora</title>
 <meta name="description" content="Snap a photo or describe your meal and Calora estimates its calories, protein, carbs and fat.">
@@ -442,11 +442,12 @@ main{container-type:inline-size}
 
 <h2>Price, payments and refunds</h2>
 <ul>
-<li>Calora is a paid subscription: €7.99 a month or €49.99 a year, VAT included, starting with a 14-day free trial. Before you start, we show the price, what's included and how to cancel. There are no hidden fees, and we never charge you without your clear agreement.</li>
+<li>Calora is a paid subscription: €7.99 a month or €49.99 a year, VAT included. You can start with a 14-day free trial instead if you choose it. Before you start, we show the price, what's included and how to cancel. There are no hidden fees, and we never charge you without your clear agreement.</li>
 <li>Prices are set in euros (EUR) and include Latvian VAT (21%) where it applies. At checkout, Stripe may show the price converted to your own currency.</li>
 <li>Payments are made online through Stripe (cards, Apple Pay, Google Pay). Our contract starts when we receive confirmation that your payment went through.</li>
 <li>What you buy is delivered electronically: it's switched on in your Calora account right after payment, and at the latest within 24 hours.</li>
-<li><b>Free trial:</b> you enter your card on Stripe's page when the 14-day trial starts, and we show the price after it before you start. Cancel before the trial ends and you won't be charged. If you don't cancel, the subscription starts when the trial ends and renews automatically until you cancel.</li>
+<li><b>Free trial:</b> only if you choose it. You enter your card on Stripe's page when the 14-day trial starts, and it then continues as the monthly plan (€7.99 a month). Cancel before the trial ends and you won't be charged. If you don't cancel, the subscription starts when the trial ends and renews automatically until you cancel.</li>
+<li>If you subscribe without a trial, the first payment is taken straight away.</li>
 <li>If you have a subscription, you can cancel at any time, as easily as you signed up, and it won't renew after that.</li>
 <li>Your right to withdraw and how refunds work are explained in <a href="?refunds">Refunds and withdrawal</a>. Your legal rights as a consumer always apply.</li>
 </ul>
@@ -518,7 +519,7 @@ const CALORA_CONFIG={
  supabaseKey:'sb_publishable_nRz5LF9brdDEAa-TgdPV0Q_nfmd9NJn', // publishable key: safe in the app; the secret key never goes here
  appleSignIn:false,   // set to true only after Sign in with Apple is set up in Apple Developer and Supabase (SETUP.md, step 6)
  googleSignIn:true,
- stripe:{monthly:'',yearly:''}, // Stripe Payment Link URLs (https://buy.stripe.com/...); empty = the free-trial button stays off
+ stripe:{monthly:'',yearly:'',trial:''}, // Stripe Payment Link URLs (https://buy.stripe.com/...): monthly and yearly with no trial, trial = monthly with a 14-day trial; empty = that button stays off
 };
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1161,7 +1162,7 @@ function authView(){const thm=`<div class="top" style="justify-content:flex-end"
  else if(v==='forgot')body=`${hero()}<form class="card stack" data-authform="forgot" novalidate><h3 style="margin:0">Reset your password</h3><p class="sub" style="margin:0">Enter your email and we'll send you a link to choose a new password.</p>${msg}${em}${go('Send reset link','Sending…')}${back}</form>`;
  else if(v==='reset')body=`${hero()}<form class="card stack" data-authform="reset" novalidate><h3 style="margin:0">Choose a new password</h3>${msg}${pw('pw','New password','new-password')}${pw('pw2','Confirm new password','new-password')}<p class="sub" style="margin:-6px 0 0">At least 8 characters, with letters and numbers.</p>${go('Save new password','Saving…')}</form>`;
  else body=`${hero(1)}<ul class="perks">${[['cam','Snap a photo','Estimate calories and macros'],['warn','Allergy alerts','Flags foods that may contain your allergens'],['cal','Your month at a glance','Streaks, goals and progress']].map(([i,a,b])=>`<li><span class="ic">${I(i)}</span><span><b>${a}</b><span class="sub">${b}</span></span></li>`).join('')}</ul>${fileWarn}${msg}
-  ${SB_ON?`<div class="stack" style="gap:10px">${CALORA_CONFIG.appleSignIn?`<button class="btn sso apple bub" data-auth="apple" ${dis}>${busy==='apple'?spin+'Opening Apple…':'Continue with Apple'}</button>`:''}${CALORA_CONFIG.googleSignIn?`<button class="btn sso google bub" data-auth="google" ${dis}>${busy==='google'?spin+'Opening Google…':'Continue with Google'}</button>`:''}<button class="btn pri bub" data-auth="signup" ${dis}>Create account</button><button class="btn sec bub" data-auth="signin" ${dis}>I already have an account</button></div><p class="note" style="text-align:center;margin:0">14-day free trial, then €7.99 a month or €49.99 a year. Prices include VAT.</p>`
+  ${SB_ON?`<div class="stack" style="gap:10px">${CALORA_CONFIG.appleSignIn?`<button class="btn sso apple bub" data-auth="apple" ${dis}>${busy==='apple'?spin+'Opening Apple…':'Continue with Apple'}</button>`:''}${CALORA_CONFIG.googleSignIn?`<button class="btn sso google bub" data-auth="google" ${dis}>${busy==='google'?spin+'Opening Google…':'Continue with Google'}</button>`:''}<button class="btn pri bub" data-auth="signup" ${dis}>Create account</button><button class="btn sec bub" data-auth="signin" ${dis}>I already have an account</button></div><p class="note" style="text-align:center;margin:0">€7.99 a month or €49.99 a year, or try it free for 14 days. Prices include VAT.</p>`
   :`<div class="card stack"><b>Accounts aren't connected yet</b><p class="sub" style="margin:0">This copy of Calora isn't linked to its account service, so sign-in is off. You can still use Calora, and your data stays on this device.</p><button class="btn pri bub" data-auth="guest">Continue without an account</button></div>`}
   <p class="note" style="text-align:center;margin:0">${SB_ON?'Only you can see your data.':'Your data stays private on this device.'} By continuing, you agree to the <a href="?terms" class="link" style="font-weight:800">Terms</a> and <a href="?privacy" class="link" style="font-weight:800">Privacy Policy</a>.</p>
   <footer class="note co"><a href="?terms">Terms</a> · <a href="?privacy">Privacy</a> · <a href="?refunds">Refunds</a><br>SIA "Fitsypro" · Reg.&nbsp;No.&nbsp;40203120888 · VAT&nbsp;No.&nbsp;LV40203120888<br>Alberta iela 1-17, Rīga, Latvia · <a href="mailto:calora.scan@gmail.com">calora.scan@gmail.com</a></footer>`;
@@ -1669,10 +1670,11 @@ function weeklyHTML(){const a=weekStats(T),b=weekStats(add(T,-7)),g=S.goals;
   (a.top.length?row('You log most often',esc(a.top.join(', '))):'')}</div>`}
 // ---------- Calora subscription: the plan page after sign-up ----------
 // Calora has no free version: after creating an account (and accepting the terms) everyone except the owners
-// (admin_emails) picks a plan and starts the 14-day free trial on Stripe. Owners never see this page.
-// Checkout is a Stripe Payment Link per plan, set in CALORA_CONFIG.stripe; until both links are there the trial
+// (admin_emails) picks a plan on Stripe: monthly or yearly paid today, or the 14-day free trial if they choose it. Owners never see this page.
+// Checkout is a Stripe Payment Link per choice, set in CALORA_CONFIG.stripe; until a choice has its link its
 // button stays off and says payments open soon (no pretend checkout).
-const PLANS={yearly:{name:'Yearly',price:49.99,per:'year'},monthly:{name:'Monthly',price:7.99,per:'month'}},TRIAL=14;
+// Three choices: the free trial only when picked (then monthly), or a plan paid today. One Stripe Payment Link each.
+const PLANS={trial:{name:'14-day free trial',price:7.99,per:'month'},monthly:{name:'Monthly',price:7.99,per:'month'},yearly:{name:'Yearly',price:49.99,per:'year'}},TRIAL=14;
 let PLAN='yearly';
 const eur=n=>new Intl.NumberFormat('en-IE',{style:'currency',currency:'EUR'}).format(n);
 const planSave=()=>Math.round((1-PLANS.yearly.price/(PLANS.monthly.price*12))*100);
@@ -1682,15 +1684,18 @@ const payLink=k=>{const u=CALORA_CONFIG.stripe?.[k]||'';return/^https:\/\/buy\.s
 const needsPlan=()=>!!USER&&(USER.admin??S.owner)!==true;
 function plansHTML(){const brand=`<div class="si-hero"><span class="logo3d">${LOGO(72)}</span><h1 style="font-size:36px;margin-top:8px">Calora</h1></div>`;
  if(USER.admin===undefined&&S.owner===undefined)return`<div class="signin">${brand}<div class="card" role="status" style="text-align:center"><span class="spin" aria-hidden="true"></span> Checking your account…</div></div>`;
- const p=PLANS[PLAN],link=payLink(PLAN);
- const opts=[['yearly',`${eur(PLANS.yearly.price)} a year · ${eur(PLANS.yearly.price/12)} a month`,`Save ${planSave()}%`],['monthly',`${eur(PLANS.monthly.price)} a month`,'']]
+ const trial=PLAN==='trial',p=PLANS[PLAN],link=payLink(PLAN);
+ const opts=[['yearly',`${eur(PLANS.yearly.price)} a year · ${eur(PLANS.yearly.price/12)} a month`,`Save ${planSave()}%`],['monthly',`${eur(PLANS.monthly.price)} a month`,''],['trial',`Free for ${TRIAL} days, then ${eur(PLANS.trial.price)} a month`,'']]
   .map(([k,d,b])=>`<button class="opt bub" data-plan="${k}" aria-pressed="${PLAN===k}"><b>${PLANS[k].name}${b?` <span class="badge">${b}</span>`:''}</b><span class="sub">${d}</span></button>`).join('');
- const go=link?`<a class="btn pri bub" href="${esc(`${link}?client_reference_id=${encodeURIComponent(USER.id)}&prefilled_email=${encodeURIComponent(USER.email||'')}`)}">Start ${TRIAL}-day free trial</a>`
-  :`<button class="btn pri bub" disabled>Start ${TRIAL}-day free trial</button><p class="sub" style="margin:0;text-align:center">Payments open very soon.</p>`;
- return`<div class="signin">${brand}<div class="card stack"><h2 style="margin:0">Start your ${TRIAL}-day free trial</h2>
+ const label=trial?`Start ${TRIAL}-day free trial`:`Subscribe · ${eur(p.price)} a ${p.per}`;
+ const go=link?`<a class="btn pri bub" href="${esc(`${link}?client_reference_id=${encodeURIComponent(USER.id)}&prefilled_email=${encodeURIComponent(USER.email||'')}`)}">${label}</a>`
+  :`<button class="btn pri bub" disabled>${label}</button><p class="sub" style="margin:0;text-align:center">Payments open very soon.</p>`;
+ const fine=trial?`Free for ${TRIAL} days, then ${eur(p.price)} a month, VAT included. You enter your card on Stripe's secure page; it's first charged when the trial ends. Cancel any time before then and you pay nothing.`
+  :`${eur(p.price)} today, then every ${p.per}, VAT included. Paid on Stripe's secure page.`;
+ return`<div class="signin">${brand}<div class="card stack"><h2 style="margin:0">Choose your plan</h2>
   <p class="sub" style="margin:0">Everything in Calora: photo and barcode food logging, the AI coach and recipes, allergy alerts and weekly insights.</p>
   <div class="stack" role="group" aria-label="Plan" style="gap:10px">${opts}</div>${go}
-  <p class="note" style="margin:0">Free for ${TRIAL} days, then ${eur(p.price)} a ${p.per}, VAT included. You enter your card on Stripe's secure page; it's first charged when the trial ends. Renews automatically until you cancel. Cancel any time before the trial ends and you pay nothing. <a class="link" href="?terms">Terms</a> · <a class="link" href="?refunds">Refunds</a></p></div>
+  <p class="note" style="margin:0">${fine} Renews automatically until you cancel. <a class="link" href="?terms">Terms</a> · <a class="link" href="?refunds">Refunds</a></p></div>
   <p class="note" style="text-align:center;margin:0">Signed in as ${esc(USER.email)} · <button class="link" data-auth="signout" style="min-height:44px">Sign out</button></p></div>`}
 // ---------- reminders: your phone's calendar does the reminding, so they work even when Calora is closed ----------
 const REMDEF={b:'08:00',l:'12:30',d:'18:30',water:true};
