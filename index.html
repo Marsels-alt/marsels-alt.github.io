@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-TU9EuM1HIXy6reyHZEpKR94TkXn4LT9/2mqGEkIsDug=' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' blob: data: https://crsvvpklbpfdxndksogi.supabase.co https://cdn.jsdelivr.net https://huggingface.co https://*.huggingface.co https://*.hf.co https://world.openfoodfacts.org https://fastly.jsdelivr.net; font-src 'self' data:; media-src 'self' blob:; manifest-src 'self' data:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-nSc04j6KnkDctrH5A4QCDBuHgCqd4+EK59J8ew9HbX8=' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' blob: data: https://crsvvpklbpfdxndksogi.supabase.co https://cdn.jsdelivr.net https://huggingface.co https://*.huggingface.co https://*.hf.co https://world.openfoodfacts.org https://fastly.jsdelivr.net; font-src 'self' data:; media-src 'self' blob:; manifest-src 'self' data:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Today — Calora</title>
 <meta name="description" content="Snap a photo or describe your meal and Calora estimates its calories, protein, carbs and fat.">
@@ -1066,7 +1066,7 @@ profile(){const p=S.profile,g=S.goals,ch=(f,v,l)=>`<button class="chip bub" data
 const algChips=()=>`<div class="chips">${Object.entries(ALG).map(([k,[l]])=>`<button class="chip al bub" data-alg="${k}" aria-pressed="${S.allergies.includes(k)}">${l}</button>`).join('')}</div>`;
 // ---------- accounts: Supabase Auth + per-user cloud sync ----------
 const SB_ON=!!(CALORA_CONFIG.supabaseUrl&&CALORA_CONFIG.supabaseKey);
-let sb=null,authReady=!SB_ON,sync='idle',pushT=null,pushing=false,lastPull=0;
+let sb=null,authReady=!SB_ON,firstPull=false,sync='idle',pushT=null,pushing=false,lastPull=0;
 const A={view:'welcome',busy:'',err:'',info:'',email:'',f:{},show:false,cool:0,outForce:false};
 const SHD={busy:false,err:''};
 const appUrl=()=>location.origin+location.pathname;
@@ -1104,7 +1104,9 @@ async function onAuth(ev,session){const u=session?.user||null;
  if(ev==='PASSWORD_RECOVERY')A.view='reset';
  if(u&&(!USER||USER.id!==u.id)){USER={id:u.id,email:u.email||'',name:(u.user_metadata?.full_name||u.user_metadata?.name||'').slice(0,80),provider:u.app_metadata?.provider||'email'};
   try{localStorage.setItem('calora:last',JSON.stringify(USER))}catch(_){}
-  S=loadState('calora:u:'+u.id);A.f={};A.err=A.view==='reset'?A.err:'';authReady=true;render();syncNav();checkAdmin().catch(()=>{});await pull(true);maybeOnboard();loadTickets().catch(()=>{});return}
+  S=loadState('calora:u:'+u.id);A.f={};A.err=A.view==='reset'?A.err:'';authReady=true;firstPull=S.consent?.v!==1;render();checkAdmin().catch(()=>{});
+  try{await pull(true)}finally{firstPull=false} // wait for the account's saved settings (terms accepted, goals) before picking a screen
+  render();syncNav();maybeOnboard();loadTickets().catch(()=>{});return}
  if(u&&ev==='USER_UPDATED'){USER.email=u.email||USER.email}
  if(!u&&USER&&ev==='SIGNED_OUT'){USER=null;S=loadState('calora');S.skipped=false;tab='today';history.replaceState(null,'','#today');A.view='welcome';A.outForce=false;sync='idle'}
  if(ev==='TOKEN_REFRESHED'&&authReady)return;
@@ -1145,7 +1147,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 
 // ---------- sign-in screens ----------
 function authView(){const thm=`<div class="top" style="justify-content:flex-end"><button class="tbtn glass bub" data-act="theme" aria-label="Switch to ${isDark()?'light':'dark'} mode">${I(isDark()?'sun':'moon')}</button></div>`;
- if(!authReady)return`<div class="boot" role="status" aria-live="polite"><span class="logo3d">${LOGO(96)}</span><span class="spin lg" aria-hidden="true"></span><span class="sub">Loading Calora…</span></div>`;
+ if(!authReady||firstPull)return`<div class="boot" role="status" aria-live="polite"><span class="logo3d">${LOGO(96)}</span><span class="spin lg" aria-hidden="true"></span><span class="sub">Loading Calora…</span></div>`;
  const v=A.view,f=A.f,busy=A.busy,dis=busy?'disabled':'',spin='<span class="spin" aria-hidden="true"></span>';
  const msg=(A.err?`<div class="alert" role="alert">${I('warn',2.2)}<div>${esc(A.err)}</div></div>`:'')+(A.info?`<div class="ok" role="status">${esc(A.info)}</div>`:'');
  const hero=big=>`<div class="si-hero"><span class="logo3d">${LOGO(big?108:72)}</span><h1 ${big?'':'style="font-size:36px;margin-top:8px"'}>Calora</h1>${big?'<p class="lead" style="margin:0">Snap. Track. Thrive.</p>':''}</div>`;
@@ -1288,7 +1290,7 @@ function restoreFocus(k){if(!k||(document.activeElement&&document.activeElement!
 let fabIO=null;
 function updateFab(show){const f=$('#fab');f.hidden=!show;fabIO?.disconnect();if(!show)return;f.dataset.log=S.logMode||'describe';const a=$('.acts');
  if(!a)return f.classList.remove('away');fabIO=new IntersectionObserver(([en])=>f.classList.toggle('away',en.isIntersecting),{rootMargin:'0px 0px -96px 0px'});fabIO.observe(a)}
-function render(){applyTheme();const gate=!authReady||A.view==='reset'||(!USER&&!(S.skipped&&!SB_ON)),ask=!gate&&S.consent?.v!==1,pay=!gate&&!ask&&needsPlan(),fk=focusKey(document.activeElement,'#app');$('#nav').hidden=gate||ask||pay;$('#app').innerHTML=gate?V.signin():ask?V.consent():pay?V.plans():V[tab]();document.title=gate||ask?'Calora':({today:'Today',coach:'Assistant',calendar:'Diary',progress:'Insights',profile:'Profile'})[tab]+' — Calora';
+function render(){applyTheme();const gate=!authReady||firstPull||A.view==='reset'||(!USER&&!(S.skipped&&!SB_ON)),ask=!gate&&S.consent?.v!==1,pay=!gate&&!ask&&needsPlan(),fk=focusKey(document.activeElement,'#app');$('#nav').hidden=gate||ask||pay;$('#app').innerHTML=gate?V.signin():ask?V.consent():pay?V.plans():V[tab]();document.title=gate||ask?'Calora':({today:'Today',coach:'Assistant',calendar:'Diary',progress:'Insights',profile:'Profile'})[tab]+' — Calora';
  restoreFocus(fk);updateFab(!gate&&!ask&&!pay&&tab==='today');
  requestAnimationFrame(()=>requestAnimationFrame(()=>{$$('.arc[data-d]').forEach(a=>{a.style.strokeDasharray=a.dataset.d;if(a.dataset.zero)a.style.opacity=0;lastD[a.dataset.k]=a.dataset.d});$$('.wave[data-h]').forEach(w=>{w.style.translate='0 '+(100-w.dataset.h)+'%';lastH=w.dataset.h})}));
  if(!gate&&!ask&&!pay){if(tab==='coach')scrollTo(0,document.body.scrollHeight);syncNav()}}
