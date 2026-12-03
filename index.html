@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-vv3RoFgNiN3CVBoHWGG0JLnB+CKzajj5PiWWqULhdG0=' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' blob: data: https://crsvvpklbpfdxndksogi.supabase.co https://cdn.jsdelivr.net https://huggingface.co https://*.huggingface.co https://*.hf.co https://world.openfoodfacts.org https://fastly.jsdelivr.net; font-src 'self' data:; media-src 'self' blob:; manifest-src 'self' data:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-CceTuYi19yedLvtTHj4ARQKQ8iya4UQLAuXaXV2gtQU=' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' blob: data: https://crsvvpklbpfdxndksogi.supabase.co https://cdn.jsdelivr.net https://huggingface.co https://*.huggingface.co https://*.hf.co https://world.openfoodfacts.org https://fastly.jsdelivr.net; font-src 'self' data:; media-src 'self' blob:; manifest-src 'self' data:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Today — Calora</title>
 <meta name="description" content="Snap a photo or describe your meal and Calora estimates its calories, protein, carbs and fat.">
@@ -255,6 +255,13 @@ nav[hidden]{display:none}
 .qty{display:inline-flex;align-items:center;margin-top:8px;background:var(--chip);border-radius:99px;font-size:15px;font-weight:800}
 .qty button{width:44px;height:40px;border-radius:99px;display:grid;place-items:center}.qty svg{width:16px;height:16px}
 .qty span{min-width:40px;text-align:center}
+.qty .gin{display:inline-flex;align-items:center;gap:2px;min-width:0}
+.qty .gin input{width:4.4em;padding:6px;border-radius:12px;font-size:16px;text-align:right;box-shadow:none;-moz-appearance:textfield}
+.qty .gin input::-webkit-inner-spin-button,.qty .gin input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.qty .gin span{min-width:0;padding-right:4px}
+.tag.est{background:var(--chip);color:var(--ink2)}
+.iact{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin-top:8px}.iact .qty{margin-top:0}.iact .link{min-height:44px;color:var(--ink2);font-weight:700;font-size:15px}
+
 /* water */
 .water{position:relative;overflow:hidden}
 .water>:not(.wave){position:relative;z-index:1}
@@ -355,11 +362,11 @@ main{container-type:inline-size}
 <h2>How Calora uses AI</h2>
 <ul>
 <li><b>Photo recognition:</b> an AI model (CLIP, made by OpenAI) runs on your own device and suggests what food is in your photo. The photo isn't sent to us or anyone else to be analysed.</li>
-<li><b>AI coach and label reading</b> (signed in only): when you message the coach, your message, recent chat, goals, today's food, allergies and the foods you log most are sent to Groq, an AI company, to write the reply. Groq is set not to store them (Zero Data Retention). Food label and meal photos are sent only after you agree, and Calora doesn't keep them. For recipes, what you type about your fridge is sent the same way. Calora counts how many AI requests you make each day to apply the daily limits.</li>
+<li><b>Calora AI: coach, meal estimates and label reading</b> (signed in only): when you message the coach, your message, recent chat, goals, today's food, allergies and the foods you log most are sent to Groq, an AI company, to write the reply. Groq is set not to store them (Zero Data Retention). Meal photos and food label photos are sent only after you agree, and Calora doesn't keep them. When you tap "Estimate with AI", or fix or add a food Calora's list doesn't know, what you typed about the food is sent the same way, as is what you type about your fridge for recipes. Calora counts how many AI requests you make each day to apply the daily limits.</li>
 <li><b>Earlier Premium waitlist:</b> if you joined it before subscriptions launched, we keep your email address only to tell you about Calora's plans. Email us and we'll remove it.</li>
 <li><b>Barcode lookups:</b> when you scan or type a barcode, only its number is sent to Open Food Facts to find the product.</li>
 <li><b>Products you add:</b> if a product is missing and you add it from its pack, its name, brand and nutrition are shared with everyone who uses Calora. Your name isn't shown; we keep which account added it so owners can remove misuse.</li>
-<li><b>Typed meals and the coach:</b> these don't use AI. Calora matches what you type against its food list, and the built-in coach answers with fixed rules based on your goals and logs. Both run on your device.</li>
+<li><b>Typed meals and the built-in coach:</b> as you type a meal, Calora matches it against its food list on your device, without AI. Only when you tap "Estimate with AI" is the text sent to Groq, as described above. The built-in coach answers with fixed rules based on your goals and logs, on your device.</li>
 <li><b>Support replies:</b> we sometimes use an AI service to help draft a reply to your support message: Groq (running an open AI model), or Anthropic's Claude. Your conversation with us is processed by that service only to write the draft, and isn't used to train AI models. A person from the Calora team always reads, edits and sends the reply.</li>
 <li><b>Inside the Claude app:</b> if you open Calora inside Anthropic's Claude app, the photos, meal descriptions and coach messages you send are processed by Anthropic's Claude AI to answer you, under Anthropic's privacy policy.</li>
 </ul>
@@ -380,7 +387,8 @@ main{container-type:inline-size}
 <li><b>Google LLC</b>: only if you choose "Continue with Google".</li>
 <li><b>GitHub Inc.</b>: hosts this website (GitHub Pages).</li>
 <li><b>jsDelivr</b> and <b>Hugging Face</b>: deliver the app's code libraries and, when you download it, the built-in AI model.</li>
-<li><b>Groq, Inc.</b> or <b>Anthropic PBC</b>: only when we use AI to help draft a reply to a support message.</li>
+<li><b>Groq, Inc.</b>: runs Calora AI (the coach, meal photo and typed meal estimates, and label reading), as described above.</li>
+<li><b>Anthropic PBC</b> (or Groq): only when we use AI to help draft a reply to a support message.</li>
 <li><b>Stripe Payments Europe, Limited</b>: only if you buy something, to take the payment and send your receipt.</li>
 </ul>
 <p>Like any website, these services can see your IP address and basic browser details when your browser connects to them. Some are US companies. Where data leaves the EU, it's protected by the safeguards the GDPR requires, such as the EU's Standard Contractual Clauses.</p>
@@ -431,7 +439,7 @@ main{container-type:inline-size}
 </ul>
 
 <h2>AI and estimates</h2>
-<p>Photo recognition uses an AI model on your device. Typed meal estimates and the built-in coach use Calora's food list and fixed rules, not AI. All of these results can be wrong. Check them and adjust portions before relying on them. The AI coach and label reading use Groq's AI models, and their answers can be wrong too. Barcode product data comes from Open Food Facts, a public database shared under the Open Database License, or from other Calora customers who added a product from its pack. Either can be incomplete or wrong, so check the pack.</p>
+<p>Meal photos are recognised by Groq's AI models if you choose Calora AI, or by an AI model on your device if you don't. Typed meals are matched to Calora's food list, or estimated by Groq's AI models when you ask. The built-in coach uses Calora's food list and fixed rules. Portions, calories and nutrients from any of these are estimates and can be wrong, so check them and adjust portions before relying on them. The AI coach and label reading use Groq's AI models, and their answers can be wrong too. Barcode product data comes from Open Food Facts, a public database shared under the Open Database License, or from other Calora customers who added a product from its pack. Either can be incomplete or wrong, so check the pack.</p>
 
 <h2>Your account</h2>
 <ul>
@@ -541,7 +549,7 @@ sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4
 moon:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
 bar:'<path d="M4 6v12M7 6v12M10.5 6v12M13 6v12M16.5 6v12M20 6v12"/>',plus:'<path d="M12 5v14M5 12h14"/>',minus:'<path d="M5 12h14"/>',x:'<path d="M6 6l12 12M18 6 6 18"/>',
 send:'<path d="M12 19V5M6 11l6-6 6 6"/>',news:'<path d="M4 10.2v3.6a1 1 0 0 0 1 1h2.2L13 19V5L7.2 9.2H5a1 1 0 0 0-1 1z"/><path d="M16.5 9.5a3.5 3.5 0 0 1 0 5M18.8 7a7 7 0 0 1 0 10"/>',warn:'<path d="M12 3.8 21.6 20H2.4z"/><path d="M12 10v4.5M12 17.3h.01"/>',
-home2:'<path d="M12 3v12M7 8l5-5 5 5"/><rect x="4" y="11" width="16" height="10" rx="3"/>',chev:'<path d="m9.5 6 6 6-6 6"/>',back:'<path d="m14.5 6-6 6 6 6"/>',check:'<path d="m5 12.5 4.5 4.5L19 7.5"/>',out:'<path d="M8 16 16.5 7.5M9.5 7.5h7v7"/>'};
+home2:'<path d="M12 3v12M7 8l5-5 5 5"/><rect x="4" y="11" width="16" height="10" rx="3"/>',chev:'<path d="m9.5 6 6 6-6 6"/>',back:'<path d="m14.5 6-6 6 6 6"/>',spark:'<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/>',check:'<path d="m5 12.5 4.5 4.5L19 7.5"/>',out:'<path d="M8 16 16.5 7.5M9.5 7.5h7v7"/>'};
 const I=(k,w=2)=>`<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[k]}</svg>`;
 const CHEV=`<span class="chev" aria-hidden="true">${I('chev',2.4)}</span>`;
 const LOGO=s=>`<svg width="${s}" height="${s}" viewBox="0 0 64 64" aria-hidden="true"><rect x="1" y="1" width="62" height="62" rx="16" fill="#F4F0E9"/><rect x="1" y="1" width="62" height="62" rx="16" fill="url(#g-tile)"/><rect x="1.5" y="1.5" width="61" height="61" rx="15.5" fill="none" stroke="#000" stroke-opacity=".07"/><g fill="#141414" transform="translate(4.5 0) skewX(-7)"><rect x="17" y="34" width="8" height="15" rx="4"/><rect x="28.5" y="25" width="8" height="24" rx="4"/><rect x="40" y="15" width="8" height="34" rx="4"/></g></svg>`;
@@ -711,6 +719,15 @@ const CLIP=FOODS.filter(f=>!/oil|butter|\bbar\b/.test(f.n));
 const qn=f=>(f.d>1?f.d+' × ':'')+cap(f.n);
 const setQ=(it,q)=>{it.q=Math.max(it.st||.5,Math.round(q*4)/4);for(const k in it.b)it[k]=r(it.b[k]*it.q);return it};
 const mk=(f,q=f.d,extra)=>Object.assign(setQ({id:uid(),name:cap(f.n),b:{kcal:f.k,p:f.p,c:f.c,f:f.f,fib:f.fib},st:f.d>1?1:.5,allergens:f.a,ingredients:[clipName(f)]},q),extra);
+// AI meal answer (photo or typed) → an item measured in grams. When the AI's food is plainly one Calora knows ("boiled potatoes"),
+// it takes the food list's values (mostly USDA); anything else keeps the AI's estimate and is marked as one (est), so the user checks it.
+const setG=(it,g)=>{it.q=Math.min(3000,Math.max(1,Math.round(g)))/it.g;for(const k in it.b)it[k]=r(it.b[k]*it.q);return it};
+const COOKW=/\b(fresh|sliced|chopped|diced|plain|whole|cup|glass|bowl|of|a|an)\b/g; // only words that don't change the nutrition: "boiled" vs "fried" must match
+function aiItem(x){const g=Math.max(1,Math.round(+x.grams||100)),want=String(x.item||'').toLowerCase().replace(COOKW,' ').replace(/[^a-z ]/g,' ').split(/\s+/).filter(Boolean);
+ const L=localParse(`${g} g ${x.item}`),m=L.length===1&&!L[0].miss?L[0]:null,known=!!m&&want.length>0&&want.length<=3&&want.every(w=>m.name.toLowerCase().includes(w.replace(/(es|s)$/,'')));
+ const b=known?{kcal:m.kcal,p:m.p,c:m.c,f:m.f,fib:m.fib}:{kcal:+x.kcal||0,p:+x.protein||0,c:+x.carbs||0,f:+x.fat||0,fib:+x.fiber||0};
+ return setG({id:uid(),name:cap(String(known?m.name.replace(/\s*\([\d.,]+ (g|ml)\)$/,''):x.item).slice(0,60)),g,b,est:!known,low:!known&&x.confidence==='low',
+  ingredients:(known?m.ingredients:x.ingredients||[]).map(String).slice(0,24),allergens:(known?m.allergens:x.allergens||[]).map(String).slice(0,16)},g)}
 const fromAI=i=>setQ({id:uid(),name:String(i.name||'Food').slice(0,60),b:{kcal:+i.kcal||0,p:+i.protein||0,c:+i.carbs||0,f:+i.fat||0,fib:+i.fiber||0},st:.5,ingredients:(i.ingredients||[]).map(String).slice(0,24),allergens:(i.allergens||[]).map(String).slice(0,16)},1);
 // more everyday foods for typing a meal, per 100 g: label;names;kcal;protein;carbs;fat;fiber;grams per unit;default units;allergens ("dish" = swallows foods named with it, like "mushroom soup")
 const BASICS=String.raw`mushroom;mushroom|champignon|button mushroom|chestnut mushroom;22;3.1;3.3;0.3;1;18;5;;169251
@@ -1331,25 +1348,28 @@ function paintWater(){const w=$('.fw .water');if(!w)return render();const d=dayR
 let sheetOpener=null;
 function openSheet(kind){sheetKind=kind;renderSheet();const d=$('#sheet');d.style.translate='';if(!d.open){sheetOpener=focusKey(document.activeElement,'body');d.showModal()}}
 function closeSheet(){const d=$('#sheet');if(!d.open)return;d.classList.remove('drag');d.style.translate='';d.close()} // the exit slide is CSS (dialog:not([open]))
-function renderSheet(){const fk=focusKey(document.activeElement,'#sh');$('#sh').innerHTML='<div class="grab" aria-hidden="true"></div>'+({log:logHTML,edit:editHTML,label:labelHTML,recipe:recipeHTML,product:productHTML,welcome:welcomeHTML,goals:goalsHTML,confirm:confirmHTML,home:homeHTML,delacct:delHTML,applegone:appleGoneHTML,chpw:chpwHTML,news:newsHTML,post:postHTML,support:supportHTML,ticket:ticketHTML})[sheetKind]();restoreFocus(fk);const ms=$('#meal');if(ms&&sheetKind==='log')ms.onchange=()=>SH.meal=ms.value;const bn=$('#barnum');if(bn)bn.onkeydown=e=>{if(e.key==='Enter')lookupBarcode(bn.value)};const ta=$('#desc');if(ta)ta.oninput=()=>{SH.text=ta.value;const q=$('#quick');if(q)q.hidden=!!SH.text.trim();SH.savedMeal='';if(!AI){SH.items=SH.text.trim()?localParse(SH.text):null;$('#res').innerHTML=resHTML()}}}
+function renderSheet(){const fk=focusKey(document.activeElement,'#sh');$('#sh').innerHTML='<div class="grab" aria-hidden="true"></div>'+({log:logHTML,edit:editHTML,label:labelHTML,recipe:recipeHTML,product:productHTML,welcome:welcomeHTML,goals:goalsHTML,confirm:confirmHTML,home:homeHTML,delacct:delHTML,applegone:appleGoneHTML,chpw:chpwHTML,news:newsHTML,post:postHTML,support:supportHTML,ticket:ticketHTML})[sheetKind]();restoreFocus(fk);const ms=$('#meal');if(ms&&sheetKind==='log')ms.onchange=()=>SH.meal=ms.value;const bn=$('#barnum');if(bn)bn.onkeydown=e=>{if(e.key==='Enter')lookupBarcode(bn.value)};const ta=$('#desc');if(ta)ta.oninput=()=>{SH.text=ta.value;const q=$('#quick');if(q)q.hidden=!!SH.text.trim();SH.savedMeal='';if(!AI){SH.ai=false;SH.fix=null;SH.items=SH.text.trim()?localParse(SH.text):null;$('#res').innerHTML=resHTML();const eb=$('[data-act=estimate]');if(eb)eb.disabled=!SH.text.trim()}}}
 const shh=t=>`<div class="shh"><span></span><h2 id="shtitle">${t}</h2><button class="tbtn bub" data-close aria-label="Close">${I('x',2.4)}</button></div>`;
 function logHTML(){if(SH.mode==='barcode'&&!barcodeOn())SH.mode='describe';const m=SH.mode;
  const seg=`<div class="seg" role="group" aria-label="How to log">${[['scan','Scan','cam'],['describe','Describe','text'],['manual','Manual','pen']].map(([k,l,ic])=>`<button class="bub" data-mode="${k}" aria-pressed="${k===m||(k==='scan'&&m==='barcode')}">${I(ic)}${l}</button>`).join('')}</div>`;
  let body='';
- if(m==='scan')body=`${!SH.photo&&!AI&&aiOn()?(S.labelOK?`<p class="note" style="margin:0 4px 12px">AI photo recognition is on (3 photos a day), then the built-in AI takes over.</p>`:`<button class="btn sec bub" data-act="photoai" style="margin-bottom:12px">Use AI for more accurate photos</button>`):!S.devReady&&!AIimg&&!SH.photo?`<p class="note" style="margin:0 4px 12px">The first scan downloads Calora's food-recognition model (about 150 MB, one time only). Use Wi-Fi if you can.</p>`:''}<button type="button" class="drop ${SH.photo?'has':''}" data-act="pick" style="${SH.photo?`background-image:url(${SH.photo})`:''}">${SH.busy?'<span class="scanline"></span>':''}${SH.photo?`<span>${SH.busy?'Looking at your plate…':'Change photo'}</span>`:`${I('cam',1.8)}Take or choose a photo`}</button>
+ if(m==='scan'&&aiAsk()&&!SH.photo)body=aiChoiceHTML()+(barcodeOn()?`<button class="btn sec bub" data-mode="barcode" style="margin-top:12px">${I('bar')}Scan a barcode instead</button>`:'');
+ else if(m==='scan')body=`${!SH.photo&&!AI&&aiOn()?(S.labelOK?`<p class="note" style="margin:0 4px 12px">Calora AI spots each food and estimates its portion, calories and macros. ${PHOTOLEFT!=null&&PHOTOLEFT<=10?`${PHOTOLEFT} of 10 photo scans left today.`:'Up to 10 photo scans a day.'}</p>`:`<button class="btn sec bub" data-act="aiyes" style="margin-bottom:12px">Use Calora AI for more accurate photos</button>`):!S.devReady&&!AIimg&&!SH.photo?`<p class="note" style="margin:0 4px 12px">The first scan downloads Calora's food-recognition model (about 150 MB, one time only). Use Wi-Fi if you can.</p>`:''}<button type="button" class="drop ${SH.photo?'has':''}" data-act="pick" style="${SH.photo?`background-image:url(${SH.photo})`:''}">${SH.busy?'<span class="scanline"></span>':''}${SH.photo?`<span>${SH.busy?'Looking at your plate…':'Change photo'}</span>`:`${I('cam',1.8)}Take or choose a photo`}</button>
  ${SH.photo&&!SH.busy&&!SH.items?`<button class="btn pri bub" data-act="${SH.devStuck?'devretry':'estimate'}">${SH.devStuck?'Try the built-in AI again':SH.err?'Try again':'Recognise food'}</button>`:''}${!SH.photo&&barcodeOn()?`<button class="btn sec bub" data-mode="barcode" style="margin-top:12px">${I('bar')}Scan a barcode instead</button>`:''}`;
  if(m==='barcode')body=barcodeHTML();
- if(m==='describe')body=`<textarea id="desc" aria-label="Describe your meal" placeholder="e.g. 2 scrambled eggs, a slice of sourdough with butter, and a flat white">${esc(SH.text)}</textarea>${AI?`<button class="btn pri bub" data-act="estimate" style="margin-top:12px" ${SH.busy?'disabled':''}>Estimate with AI</button>`:`<p class="note">Calora looks up what you type in its list of about ${r(TXT.length/10)*10} foods. Most nutrition values come from USDA FoodData Central. Add amounts like “200g”, “3 mushrooms” or “a large”.</p>`}`;
+ if(m==='describe')body=`<textarea id="desc" aria-label="Describe your meal" placeholder="e.g. 2 scrambled eggs, a slice of sourdough with butter, and a flat white">${esc(SH.text)}</textarea>${AI||aiOn()?`<button class="btn pri bub" data-act="estimate" style="margin-top:12px" ${SH.busy||!SH.text.trim()?'disabled':''}>${I('spark')}Estimate with AI</button>`:''}${AI?'':`<p class="note">${aiOn()?'As you type, Calora matches its food list (mostly USDA values). For mixed dishes or anything it doesn\'t know, tap Estimate with AI.':`Calora looks up what you type in its list of about ${r(TXT.length/10)*10} foods. Most nutrition values come from USDA FoodData Central.`} Add amounts like “200g”, “3 mushrooms” or “a large”.</p>`}`;
  if(m==='manual')body=`<div class="fields"><label class="f w">Food name<input type="text" id="m-name" placeholder="e.g. Chicken burrito" value="${esc(SH.pre||'')}"></label>${[['kcal','Calories','e.g. 450'],['p','Protein (g)','e.g. 20'],['c','Carbs (g)','e.g. 50'],['f','Fat (g)','e.g. 15'],['fib','Fiber (g)','e.g. 5']].map(([k,l,ph])=>`<label class="f ${k==='kcal'?'w':''}">${l}<input type="number" inputmode="decimal" min="0" id="m-${k}" placeholder="${ph}"></label>`).join('')}<label class="f w">Ingredients, for the allergy check (optional)<input type="text" id="m-ing" placeholder="tortilla, cheese, beans, salsa"></label></div><div id="malert"></div><button class="btn pri bub" data-act="addmanual" style="margin-top:14px">Add to log</button>`;
  return shh('Log food')+seg+mealPick()+body+(m==='manual'?'':`<div id="res">${resHTML()}</div>`)+(m==='describe'&&!SH.items?quickHTML():'')}
 function alertHTML(names){return names.length?`<div class="alert" role="alert">${I('warn',2.2)}<div><b>Don't eat this</b>It may contain <strong>${esc(names.join(', '))}</strong>, which you told Calora you're allergic to.</div></div><p class="note">Calora's allergy check estimates from typical recipes and can miss things. Always check the label or ask the staff.</p>`:''}
 function resHTML(){if(SH.busy)return`<div class="busy"><span class="dots"><i></i><i></i><i></i></span><span id="busytxt">${SH.prog!=null&&SH.prog<1?`Downloading built-in AI, one time only… ${r(SH.prog*100)}%`:SH.mode==='scan'?'Recognising your food…':SH.mode==='barcode'?'Looking up the product…':'Estimating…'}</span></div>`;
  let h=SH.err?`<p class="err">${esc(SH.err)}</p>${SH.mode==='scan'?`<button class="btn sec bub" data-mode="describe">Describe it instead</button>${SH.devStuck&&aiOn()&&!S.labelOK?'<button class="btn sec bub" data-act="photoai" style="margin-top:8px">Use AI photos instead</button>':''}`:''}${SH.mode==='barcode'&&SH.nf?notFoundHTML(SH.nf):''}`:'';const it=SH.items||[],ok=it.filter(i=>!i.miss);if(SH.note)h+=`<p class="note">${esc(SH.note)}</p>`;if(!it.length)return h;
- if(SH.ai)h+=`<p class="note">Recognised by AI. The nutrition comes from Calora's food list, so check the amounts before adding.</p>`;
+ if(SH.ai)h+=`<p class="note">${SH.ai==='photo'?'Estimated by Calora AI from your photo.':'Estimated by Calora AI from your description.'} Portions and nutrition are estimates, so check the grams before adding. Foods Calora knows use its food list (mostly USDA values).</p>`;
  const bad=[...new Set(it.flatMap(i=>flags(i.miss?{name:i.miss}:i)))];
- h+=alertHTML(bad)+(!bad.length&&ok.length&&allergyNames().length?`<p class="note">No allergens spotted, but Calora can miss ingredients. Check the label if you're not sure.</p>`:'')+`<div class="card list res">${it.map((i,n)=>i.miss?`<div class="item"><div><span class="sub">“${esc(i.miss)}” isn't in Calora's food list.</span> <button class="link" data-mode="manual" data-pre="${esc(i.miss)}" style="min-height:44px">Add it manually</button>${flags({name:i.miss}).length?`<br><span class="tag">${I('warn',2.4)}Contains ${esc(flags({name:i.miss}).join(', '))}</span>`:''}</div><span></span></div>`:`<div class="item"><div><div class="row"><b>${esc(i.name)}</b><span class="kc">${fmt(i.kcal)} kcal</span></div><span class="sub">${i.p}g protein · ${i.c}g carbs · ${i.f}g fat</span>${flags(i).length?`<br><span class="tag">${I('warn',2.4)}Contains ${esc(flags(i).join(', '))}</span>`:''}${i.b?`<br><span class="qty"><button class="bub" data-q="-1" data-n="${n}" aria-label="Less ${esc(i.name)}">${I('minus',2.4)}</button><span aria-live="polite">× ${i.q}</span><button class="bub" data-q="1" data-n="${n}" aria-label="More ${esc(i.name)}">${I('plus',2.4)}</button></span>`:''}</div><button class="x bub" data-rm="${n}" aria-label="Remove ${esc(i.name)}">${I('x',2.4)}</button></div>`).join('')}</div>`;
+ h+=alertHTML(bad)+(!bad.length&&ok.length&&allergyNames().length?`<p class="note">No allergens spotted, but Calora can miss ingredients. Check the label if you're not sure.</p>`:'')+`<div class="card list res">${it.map((i,n)=>i.miss?`<div class="item"><div><span class="sub">“${esc(i.miss)}” isn't in Calora's food list.</span> <button class="link" data-mode="manual" data-pre="${esc(i.miss)}" style="min-height:44px">Add it manually</button>${flags({name:i.miss}).length?`<br><span class="tag">${I('warn',2.4)}Contains ${esc(flags({name:i.miss}).join(', '))}</span>`:''}</div><span></span></div>`:`<div class="item"><div><div class="row"><b>${esc(i.name)}</b><span class="kc">${fmt(i.kcal)} kcal</span></div><span class="sub">${i.p}g protein · ${i.c}g carbs · ${i.f}g fat</span>${i.est?`<br><span class="tag est">${i.low?'AI estimate · not sure':'AI estimate'}</span>`:''}${i.est&&i.ingredients?.length?`<br><span class="sub">With ${esc(i.ingredients.slice(0,4).join(', '))}</span>`:''}${flags(i).length?`<br><span class="tag">${I('warn',2.4)}Contains ${esc(flags(i).join(', '))}</span>`:''}${SH.fix===n?fixHTML(i):`<div class="iact">${i.g?gramsHTML(i,n):i.b?`<span class="qty"><button class="bub" data-q="-1" data-n="${n}" aria-label="Less ${esc(i.name)}">${I('minus',2.4)}</button><span aria-live="polite">× ${i.q}</span><button class="bub" data-q="1" data-n="${n}" aria-label="More ${esc(i.name)}">${I('plus',2.4)}</button></span>`:''}${SH.ai?`<button class="link bub" data-fix="${n}" aria-label="${esc(i.name)} is not right">Not right?</button>`:''}</div>`}</div><button class="x bub" data-rm="${n}" aria-label="Remove ${esc(i.name)}">${I('x',2.4)}</button></div>`).join('')}</div>`;
  if(SH.alts)h+=`<p class="sub" style="margin:16px 4px 8px">Not quite? It might be:</p><div class="chips">${SH.alts.map(i=>`<button class="chip bub" data-alt="${i}">${esc(cap(clipName(FOODS[i])))}</button>`).join('')}<button class="chip bub" data-mode="describe">${I('text')}Describe it</button></div><p class="note">Recognised on your device by Calora's built-in AI. Portions are typical servings, so adjust them with − and +.</p>`;
- if(ok.length)h+=`<div class="stick"><div class="total" style="padding-top:0"><span>Total</span><span>${fmt(ok.reduce((a,i)=>a+i.kcal,0))} kcal</span></div><button class="btn ${bad.length?'warn':'pri'} bub" data-act="addres" style="margin-top:10px">${bad.length?'Log anyway':'Add to log'}</button>${offCredit()}${mealSaveHTML()}</div>`;
+ if(SH.ai)h+=`<div class="inline"><input type="text" id="addmiss" maxlength="120" placeholder="Add a food it missed" aria-label="Add a food it missed"><button class="btn sec bub" data-act="addmiss">Add</button></div>`;
+ const tot=k=>r(ok.reduce((a,i)=>a+(+i[k]||0),0));
+ if(ok.length)h+=`<div class="stick"><div class="total" style="padding-top:0"><span>Total</span><span>${fmt(tot('kcal'))} kcal</span></div><p class="sub" style="margin:2px 6px 0;text-align:right">${tot('p')}g protein · ${tot('c')}g carbs · ${tot('f')}g fat</p><button class="btn ${bad.length?'warn':'pri'} bub" data-act="addres" style="margin-top:10px">${bad.length?'Log anyway':'Add to log'}</button>${offCredit()}${mealSaveHTML()}</div>`;
  return h}
 const welcomeHTML=()=>`<div style="display:grid;justify-items:center;text-align:center;gap:6px;padding:10px 4px 4px"><span class="logo3d">${LOGO(84)}</span><h1 id="shtitle" style="font-size:32px">Welcome to Calora</h1><p class="sub" style="margin:0 0 10px;font-size:17px">Snap. Track. Thrive.</p></div>
  <div class="card stack"><div><h3>Any food allergies?</h3><p class="sub" style="margin:0">Calora will warn you when a scanned or logged food may contain them. You can change this any time in Profile.</p></div>${algChips()}<label class="f">Anything else? Separate with commas<input type="text" id="other" value="${esc(S.other)}" placeholder="e.g. kiwi, mustard, celery"></label><p class="note" style="margin:0">Allergy warnings are estimates and can miss ingredients. Always check the label.</p></div>
@@ -1374,8 +1394,26 @@ const homeHTML=()=>{const standalone=matchMedia('(display-mode: standalone)').ma
  <div class="card" style="margin-top:var(--gap)"><h3>iPhone and iPad</h3><ol class="steplist sub"><li>Open this page's link in Safari.</li><li>Tap the Share button.</li><li>Choose <b>Add to Home Screen</b>, then <b>Add</b>.</li></ol></div>
  <div class="card" style="margin-top:var(--gap)"><h3>Android</h3><ol class="steplist sub"><li>Open this page's link in Chrome.</li><li>Tap the ⋮ menu.</li><li>Choose <b>Add to Home screen</b> or <b>Install app</b>.</li></ol></div>`)};
 
-// Claude first (inside Claude), then Calora's built-in AI on this device, then the built-in food list
-async function estimate(){SH.busy=true;SH.err='';SH.note='';SH.ai=false;SH.items=null;SH.alts=null;SH.prog=null;renderSheet();
+// ---------- Calora AI for meals (assistant function: photo → kind 'photo', typed → kind 'meal') ----------
+let PHOTOLEFT=null;
+const aiAsk=()=>!AI&&aiOn()&&!S.labelOK&&!S.devOnly; // not yet chosen between Calora AI and recognition on this phone
+const aiChoiceHTML=()=>`<div class="card stack"><div><h3 style="margin:0 0 4px">Scan with Calora AI?</h3><p class="sub" style="margin:0">It spots every food on your plate and estimates each portion's calories, protein, carbs and fat. Your photo is sent to Groq, an AI company, only to read it, and Calora doesn't keep it.</p></div>
+ <button class="btn pri bub" data-act="aiyes">${I('cam')}Use Calora AI</button><button class="btn sec bub" data-act="aino">Keep photos on this phone</button><p class="note" style="margin:0">On this phone, recognition is less accurate, finds one food at a time and needs a one-time 150 MB download.</p></div>`;
+const gstep=g=>Math.max(5,r(g*.1/5)*5);
+const gramsHTML=(i,n)=>`<span class="qty"><button class="bub" data-gq="-1" data-n="${n}" aria-label="Less ${esc(i.name)}">${I('minus',2.4)}</button><label class="gin"><input type="number" inputmode="numeric" min="1" max="3000" data-gi="${n}" value="${r(i.g*i.q)}" aria-label="Grams of ${esc(i.name)}"><span>g</span></label><button class="bub" data-gq="1" data-n="${n}" aria-label="More ${esc(i.name)}">${I('plus',2.4)}</button></span>`;
+const fixHTML=i=>`<div class="inline" style="margin-top:8px"><input type="text" id="fixname" maxlength="80" value="${esc(i.name)}" aria-label="What is it really?"><button class="btn sec bub" data-act="fixgo">Update</button></div><p class="note" style="margin:6px 0 0">Type what it really is. Calora keeps the grams and looks it up again.</p>`;
+// a food typed to fix or add: Calora's food list first (free), then Calora AI for anything it doesn't know
+async function lookupFood(text){const L=localParse(text);if(L.length&&L.every(i=>!i.miss))return L;
+ if(!AI&&aiOn())try{const d=await invokeAI({kind:'meal',ask:text.slice(0,300)});if(d.items.length)return d.items.map(aiItem)}catch(e){}
+ return L}
+async function fixItem(){const n=SH.fix,i=SH.items?.[n],t=$('#fixname')?.value.trim();if(!i||!t)return;SH.busyFix=true;
+ const L=await lookupFood(i.g?`${r(i.g*i.q)} g ${t}`:t),ok=L.filter(x=>!x.miss);SH.busyFix=false;SH.fix=null;
+ if(ok.length)SH.items.splice(n,1,...ok);else{i.name=cap(t.slice(0,60));i.est=true;SH.note=`“${t}” isn't in Calora's food list, so its numbers are still the AI's estimate. You can change them after adding.`}
+ $('#res').innerHTML=resHTML()}
+async function addMissed(){const el=$('#addmiss'),t=el?.value.trim();if(!t)return;el.disabled=true;const L=await lookupFood(t);SH.items.push(...L);$('#res').innerHTML=resHTML();$('#addmiss')?.focus()}
+
+// Claude first (inside Claude), then Calora AI (after the user agrees), then Calora's built-in AI on this device, then the built-in food list
+async function estimate(){SH.busy=true;SH.err='';SH.note='';SH.ai=false;SH.fix=null;SH.items=null;SH.alts=null;SH.prog=null;renderSheet();
  const img=SH.mode==='scan'&&SH.blob,al=allergyNames();let asked=false;
  if(AI&&(!img||AIimg||SH.text.trim())){const prompt=`You estimate nutrition for a calorie-tracking app.${img&&AIimg?' Identify every food and drink in the attached photo and estimate the portion sizes you can see.':''}${SH.text.trim()?` The user describes the meal as: «${SH.text.slice(0,600)}»`:''}
 Assume typical recipes and include hidden ingredients such as butter, oil, sauces, dressings, breading and stock.
@@ -1384,9 +1422,10 @@ Reply with JSON only, in exactly this shape:
 {"items":[{"name":"short name with portion, e.g. 2 scrambled eggs","kcal":0,"protein":0,"carbs":0,"fat":0,"fiber":0,"ingredients":["likely ingredients"],"allergens":["allergens likely present"]}]}
 For "allergens", use these words where they apply: peanuts, tree nuts, dairy, eggs, gluten, fish, shellfish, soy, sesame. Also add any of the user's own allergy words that are likely present. Macros are grams. If there is no food, reply {"items":[]}.`;
   try{const v=await askJSON(prompt,img&&AIimg?[SH.blob]:null);asked=true;SH.items=(v.items||[]).slice(0,12).map(fromAI);if(!SH.items.length){SH.items=null;SH.err=img?"Couldn't spot any food. Try another photo, or describe it.":"Couldn't work out any food from that. Try adding more detail."}}catch(e){}}
- if(!SH.items&&img&&!asked&&!AI&&aiOn()&&S.labelOK){asked=true;try{const url=await new Promise(ok=>{const fr=new FileReader();fr.onload=()=>ok(fr.result);fr.readAsDataURL(SH.blob)}),d=await invokeAI({kind:'photo',image:url});
-  if(d.items.length){SH.items=localParse(d.items.map(i=>`${i.grams} g ${i.item}`).join('\n'));SH.ai=true}else SH.err="Couldn't spot any food. Try another photo, or describe it."}
-  catch(e){if(e.status===429)SH.note="You've used today's 3 AI photo scans, so the built-in AI did this one.";asked=false}}
+ if(!SH.items&&img&&!asked&&!AI&&aiOn()&&S.labelOK){asked=true;try{const url=await new Promise(ok=>{const fr=new FileReader();fr.onload=()=>ok(fr.result);fr.readAsDataURL(SH.blob)}),d=await invokeAI({kind:'photo',image:url});PHOTOLEFT=d.left;
+  if(d.items.length){SH.items=d.items.map(aiItem);SH.ai='photo'}else SH.err="Couldn't spot any food. Try another photo, or describe it."}
+  catch(e){if(e.status===429){PHOTOLEFT=0;SH.note="You've used today's 10 AI photo scans, so this phone's built-in AI did this one.";asked=false}
+   else SH.err=e.status===401?'Please sign in again to use Calora AI.':"Calora AI couldn't look at this photo just now. Try again, or describe your meal."}}
  if(!SH.items&&img&&!asked){let tried=null;try{tried=localStorage.getItem(DEVTRY)}catch(e){}  // set while loading: still set means the page died last time
   if(tried&&!SH.devRetry){SH.err="The built-in AI stopped last time, most likely because this phone ran out of memory.";SH.devStuck=true}
   else{SH.devRetry=SH.devStuck=false;try{localStorage.setItem(DEVTRY,'1')}catch(e){}
@@ -1394,7 +1433,10 @@ For "allergens", use these words where they apply: peanuts, tree nuts, dairy, eg
    if(!S.devReady){S.devReady=true;save()}SH.items=[mk(res[0].f)];SH.alts=res.slice(1).map(x=>FOODS.indexOf(x.f))}
   catch(e){SH.err="The built-in AI couldn't load. It needs internet the first time."}
   finally{try{localStorage.removeItem(DEVTRY)}catch(e){}}}}
- if(!SH.items&&SH.text.trim()){SH.items=localParse(SH.text);SH.err=''}
+ if(!SH.items&&!img&&!AI&&aiOn()&&SH.text.trim()){try{const d=await invokeAI({kind:'meal',ask:SH.text.slice(0,600)});
+   if(d.items.length){SH.items=d.items.map(aiItem);SH.ai='meal'}else SH.err="Couldn't work out any food from that. Try adding more detail."}
+  catch(e){SH.note=e.status===429?"You've used today's 25 AI estimates, so these come from Calora's food list.":"Calora AI isn't available just now, so these come from Calora's food list."}}
+ if(!SH.items&&!SH.err&&SH.text.trim())SH.items=localParse(SH.text);
  SH.busy=false;renderSheet()}
 function addItems(items){if(!items.length)return;const L=day(sel).items,m=SH.meal||mealNow();items.forEach(i=>{if(!i.meal)i.meal=m});L.push(...items);SH={};save();closeSheet();render();toast(`Added ${items.length>1?items.length+' items':items[0].name} to ${MEALS.find(([k])=>k===m)[1].toLowerCase()}`,()=>{L.splice(L.length-items.length,items.length);save();render()})}
 $('#file').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const im=new Image();im.onload=()=>{const cv=(z,sq)=>{const c=document.createElement('canvas'),s=Math.min(im.width,im.height),k=Math.min(1,z/Math.max(im.width,im.height));if(sq){c.width=c.height=z;c.getContext('2d').drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,z,z)}else{c.width=r(im.width*k);c.height=r(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height)}return c};
@@ -1437,7 +1479,7 @@ function quickRemove(v){const[t,n]=v.split(':'),L=t==='f'?S.favs:S.meals,[x]=L.s
  toast(`Removed ${x.name} from quick add`,()=>{L.splice(+n,0,x);save();if($('#sheet').open&&sheetKind==='log')renderSheet()})}
 
 // the items in the log sheet's results, as they'd be logged
-const resItems=()=>(SH.items||[]).filter(i=>!i.miss).map((i,n)=>{const o={...i,name:i.q&&i.q!==1?`${i.q} × ${i.name}`:i.name};delete o.b;delete o.st;if(!n&&SH.mode==='scan'&&SH.photo)o.img=SH.photo;return o});
+const resItems=()=>(SH.items||[]).filter(i=>!i.miss).map((i,n)=>{const o={...i,name:i.g?`${i.name} (${fmt(i.g*i.q)} g)`:i.q&&i.q!==1?`${i.q} × ${i.name}`:i.name};delete o.b;delete o.st;if(i.g){delete o.g;delete o.q;delete o.low}if(!n&&SH.mode==='scan'&&SH.photo)o.img=SH.photo;return o});
 function mealSaveHTML(){if(!diaryOn())return'';if(SH.savedMeal)return`<p class="note" role="status" style="margin-top:10px">${I('check',2.4)} Saved “${esc(SH.savedMeal)}”. It's in Quick add next time.</p>`;
  if(!SH.saving)return`<button class="link bub" data-act="savemeal" style="min-height:44px;margin-top:4px">Save as a meal for next time</button>`;
  const def=(SH.text?.trim()||resItems().map(i=>i.name).join(', ')).slice(0,40);
@@ -1546,7 +1588,7 @@ $('#prodfile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)re
   try{const d=await invokeAI({kind:'product',image:c.toDataURL('image/jpeg',.85)});
    if(d.error==='unreadable')PROD.err="Couldn't read the numbers clearly. Type them in from the pack, or try a sharper photo of the nutrition table.";
    else Object.assign(PROD,d.product,{ai:true,allergens:(d.product.allergens||[]).map(a=>AIALG[a]).filter(Boolean)})}
-  catch(err){PROD.err=err.status===429?"You've used today's 3 label reads. Type the numbers in from the pack instead.":"Couldn't read the label just now. Type the numbers in from the pack."}
+  catch(err){PROD.err=err.status===429?"You've used today's 5 label reads. Type the numbers in from the pack instead.":"Couldn't read the label just now. Type the numbers in from the pack."}
   PROD.busy=false;if($('#sheet').open&&sheetKind==='product')renderSheet()};
  im.onerror=()=>toast("That photo couldn't be opened.");im.src=URL.createObjectURL(f)};
 $('#barfile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)scanBarcodePhoto(f)};
@@ -1629,12 +1671,12 @@ async function invokeAI(body){const {data,error}=await sb.functions.invoke('assi
  if(error){const st=error.context?.status;throw Object.assign(new Error('assistant'),{status:st})}
  if(data?.error==='care')throw Object.assign(new Error('care'),{status:'care'});if(body.kind==='chat')AILEFT=data.left;return data}
 const askAssistant=async body=>(await invokeAI(body)).reply;
-const aiFail=(e,kind)=>e.status===429?(kind==='label'?"You've used today's 3 label reads. They come back tomorrow.":"You've used today's 10 AI coach messages. They come back tomorrow, and the built-in coach can still help:\n\n")
+const aiFail=(e,kind)=>e.status===429?(kind==='label'?"You've used today's 5 label reads. They come back tomorrow.":"You've used today's 25 AI coach messages. They come back tomorrow, and the built-in coach can still help:\n\n")
  :e.status===401?'Please sign in again to use the AI coach.':kind==='label'?"Sorry, I couldn't read that label just now. Please try again.":'';
 
 // food labels: the photo goes to Groq only after a one-time OK on this device
 const labelHTML=()=>shh('Use AI for photos')+`<p class="lead" style="margin-top:4px">${LABELNEXT==='file'?'The AI recognises the foods on your plate and estimates how much there is.':LABELNEXT==='prodfile'?"The AI reads the pack's nutrition table and fills in the numbers for you to check.":'Take a photo of the nutrition label or ingredients, and the AI coach will explain it and point out your allergens.'}</p>
- <p class="note">Your photos are sent to Groq, an AI company, only to read them, and Calora doesn't keep them. You agree once on this device. Up to 3 meal photos and 3 labels a day.</p>
+ <p class="note">Your photos are sent to Groq, an AI company, only to read them, and Calora doesn't keep them. You agree once on this device. Up to 10 meal photos and 5 labels a day.</p>
  <button class="btn pri bub" data-act="labelok" style="margin-top:14px">Choose a photo</button><button class="btn sec bub" data-close style="margin-top:10px">Not now</button>`;
 let LABELNEXT='labelfile';
 function pickLabel(){LABELNEXT='labelfile';if(!S.labelOK)return openSheet('label');$('#labelfile').click()}
@@ -1760,9 +1802,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(d.w){const x=day(sel),gw=S.goals.water,was=x.water;x.water=Math.max(0,x.water+ +d.w);waveUntil=Date.now()+60;save();paintWater();
   if(+d.w>0&&!RM){const p=$('[data-w="250"]').getBoundingClientRect();splash(p.left+p.width/2,p.top+p.height/2)}
   if(was<gw&&x.water>=gw)toast('Water goal reached. Nice work!');return}
- if(d.log){const keep=SH.mode&&(SH.text?.trim()||SH.items||SH.photo);if(keep)SH.mode=d.log;else SH={mode:d.log,photo:null,blob:null,text:'',items:null,busy:false,err:''};S.logMode=d.log;save();openSheet('log');if(d.log==='scan'&&!('fab' in d)&&!SH.photo)$('#file').click();return}
+ if(d.log){const keep=SH.mode&&(SH.text?.trim()||SH.items||SH.photo);if(keep)SH.mode=d.log;else SH={mode:d.log,photo:null,blob:null,text:'',items:null,busy:false,err:''};S.logMode=d.log;save();openSheet('log');if(d.log==='scan'&&!('fab' in d)&&!SH.photo&&!aiAsk())$('#file').click();return}
  if(d.mode){if(SH.busy)return;if(d.pre!=null)SH.pre=d.pre;SH.mode=d.mode;SH.items=SH.mode==='describe'&&!AI&&SH.text.trim()?localParse(SH.text):SH.mode==='scan'&&SH.photo?SH.items:null;SH.err='';return renderSheet()}
  if(d.q){const it=SH.items[+d.n];setQ(it,it.q+ +d.q*(it.st||.5));$('#res').innerHTML=resHTML();return}
+ if(d.gq){const it=SH.items[+d.n],g=it.g*it.q;setG(it,g+ +d.gq*gstep(g));$('#res').innerHTML=resHTML();$(`[data-gq="${d.gq}"][data-n="${d.n}"]`)?.focus();return}
+ if(d.fix!==undefined){SH.fix=+d.fix;$('#res').innerHTML=resHTML();const f=$('#fixname');f?.focus();f?.select();return}
  if(d.alt){SH.items[0]=mk(FOODS[+d.alt]);$('#res').innerHTML=resHTML();return}
  if(d.auth)return authAction(d.auth);
  if(d.size){S.size=d.size;save();return render()}
@@ -1802,6 +1846,10 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  case'prodai':readPackLabel();break;
  case'ics':downloadReminders();break;
  case'photoai':LABELNEXT='file';openSheet('label');break;
+ case'aiyes':S.labelOK=true;S.devOnly=false;save();renderSheet();SH.photo?estimate():$('#file').click();break;
+ case'aino':S.devOnly=true;save();renderSheet();$('#file').click();break;
+ case'fixgo':fixItem();break;
+ case'addmiss':addMissed();break;
  case'prodnew':PROD={code:SH.nf,allergens:[]};openSheet('product');break;
  case'prodsave':saveProduct();break;
  case'pickbar':$('#barfile').click();break;
@@ -1849,6 +1897,8 @@ document.addEventListener('submit',e=>{if(e.target.dataset.supform){e.preventDef
   if(t&&h){S.consent={v:1,at:new Date().toISOString()};cErr='';save();render();syncNav();return maybeOnboard()}
   cErr=t?"Calora needs your OK to store your health information. Without it, the app can't work.":'Calora is for people aged 13 and older who agree to the Terms of Service and Privacy Policy.';render();$('#c-terms').checked=t;$('#c-health').checked=h;return}
  const af=e.target.dataset.authform;if(af){e.preventDefault();af==='chpw'?changePassword():authSubmit(af);return}if(e.target.id==='composer'){e.preventDefault();const i=$('#msg');sendMsg(i.value);i.value=''}});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset.gi!==undefined&&SH.items){const it=SH.items[+t.dataset.gi],v=+t.value;if(it&&v>0)setG(it,v);$('#res').innerHTML=resHTML();return}});
+document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const id=e.target.id;if(id==='fixname'){e.preventDefault();fixItem()}else if(id==='addmiss'){e.preventDefault();addMissed()}else if(e.target.dataset?.gi!==undefined){e.preventDefault();e.target.blur()}});
 document.addEventListener('change',e=>{const t=e.target,k=t.dataset.goal;if(!k)return;let v=+t.value;if(!(v>0)){t.value=S.goals[k];return}
  if(k==='kcal'&&v<1200){v=1200;t.value=1200;toast('For safety, the lowest daily goal is 1,200 kcal. Talk to a doctor about anything lower.')}S.goals[k]=r(v);S.goalsSet=true;save()});
 $('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet()});
