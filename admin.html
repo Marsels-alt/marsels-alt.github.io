@@ -2,7 +2,7 @@
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-Uz4hMrWK0FERCkRFPS49aaMklKIUtTUdP3DSRCHpN30=' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' blob: data: https://crsvvpklbpfdxndksogi.supabase.co https://cdn.jsdelivr.net; font-src 'self' data:; media-src 'self' blob:; manifest-src 'self' data:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-DPAMDgauNKAf0Wssn8DHqvUPSbM3KPYVAUfMyoqCKdE=' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' blob: data: https://crsvvpklbpfdxndksogi.supabase.co https://cdn.jsdelivr.net; font-src 'self' data:; media-src 'self' blob:; manifest-src 'self' data:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
@@ -437,7 +437,7 @@ const fmtFor=b=>b==='month'?d=>new Date(d).toLocaleDateString('en-GB',{month:'sh
 // ---------- billing (supabase/billing.sql, written by the stripe-webhook function) ----------
 // Amounts are in US dollars, converted on the day of each payment; Stripe itself keeps euros.
 const usd=c=>c==null?null:money(c,'USD');
-const subLabel=s=>!s?'No plan':s.status==='trialing'?'Free trial':s.status==='past_due'?'Payment failed':s.status==='active'?(s.plan==='yearly'?'Yearly':'Monthly')+(s.cancel_at_period_end?' · cancelling':''):'Cancelled';
+const subLabel=s=>!s?'No plan':s.status==='trialing'?'Free trial'+(s.cancel_at_period_end?' · cancelling':''):s.status==='past_due'?'Payment failed':s.status==='active'?(s.plan==='yearly'?'Yearly':'Monthly')+(s.cancel_at_period_end?' · cancelling':''):'Cancelled';
 const subChip=s=>!s?'<span style="color:var(--muted)">—</span>':chip(subLabel(s),s.status==='active'&&!s.cancel_at_period_end?'ok':s.status==='trialing'?'info':s.status==='past_due'?'warn':'');
 const subList=(rows,none)=>rows.length?rows.map(s=>`<a class="list-row" href="#/customers/${esc(s.user_id)}"><span class="grow"><b>${esc(subLabel(s))}</b><span>${ago(s.updated_at)}</span></span></a>`).join(''):empty('card',none,'');
 const revenueChart=b=>b.months.length?`<div class="pad">${barChart(b.months.map(m=>({t:m.t,usd:Math.round(m.usd_cents/100)})),'usd',C1,{label:'Revenue per month in US dollars',fmtX:fmtFor('month')})}</div>`
