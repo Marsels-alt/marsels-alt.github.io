@@ -2,7 +2,7 @@
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-DPAMDgauNKAf0Wssn8DHqvUPSbM3KPYVAUfMyoqCKdE=' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' blob: data: https://crsvvpklbpfdxndksogi.supabase.co https://cdn.jsdelivr.net; font-src 'self' data:; media-src 'self' blob:; manifest-src 'self' data:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-3rJyeXA9KYTsloH/dIy6Y+WYPmX5cgffDF+eY5hXSUE=' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' blob: data: https://crsvvpklbpfdxndksogi.supabase.co https://cdn.jsdelivr.net; font-src 'self' data:; media-src 'self' blob:; manifest-src 'self' data:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
@@ -274,7 +274,8 @@ const pct=(a,b)=>b?Math.round(a/b*1000)/10+'%':'—';
 const toLocalInput=d=>{if(!d)return'';const x=new Date(d);x.setMinutes(x.getMinutes()-x.getTimezoneOffset());return x.toISOString().slice(0,16)};
 const fromLocalInput=v=>v?new Date(v).toISOString():null;
 const initials=s=>(s||'?').split(/[\s@._-]+/).filter(Boolean).map(w=>w[0]).slice(0,2).join('').toUpperCase();
-const ADMIN_NAMES={'calora.scan@gmail.com':'Calora (you)','tw.trades1@gmail.com':'Partner'};
+// no admin emails in this file: it's a public page, and who the admins are is only for admins to see
+const adminName=e=>!e?'':e===S.user?.email?'You':String(e);
 
 // ---------- icons (hand-drawn strokes) ----------
 const P={home:'M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',chart:'M3 3v18h18M7 15l4-4 3 3 5-6',users:'M16 19v-1a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v1M9 10a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M22 19v-1a4 4 0 0 0-3-3.9M16 3.1a3.5 3.5 0 0 1 0 6.8',
@@ -773,7 +774,7 @@ PAGES.ideas=async id=>{if(id)return ideaPage(id);IDEAS=await run(sb.from('ideas'
    <select data-input="id-f" data-k="sort" aria-label="Sort" style="width:auto">${opts({newest:'Newest',votes:'Most votes',priority:'Priority'},ID.sort)}</select></div><div id="id-list">${ideaRows()}</div></section>`};
 function ideaRows(){const q=ID.q.toLowerCase(),pr={high:0,medium:1,low:2};let L=IDEAS.filter(i=>(ID.status==='all'||(ID.status==='active'?i.status!=='archived':i.status===ID.status))&&(!ID.cat||i.category===ID.cat)&&(!ID.pri||i.priority===ID.pri)&&(!q||(i.title+' '+i.description).toLowerCase().includes(q)));
   if(ID.sort==='votes')L=L.sort((a,b)=>score(b)-score(a));if(ID.sort==='priority')L=L.sort((a,b)=>pr[a.priority]-pr[b.priority]);
-  return L.length?L.map(i=>`<a class="list-row" href="#/ideas/${i.id}"><span class="grow"><b>${esc(i.title)}</b><span>${esc(ICAT[i.category])} · ${esc(ADMIN_NAMES[i.author_email]||i.author_email||'')} · ${fdate(i.created_at)} · ${i.idea_comments?.[0]?.count||0} comments${i.ai_eval?' · AI reviewed':''}</span></span>
+  return L.length?L.map(i=>`<a class="list-row" href="#/ideas/${i.id}"><span class="grow"><b>${esc(i.title)}</b><span>${esc(ICAT[i.category])} · ${esc(adminName(i.author_email))} · ${fdate(i.created_at)} · ${i.idea_comments?.[0]?.count||0} comments${i.ai_eval?' · AI reviewed':''}</span></span>
    <span class="hide-m">${chip(...PRI[i.priority])}</span>${chip(...ISTAT[i.status])}<span class="chip" title="Vote score">${score(i)>0?'+':''}${score(i)}</span></a>`).join('')
    :empty('bulb',IDEAS.length?'No ideas match':'No ideas yet',IDEAS.length?'':'Capture feature ideas, growth experiments and anything worth discussing.',IDEAS.length?'':'<button class="btn pri" data-act="new-idea">Add the first idea</button>')}
 MOUNT.ideas=id=>{if(!id)$('#id-q').addEventListener('input',e=>{ID.q=e.target.value;$('#id-list').innerHTML=ideaRows()})};
@@ -787,16 +788,16 @@ FORM['idea-new']=(f,e)=>{clearErr(f);const title=field(f,'title');if(!title)retu
 let IDEA=null;
 async function ideaPage(id){const[i,c]=await Promise.all([run(sb.from('ideas').select('*,idea_votes(admin_id,value)').eq('id',id).maybeSingle()),run(sb.from('idea_comments').select('*').eq('idea_id',id).order('created_at'))]);
   if(!i)return`<a class="back" href="#/ideas">${I('left')}Idea Lab</a>`+empty('bulb','Idea not found','');IDEA=i;const mine=(i.idea_votes||[]).find(v=>v.admin_id===S.user.id)?.value||0;
-  return`<a class="back" href="#/ideas">${I('left')}Idea Lab</a><div class="ph"><div><h1>${esc(i.title)}</h1><p>${esc(ADMIN_NAMES[i.author_email]||i.author_email||'')} · ${fdate(i.created_at)} · ${chip(...ISTAT[i.status])}</p></div>
+  return`<a class="back" href="#/ideas">${I('left')}Idea Lab</a><div class="ph"><div><h1>${esc(i.title)}</h1><p>${esc(adminName(i.author_email))} · ${fdate(i.created_at)} · ${chip(...ISTAT[i.status])}</p></div>
    <div class="acts"><span class="vote" role="group" aria-label="Your vote"><button class="btn sm" data-act="vote" data-v="1" aria-pressed="${mine===1}" aria-label="Vote up">${I('up1')}</button><span class="chip" title="Total score">${score(i)>0?'+':''}${score(i)}</span><button class="btn sm" data-act="vote" data-v="-1" aria-pressed="${mine===-1}" aria-label="Vote down">${I('dn1')}</button></span>
     ${i.status!=='archived'?`<button class="btn" data-act="idea-archive">Archive</button>`:''}<button class="btn danger" data-act="idea-del">${I('trash')}Delete</button></div></div>
   <div class="grid g-side"><div class="stack"><form class="card pad stack" id="idea-edit" data-form="idea-edit" novalidate>
     <label class="f">Title<input type="text" name="title" value="${esc(i.title)}" maxlength="150" required></label><label class="f">Description<textarea name="description" maxlength="10000" rows="7">${esc(i.description)}</textarea></label>
     <div class="row"><label class="f">Status<select name="status">${opts(ISTAT,i.status)}</select></label><label class="f">Category<select name="category">${opts(ICAT,i.category)}</select></label><label class="f">Priority<select name="priority">${opts(PRI,i.priority)}</select></label></div>
     <p class="err" id="form-err" role="alert"></p><div><button class="btn pri" data-busy="Saving…">Save changes</button></div></form>
-   ${card('Attachments',`<div class="pad stack">${(i.attachments||[]).length?(i.attachments).map((a,n)=>`<div class="list-row" style="padding:6px 0">${I('clip')}<span class="grow"><b>${esc(a.name)}</b><span>${Math.max(1,Math.round(a.size/1024))} KB · ${esc(ADMIN_NAMES[a.by]||a.by||'')}</span></span><button class="btn sm" data-act="att-open" data-n="${n}">${I('down')}Open</button><button class="btn sm ghost danger" data-act="att-del" data-n="${n}" aria-label="Remove ${esc(a.name)}">${I('trash')}</button></div>`).join(''):'<p class="help">No files yet.</p>'}
+   ${card('Attachments',`<div class="pad stack">${(i.attachments||[]).length?(i.attachments).map((a,n)=>`<div class="list-row" style="padding:6px 0">${I('clip')}<span class="grow"><b>${esc(a.name)}</b><span>${Math.max(1,Math.round(a.size/1024))} KB · ${esc(adminName(a.by))}</span></span><button class="btn sm" data-act="att-open" data-n="${n}">${I('down')}Open</button><button class="btn sm ghost danger" data-act="att-del" data-n="${n}" aria-label="Remove ${esc(a.name)}">${I('trash')}</button></div>`).join(''):'<p class="help">No files yet.</p>'}
      <label class="btn" style="cursor:pointer;justify-self:start">${I('upload')}Add file<input type="file" class="vh" data-input="att-add"></label><p class="help">Up to 10 MB. Only the two admins can open these.</p></div>`)}
-   ${card(`Comments (${c.length})`,`<div class="thread">${c.length?c.map(m=>`<div class="msg${m.author_id===S.user.id?' me':''}">${esc(m.body)}<small>${esc(ADMIN_NAMES[m.author_email]||m.author_email)} · ${ago(m.created_at)}</small></div>`).join(''):'<p class="help">No comments yet.</p>'}</div>
+   ${card(`Comments (${c.length})`,`<div class="thread">${c.length?c.map(m=>`<div class="msg${m.author_id===S.user.id?' me':''}">${esc(m.body)}<small>${esc(adminName(m.author_email))} · ${ago(m.created_at)}</small></div>`).join(''):'<p class="help">No comments yet.</p>'}</div>
      <form class="pad" data-form="comment" style="border-top:1px solid var(--line);display:flex;gap:8px"><label class="vh" for="cm">Comment</label><input type="text" id="cm" name="body" maxlength="4000" placeholder="Write a comment…" required><button class="btn pri" data-busy="…">Post</button></form>`)}</div>
   <div class="stack">${aiCard(i)}</div></div>`}
 function aiCard(i){const e=i.ai_eval,p=i.ai_personas;
@@ -848,7 +849,7 @@ PAGES.support=async id=>{if(id)return ticketPage(id);TICKETS=await run(sb.from('
     <select data-input="su-f" data-k="pri" aria-label="Priority" style="width:auto"><option value="">Any priority</option>${opts(PRIO,SU.pri)}</select>
     <select data-input="su-f" data-k="who" aria-label="Assigned" style="width:auto"><option value="">Anyone</option><option value="me" ${SU.who==='me'?'selected':''}>Assigned to me</option><option value="none" ${SU.who==='none'?'selected':''}>Unassigned</option></select></div><div id="su-list">${ticketRows()}</div></section>`};
 function ticketRows(){const q=SU.q.toLowerCase(),L=TICKETS.filter(t=>(SU.tab==='all'||t.status===SU.tab)&&(!SU.pri||t.priority===SU.pri)&&(!SU.who||(SU.who==='me'?t.assigned_to===S.user.email:!t.assigned_to))&&(!q||(t.subject+' '+(t.name||'')+' '+(t.email||'')).toLowerCase().includes(q)));
-  return L.length?L.map(t=>`<a class="list-row" href="#/support/${t.id}"><span class="avatar" style="width:32px;height:32px;background:var(--slate);color:var(--text)">${esc(initials(t.name||t.email))}</span><span class="grow"><b>${esc(t.subject)}</b><span>${esc(t.name||'')} ${esc(t.email||'')} · ${ago(t.last_message_at)}${t.last_from_admin?' · you replied':' · waiting for you'}${t.assigned_to?` · ${esc(ADMIN_NAMES[t.assigned_to]||t.assigned_to)}`:''}</span></span>${t.priority!=='normal'?chip(...PRIO[t.priority]):''}${statusChip(t.status)}</a>`).join('')
+  return L.length?L.map(t=>`<a class="list-row" href="#/support/${t.id}"><span class="avatar" style="width:32px;height:32px;background:var(--slate);color:var(--text)">${esc(initials(t.name||t.email))}</span><span class="grow"><b>${esc(t.subject)}</b><span>${esc(t.name||'')} ${esc(t.email||'')} · ${ago(t.last_message_at)}${t.last_from_admin?' · you replied':' · waiting for you'}${t.assigned_to?` · ${esc(adminName(t.assigned_to))}`:''}</span></span>${t.priority!=='normal'?chip(...PRIO[t.priority]):''}${statusChip(t.status)}</a>`).join('')
    :empty('inbox',TICKETS.length?'No tickets here':'No support tickets yet',TICKETS.length?'':'When customers use Help & support in the app, their messages land here.')}
 ACT['su-tab']=b=>{SU.tab=b.dataset.k;$$('[data-act=su-tab]').forEach(x=>x.setAttribute('aria-selected',x===b));$('#su-list').innerHTML=ticketRows()};
 INPUT['su-f']=e=>{SU[e.target.dataset.k]=e.target.value;$('#su-list').innerHTML=ticketRows()};
@@ -871,7 +872,7 @@ async function ticketPage(id){const[t,msgs,sup,admins]=await Promise.all([run(sb
    <div class="stack"><section class="card"><header><h2>Ticket</h2></header><div class="pad stack">
     <label class="f">Status<select data-input="tk-set" data-k="status">${opts({open:'Open',pending:'Pending',resolved:'Resolved'},t.status)}</select></label>
     <label class="f">Priority<select data-input="tk-set" data-k="priority">${opts(PRIO,t.priority)}</select></label>
-    <label class="f">Assigned to<select data-input="tk-set" data-k="assigned_to"><option value="">Nobody</option>${admins.map(a=>`<option value="${esc(a.email)}" ${t.assigned_to===a.email?'selected':''}>${esc(ADMIN_NAMES[a.email]||a.email)}</option>`).join('')}</select></label></div></section>
+    <label class="f">Assigned to<select data-input="tk-set" data-k="assigned_to"><option value="">Nobody</option>${admins.map(a=>`<option value="${esc(a.email)}" ${t.assigned_to===a.email?'selected':''}>${esc(adminName(a.email))}</option>`).join('')}</select></label></div></section>
    ${card('Customer',u?`<div class="pad stack" style="gap:6px"><b>${esc(u.name||'No name')}</b><span class="help">${esc(u.email)}</span><span class="help">Joined ${fdate(u.created_at)} · ${num(u.days_logged)} days logged · last active ${ago(u.last_active)}</span>
      <a class="btn sm" href="#/customers/${u.id}" style="justify-self:start">View profile</a></div>${cust.tickets.length>1?`<div style="border-top:1px solid var(--line)">${cust.tickets.filter(x=>x.id!==t.id).map(x=>`<a class="list-row" href="#/support/${x.id}"><span class="grow"><b>${esc(x.subject)}</b><span>${fdate(x.created_at)}</span></span>${statusChip(x.status)}</a>`).join('')}</div>`:''}`:empty('users','Customer not found',''))}</div></div>`}
 async function aiReady(){if(S.aiReady==null){try{S.aiStatus=await callFn('admin-ai',{action:'status'});S.aiReady=!!S.aiStatus.configured}catch(_){S.aiReady=false}}return S.aiReady}
