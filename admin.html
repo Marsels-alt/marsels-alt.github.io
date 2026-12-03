@@ -2,7 +2,7 @@
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-zz3dCDth4X5LmhSQ8UaTTaZ6WiSVfR/SvdZa7lo72Zw=' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' blob: data: https://crsvvpklbpfdxndksogi.supabase.co https://cdn.jsdelivr.net; font-src 'self' data:; media-src 'self' blob:; manifest-src 'self' data:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-Uz4hMrWK0FERCkRFPS49aaMklKIUtTUdP3DSRCHpN30=' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' blob: data: https://crsvvpklbpfdxndksogi.supabase.co https://cdn.jsdelivr.net; font-src 'self' data:; media-src 'self' blob:; manifest-src 'self' data:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
@@ -294,7 +294,8 @@ const LOGO=s=>`<svg width="${s}" height="${s}" viewBox="0 0 64 64" aria-hidden="
 
 // ---------- talking to the server ----------
 const nice=m=>({forbidden:'Admins only.',not_signed_in:'Please sign in again.',ai_not_configured:"AI isn't set up yet. Settings → AI explains how to add a free key.",
-  ai_bad_answer:'The AI gave an answer we couldn\'t read. Please try again.',cannot_change_admin:"Admins can't be blocked or deleted here.",not_found:'Not found. It may have been deleted.'})[m]
+  ai_bad_answer:'The AI gave an answer we couldn\'t read. Please try again.',cannot_change_admin:"Admins can't be blocked or deleted here.",stripe_not_connected:"The Stripe key isn't saved in Supabase yet (Edge Functions → Secrets → STRIPE_SECRET_KEY).",
+  nothing_to_withdraw:'Nothing is ready to withdraw yet.',stripe_error:'Stripe refused the request. Check Balances in Stripe.',not_found:'Not found. It may have been deleted.'})[m]
   ||(/ai_429/.test(m)?'The AI is busy (rate limit). Try again in a minute.':/ai_40[13]/.test(m)?'The AI key was rejected. Check it in Supabase → Edge Functions → Secrets.':/ai_5\d\d/.test(m)?'The AI service had a problem. Try again.':m);
 const fail=e=>new Error(nice(e?.message||String(e||'Something went wrong')));
 async function rpc(fn,args){const{data,error}=await sb.rpc(fn,args);if(error)throw fail(error);return data}
@@ -333,7 +334,6 @@ function delta(now,prev,inverse){if(prev==null||now==null)return'';if(!prev&&!no
   return`<span class="delta ${d===0?'flat':(up!==!!inverse)?'up':'down'}">${d>0?'+':''}${d}% vs previous period</span>`}
 const skel=(n=4)=>`<div class="card pad stack">${Array.from({length:n},(_,i)=>`<div class="skel" style="width:${90-i*12}%"></div>`).join('')}</div>`;
 const card=(title,body,link='')=>`<section class="card"><header><h2>${esc(title)}</h2>${link}</header>${body}</section>`;
-const NA_PAY='Payments aren\'t connected yet';
 
 // ---------- charts (SVG, no libraries) ----------
 function niceMax(v){if(v<=4)return 4;const p=10**Math.floor(Math.log10(v)),n=v/p;return(n<=1?1:n<=2?2:n<=5?5:10)*p}
@@ -414,13 +414,13 @@ const C1='var(--s1)',C2='var(--s2)';
 
 // ---------- activity sentences (shared with Activity Log) ----------
 const TYPE={posts:['news','news'],upcoming:['coming soon item','upcoming'],promo_codes:['promo code','promos'],ideas:['idea','ideas'],idea_comments:['idea','ideas'],idea_votes:['idea','ideas'],
-  support_tickets:['ticket','support'],support_messages:['ticket','support'],plans:['plan','revenue'],admin_settings:['settings','settings'],customer:['customer','customers'],session:['session','']};
+  support_tickets:['ticket','support'],support_messages:['ticket','support'],plans:['plan','revenue'],admin_settings:['settings','settings'],customer:['customer','customers'],session:['session',''],payout:['payout','revenue']};
 function actText(a){const t=TYPE[a.item_type]?.[0]||a.item_type||'',l=a.item_label?` “${esc(a.item_label)}”`:'',d=a.details||{};
   const m={signed_in:'Signed in',signed_out:'Signed out',exported:`Exported ${esc(a.item_label||'data')}`,published:`Published ${t}${l}`,unpublished:`Unpublished ${t}${l}`,
     insert:a.item_type==='posts'?`Created news draft${l}`:`Created ${t}${l}`,update:`Edited ${t}${l}`,delete:`Deleted ${t}${l}`,activated:`Activated ${t}${l}`,deactivated:`Deactivated ${t}${l}`,
     shown_in_app:`Showed ${t}${l} in the app`,hidden_from_app:`Hid ${t}${l} from the app`,status_changed:`Moved ${t}${l} from ${esc(String(d.from||'').replace('_',' '))} to ${esc(String(d.to||'').replace('_',' '))}`,
     replied:'Replied to a support ticket',note_added:'Added an internal note to a ticket',commented:'Commented on an idea',voted:'Voted on an idea',vote_removed:'Removed a vote on an idea',
-    blocked_customer:`Blocked customer${l}`,unblocked_customer:`Unblocked customer${l}`,deleted_customer:`Deleted customer${l}`};
+    blocked_customer:`Blocked customer${l}`,unblocked_customer:`Unblocked customer${l}`,deleted_customer:`Deleted customer${l}`,withdrew:`Withdrew${l} to the bank`};
   return m[a.action]||`${esc(a.action)} ${t}${l}`}
 function actLink(a){const p=TYPE[a.item_type]?.[1];if(!p)return'';const id=['posts','upcoming','ideas','idea_comments','idea_votes','support_tickets','support_messages','customer'].includes(a.item_type)&&a.item_id&&a.action!=='delete'&&a.action!=='deleted_customer'?'/'+a.item_id:'';return`#/${p}${id}`}
 const actRow=a=>`<${actLink(a)?`a href="${esc(actLink(a))}"`:'div'} class="list-row"><span class="avatar" style="width:28px;height:28px;font-size:11px">${esc(initials(a.admin_email))}</span><span class="grow"><b style="white-space:normal">${actText(a)}</b><span>${esc(a.admin_email||'')} · ${ago(a.created_at)}</span></span></${actLink(a)?'a':'div'}>`;
@@ -434,31 +434,40 @@ async function series({from,to,bucket,year}){const r=await rpc('admin_series',{p
   return r}
 const fmtFor=b=>b==='month'?d=>new Date(d).toLocaleDateString('en-GB',{month:'short',year:'2-digit'}):b==='year'?d=>String(new Date(d).getFullYear()):d=>new Date(d).toLocaleDateString('en-GB',{day:'numeric',month:'short'});
 
+// ---------- billing (supabase/billing.sql, written by the stripe-webhook function) ----------
+// Amounts are in US dollars, converted on the day of each payment; Stripe itself keeps euros.
+const usd=c=>c==null?null:money(c,'USD');
+const subLabel=s=>!s?'No plan':s.status==='trialing'?'Free trial':s.status==='past_due'?'Payment failed':s.status==='active'?(s.plan==='yearly'?'Yearly':'Monthly')+(s.cancel_at_period_end?' · cancelling':''):'Cancelled';
+const subChip=s=>!s?'<span style="color:var(--muted)">—</span>':chip(subLabel(s),s.status==='active'&&!s.cancel_at_period_end?'ok':s.status==='trialing'?'info':s.status==='past_due'?'warn':'');
+const subList=(rows,none)=>rows.length?rows.map(s=>`<a class="list-row" href="#/customers/${esc(s.user_id)}"><span class="grow"><b>${esc(subLabel(s))}</b><span>${ago(s.updated_at)}</span></span></a>`).join(''):empty('card',none,'');
+const revenueChart=b=>b.months.length?`<div class="pad">${barChart(b.months.map(m=>({t:m.t,usd:Math.round(m.usd_cents/100)})),'usd',C1,{label:'Revenue per month in US dollars',fmtX:fmtFor('month')})}</div>`
+  :empty('card','No revenue yet','Payments show up here as soon as the first one goes through Stripe.');
+const subDonuts=b=>card('Free trial vs paying',`<div class="pad">${donut([{label:'Paying',value:b.paying,color:C1},{label:'Free trial',value:b.trialing,color:C2}],{label:'Free trial vs paying',center:num(b.paying+b.trialing)})}</div>`)
+  +card('Monthly vs yearly',`<div class="pad">${donut([{label:'Monthly',value:b.monthly,color:C1},{label:'Yearly',value:b.yearly,color:C2}],{label:'Monthly vs yearly',center:num(b.monthly+b.yearly)})}</div>`);
+async function subMap(){return Object.fromEntries((await run(sb.from('subscriptions').select('user_id,plan,status,cancel_at_period_end,trial_end,current_period_end,updated_at'))).map(s=>[s.user_id,s]))}
+
 // ================= Overview =================
 let ovp='daily';
-PAGES.overview=async()=>{const[o,sr,act,tix,red]=await Promise.all([rpc('admin_overview',{p_today:startDay(Date.now()).toISOString()}),series(periodRange(ovp)),
+PAGES.overview=async()=>{const[o,sr,act,tix,red,b,subs]=await Promise.all([rpc('admin_overview',{p_today:startDay(Date.now()).toISOString()}),series(periodRange(ovp)),
   run(sb.from('admin_activity').select('*').order('created_at',{ascending:false}).limit(6)),run(sb.from('support_tickets').select('id,subject,name,email,status,priority,last_message_at').order('last_message_at',{ascending:false}).limit(5)),
-  run(sb.from('promo_redemptions').select('created_at,discount_cents,final_cents,promo_codes(code)').order('created_at',{ascending:false}).limit(5)),loadPlans()]);
+  run(sb.from('promo_redemptions').select('created_at,discount_cents,final_cents,promo_codes(code)').order('created_at',{ascending:false}).limit(5)),rpc('admin_billing'),
+  run(sb.from('subscriptions').select('user_id,plan,status,cancel_at_period_end,updated_at').order('updated_at',{ascending:false}).limit(20))]);
   const fx=fmtFor(ovp==='yearly'?'year':periodRange(ovp).bucket),seg=['daily','weekly','monthly','yearly'].map(k=>`<button data-act="ov-period" data-k="${k}" aria-pressed="${ovp===k}">${k[0].toUpperCase()+k.slice(1)}</button>`).join('');
-  const paid=S.plans.filter(p=>p.price_cents>0);
   return`<div class="ph"><div><h1>Overview</h1><p>How Calora is doing right now. Everything here is live data.</p></div>
    <div class="acts"><a class="btn pri" href="#/news/new">${I('news')}Publish news</a><a class="btn" href="#/upcoming/new">${I('cal')}Create deal</a><a class="btn" href="#/promos/new">${I('tag')}Generate promo code</a><button class="btn" data-act="new-idea">${I('bulb')}Add idea</button><a class="btn" href="#/customers">${I('users')}View customers</a></div></div>
   <div class="grid g3">${kpi('Total registered users',num(o.users),`${num(o.google)} with Google · ${num(o.email)} with email`)}${kpi('Active users',num(o.active_7d),'Used the app in the last 7 days')}${kpi('New users today',num(o.new_today))}
-   ${kpi('New users this week',num(o.new_7d),'Last 7 days')}${kpi('Paying subscribers',null,NA_PAY)}${kpi('Monthly recurring revenue (MRR)',null,NA_PAY)}
-   ${kpi('Total revenue',null,NA_PAY)}${kpi('Conversion rate',null,'Needs paid plans and payments')}${kpi('Churn rate',null,'Needs subscriptions')}</div>
+   ${kpi('New users this week',num(o.new_7d),'Last 7 days')}${kpi('Paying subscribers',num(b.paying),`${num(b.trialing)} more on a free trial`)}${kpi('Monthly recurring revenue (MRR)',usd(b.mrr_usd_cents),'In US dollars')}
+   ${kpi('Total revenue',usd(b.revenue_usd_cents),'After refunds, in US dollars')}${kpi('Conversion rate',pct(b.paying,o.users),'Paying subscribers out of all accounts')}${kpi('Churn rate',null,'Needs a few months of subscription history')}</div>
   <div class="grid g2" style="margin-top:16px">
    ${card('User growth',`<div class="pad">${lineChart(sr.buckets,[{key:'signups',label:'New users',color:C1},{key:'active',label:'Active users',color:C2}],{label:'New and active users',fmtX:fx})}</div>`,`<div class="seg" role="group" aria-label="Chart period">${seg}</div>`)}
-   ${card('Revenue over time',empty('card','No revenue yet',`${NA_PAY}. Revenue charts start working as soon as checkout is added.`))}</div>
-  <div class="grid g3" style="margin-top:16px">
-   ${card('Subscription growth',empty('card','No subscriptions yet',NA_PAY+'.'))}
-   ${card('Free vs paid users',`<div class="pad">${donut([{label:'Free',value:o.users,color:C1},{label:'Paid',value:0,color:C2}],{label:'Free vs paid users',center:pct(o.users,o.users)})}<p class="help" style="margin-top:10px">Everyone is on Free until paid plans launch.</p></div>`)}
-   ${card('Plan distribution',`<div class="pad">${donut([{label:'Free',value:o.users,color:C1},...paid.map((p,i)=>({label:p.name,value:0,color:i?'var(--warn)':C2}))],{label:'Plan distribution',center:num(o.users)})}</div>`,'<a href="#/revenue">Plans</a>')}</div>
+   ${card('Revenue over time',revenueChart(b),'<a href="#/revenue">Revenue</a>')}</div>
+  <div class="grid g2" style="margin-top:16px">${subDonuts(b)}</div>
   <div class="grid g2" style="margin-top:16px">
    ${card('Recent activity',act.length?act.map(actRow).join(''):empty('list','No admin activity yet','Publishing, edits and sign-ins appear here.'),'<a href="#/activity">View all</a>')}
    ${card('Latest support tickets',tix.length?tix.map(t=>`<a class="list-row" href="#/support/${t.id}"><span class="grow"><b>${esc(t.subject)}</b><span>${esc(t.name||t.email||'')} · ${ago(t.last_message_at)}</span></span>${statusChip(t.status)}</a>`).join(''):empty('inbox','No support tickets','Messages customers send from the app land here.'),'<a href="#/support">Inbox</a>')}</div>
   <div class="grid g3" style="margin-top:16px">
-   ${card('Latest subscriptions',empty('card','None yet',NA_PAY+'.'))}${card('Recent cancellations',empty('card','None yet',NA_PAY+'.'))}
-   ${card('Latest promo redemptions',red.length?red.map(r=>`<div class="list-row"><span class="grow"><b>${esc(r.promo_codes?.code||'—')}</b><span>${ago(r.created_at)}</span></span><span>−${money(r.discount_cents)}</span></div>`).join(''):empty('tag','No redemptions yet','Codes are redeemed at checkout, once payments exist.'),'<a href="#/promos">Codes</a>')}</div>`};
+   ${card('Latest subscriptions',subList(subs.slice(0,5),'No subscriptions yet'))}${card('Recent cancellations',subList(subs.filter(s=>s.cancel_at_period_end||s.status==='canceled').slice(0,5),'No cancellations'))}
+   ${card('Latest promo redemptions',red.length?red.map(r=>`<div class="list-row"><span class="grow"><b>${esc(r.promo_codes?.code||'—')}</b><span>${ago(r.created_at)}</span></span><span>−${money(r.discount_cents)}</span></div>`).join(''):empty('tag','No redemptions yet','Promo codes aren\'t applied at Stripe checkout yet.'),'<a href="#/promos">Codes</a>')}</div>`};
 ACT['ov-period']=b=>{ovp=b.dataset.k;route()};
 
 // ================= Analytics & Growth =================
@@ -481,7 +490,7 @@ PAGES.analytics=async()=>{const r=anRange();if(r.to<=r.from)throw new Error('The
    ${kpi('Promo redemptions',num(n.redemptions),'',delta(n.redemptions,p.redemptions))}${kpi('Discount given',money(n.discount_cents),'Through promo codes')}</div>
   <div class="grid g2" style="margin-top:16px">${card('Registrations',`<div class="pad">${barChart(s.buckets,'signups',C1,{label:'Registrations',fmtX:fx})}</div>`)}${card('Active users',`<div class="pad">${lineChart(s.buckets,[{key:'active',label:'Active users',color:C2}],{label:'Active users',fmtX:fx})}</div>`)}</div>
   <div class="grid g2" style="margin-top:16px">
-   ${card('Subscriptions & revenue',`<div class="pad stack"><div class="note">${I('info')}<span><b>${NA_PAY}.</b> These start measuring automatically once checkout exists: subscriber growth, revenue growth, plan conversion, free-to-paid conversion, churn, cancellation trends and average revenue per paying user.</span></div>
+   ${card('Subscriptions & revenue',`<div class="pad stack"><div class="note">${I('info')}<span><b>Trends aren't tracked yet.</b> Today's totals (revenue, MRR, subscribers, refunds) are on the <a href="#/revenue">Revenue</a> page. These trends need a few months of subscription history first.</span></div>
      <div class="tw"><table><tbody>${['Subscriber growth','Revenue growth','Plan conversion','Free-to-paid conversion','Churn','Cancellation trends','Average revenue per paying user'].map(x=>`<tr><td>${x}</td><td class="num" style="color:var(--muted)">Not available</td></tr>`).join('')}</tbody></table></div></div>`)}
    ${card('Promo code performance',codes.length?`<div class="tw"><table><thead><tr><th>Code</th><th class="num">Uses</th><th class="num">Discount given</th><th class="num">Revenue</th></tr></thead><tbody>${codes.map(c=>{const x=stats[c.id]||{};return`<tr><td><b>${esc(c.code)}</b> <span class="sub">${c.percent}% off${c.active?'':' · inactive'}</span></td><td class="num">${num(x.uses||0)}${c.max_uses?` / ${num(c.max_uses)}`:''}</td><td class="num">${money(x.discount_cents)}</td><td class="num">${money(x.revenue_cents)}</td></tr>`}).join('')}</tbody></table></div>`:empty('tag','No promo codes yet','','<a class="btn" href="#/promos/new">Create one</a>'),'<a href="#/promos">Manage</a>')}</div>`};
 ACT['an-range']=b=>{AN.range=b.dataset.k;if(AN.range==='custom'&&!AN.from){AN.to=new Date().toISOString().slice(0,10);AN.from=daysAgo(29).toISOString().slice(0,10)}route()};
@@ -495,12 +504,12 @@ ACT['an-export']=async b=>busy(b,async()=>{if(!anData)return;download(`calora-an
 // ================= Customers =================
 const CU={q:'',filter:'all',sort:'newest',page:0,size:25};
 const statusChip=s=>chip(({open:'Open',pending:'Pending',resolved:'Resolved'})[s]||s,s==='open'?'warn':s==='resolved'?'ok':'info');
-const custRow=c=>`<tr class="link" data-href="#/customers/${c.id}"><td><a href="#/customers/${c.id}" style="text-decoration:none"><b>${esc(c.name||'No name')}</b></a><span class="sub">${esc(c.email)}</span></td><td class="hide-m">${fdate(c.created_at)}</td>
-  <td>Free</td><td>${c.banned?chip('Blocked','bad'):c.admin?chip('Admin','acc'):c.last_active&&Date.now()-new Date(c.last_active)<30*864e5?chip('Active','ok'):chip('Inactive')}</td><td class="hide-m" style="color:var(--muted)">—</td>
+const custRow=(c,s)=>`<tr class="link" data-href="#/customers/${c.id}"><td><a href="#/customers/${c.id}" style="text-decoration:none"><b>${esc(c.name||'No name')}</b></a><span class="sub">${esc(c.email)}</span></td><td class="hide-m">${fdate(c.created_at)}</td>
+  <td>${c.admin?'Owner':esc(subLabel(s))}</td><td>${c.banned?chip('Blocked','bad'):c.admin?chip('Admin','acc'):c.last_active&&Date.now()-new Date(c.last_active)<30*864e5?chip('Active','ok'):chip('Inactive')}</td><td class="hide-m">${c.admin?'<span style="color:var(--muted)">Never pays</span>':subChip(s)}</td>
   <td class="hide-m">${c.promo?esc(c.promo):'<span style="color:var(--muted)">—</span>'}</td><td class="num hide-m">${num(c.days_logged)}</td><td class="hide-m">${ago(c.last_active)}</td></tr>`;
-async function custList(){const r=await rpc('admin_customers',{p_q:CU.q,p_filter:CU.filter,p_sort:CU.sort,p_limit:CU.size,p_offset:CU.page*CU.size});
+async function custList(){const[r,subs]=await Promise.all([rpc('admin_customers',{p_q:CU.q,p_filter:CU.filter,p_sort:CU.sort,p_limit:CU.size,p_offset:CU.page*CU.size}),subMap()]);
   const pages=Math.max(1,Math.ceil(r.total/CU.size));
-  return r.rows.length?`<div class="tw"><table><thead><tr><th>Customer</th><th class="hide-m">Registered</th><th>Plan</th><th>Status</th><th class="hide-m">Payment</th><th class="hide-m">Promo used</th><th class="num hide-m">Days logged</th><th class="hide-m">Last active</th></tr></thead><tbody>${r.rows.map(custRow).join('')}</tbody></table></div>
+  return r.rows.length?`<div class="tw"><table><thead><tr><th>Customer</th><th class="hide-m">Registered</th><th>Plan</th><th>Status</th><th class="hide-m">Payment</th><th class="hide-m">Promo used</th><th class="num hide-m">Days logged</th><th class="hide-m">Last active</th></tr></thead><tbody>${r.rows.map(c=>custRow(c,subs[c.id])).join('')}</tbody></table></div>
    <div class="pager"><span>${num(CU.page*CU.size+1)}–${num(CU.page*CU.size+r.rows.length)} of ${num(r.total)}</span><span style="display:flex;gap:6px"><button class="btn sm" data-act="cu-page" data-d="-1" ${CU.page?'':'disabled'}>${I('left')}Previous</button><button class="btn sm" data-act="cu-page" data-d="1" ${CU.page+1<pages?'':'disabled'}>Next${I('right')}</button></span></div>`
    :empty('users',CU.q||CU.filter!=='all'?'No customers match':'No customers yet',CU.q||CU.filter!=='all'?'Try a different search or filter.':'')}
 PAGES.customers=async id=>{if(id)return customerPage(id);const list=await custList();
@@ -518,52 +527,49 @@ ACT['cu-page']=b=>{CU.page=Math.max(0,CU.page+ +b.dataset.d);reloadCust()};
 ACT['cu-export']=b=>busy(b,async()=>{const rows=[];for(let o=0;o<5000;o+=100){const r=await rpc('admin_customers',{p_q:CU.q,p_filter:CU.filter,p_sort:CU.sort,p_limit:100,p_offset:o});rows.push(...r.rows);if(r.rows.length<100)break}
   download(`calora-customers-${new Date().toISOString().slice(0,10)}.csv`,[['name','email','registered','sign_in_method','status','days_logged','last_active','promo_used'],...rows.map(c=>[c.name,c.email,c.created_at,c.provider,c.banned?'blocked':'ok',c.days_logged,c.last_active,c.promo])]);
   await rpc('log_admin',{p_action:'exported',p_label:`customer list (${rows.length})`});toast(`Downloaded ${rows.length} customers`)});
-async function customerPage(id){const d=await rpc('admin_customer',{p_id:id}),u=d.user;if(!u)return`<a class="back" href="#/customers">${I('left')}Customers</a>`+empty('users','Customer not found','They may have deleted their account.');
+async function customerPage(id){const[d,sub,pays]=await Promise.all([rpc('admin_customer',{p_id:id}),run(sb.from('subscriptions').select('*').eq('user_id',id).maybeSingle()),
+  run(sb.from('payments').select('id,kind,amount_cents,currency,amount_usd_cents,plan,created_at').eq('user_id',id).order('created_at',{ascending:false}).limit(24))]),u=d.user;if(!u)return`<a class="back" href="#/customers">${I('left')}Customers</a>`+empty('users','Customer not found','They may have deleted their account.');
   const months=(d.months||[]).map(m=>({t:m.m+'-01',days:m.days}));
   return`<a class="back" href="#/customers">${I('left')}Customers</a><div class="ph"><div><h1>${esc(u.name||u.email)}</h1><p>${esc(u.email)} ${u.admin?chip('Admin','acc'):''} ${u.banned?chip('Blocked','bad'):''} ${chip(u.provider==='google'?'Google':'Email')}</p></div>
    <div class="acts"><a class="btn" href="mailto:${esc(u.email)}">${I('mail')}Email</a>${u.admin?'':`<button class="btn" data-act="cu-ban" data-id="${u.id}" data-on="${u.banned?0:1}" data-email="${esc(u.email)}">${I('lock')}${u.banned?'Unblock':'Block'}</button><button class="btn danger" data-act="cu-del" data-id="${u.id}" data-email="${esc(u.email)}">${I('trash')}Delete</button>`}</div></div>
   <div class="grid g-side"><div class="stack">
    ${card('Account activity',`<div class="pad"><div class="grid g3">${kpi('Days logged',num(u.days_logged))}${kpi('First log',d.first_log?fdate(d.first_log):'—')}${kpi('Last active',u.last_active?ago(u.last_active):'—')}</div>
      <div style="margin-top:14px">${months.length?barChart(months,'days',C1,{label:'Days logged per month',fmtX:fmtFor('month'),h:170}):'<p class="help">No food logged yet.</p>'}</div><p class="help">Counts only. What they ate is private.</p></div>`)}
-   ${card('Subscription history',empty('card','Free plan',NA_PAY+'. Subscriptions, renewals and refunds will be listed here.'))}
+   ${card('Subscription history',pays.length?pays.map(p=>`<div class="list-row"><span class="grow"><b>${p.kind==='refund'?'Refund':(p.plan==='yearly'?'Yearly':'Monthly')+' payment'}</b><span>${fdate(p.created_at)} · ${money(p.amount_cents,p.currency.toUpperCase())} paid</span></span><span>${p.kind==='refund'?'−':''}${usd(p.amount_usd_cents)}</span></div>`).join('')
+     :empty('card',u.admin?'Owner account':'No payments yet',u.admin?'Owners never pay.':sub?'Payments appear here when Stripe charges the card.':''))}
    ${card('Support tickets',d.tickets.length?d.tickets.map(t=>`<a class="list-row" href="#/support/${t.id}"><span class="grow"><b>${esc(t.subject)}</b><span>${fdate(t.created_at)}</span></span>${statusChip(t.status)}</a>`).join(''):empty('inbox','No tickets',''))}</div>
    <div class="stack">${card('Profile',`<div class="tw"><table><tbody>
      <tr><td style="color:var(--muted)">Registered</td><td>${fdate(u.created_at)}</td></tr><tr><td style="color:var(--muted)">Last sign-in</td><td>${fdt(u.last_sign_in_at)}</td></tr>
      <tr><td style="color:var(--muted)">Sign-in method</td><td>${u.provider==='google'?'Google':'Email & password'}</td></tr><tr><td style="color:var(--muted)">Email confirmed</td><td>${u.confirmed?'Yes':'No'}</td></tr>
-     <tr><td style="color:var(--muted)">Plan</td><td>Free</td></tr><tr><td style="color:var(--muted)">Payment status</td><td style="color:var(--muted)">Not available</td></tr></tbody></table></div>`)}
+     <tr><td style="color:var(--muted)">Plan</td><td>${u.admin?'Owner (never pays)':esc(subLabel(sub))}</td></tr>
+     <tr><td style="color:var(--muted)">${sub?.status==='trialing'?'Trial ends':sub?.cancel_at_period_end?'Access until':'Renews'}</td><td>${sub&&!u.admin?fdate(sub.status==='trialing'?sub.trial_end:sub.current_period_end):'—'}</td></tr></tbody></table></div>`)}
     ${card('Promo codes used',d.redemptions.length?d.redemptions.map(r=>`<div class="list-row"><span class="grow"><b>${esc(r.code)}</b><span>${fdate(r.at)} · ${esc(r.plan||'')}</span></span>−${money(r.discount_cents)}</div>`).join(''):empty('tag','None',''))}</div></div>`}
 ACT['cu-ban']=async b=>{const on=b.dataset.on==='1';if(on&&!await confirmBox('Block this customer?',`<b>${esc(b.dataset.email)}</b> won't be able to sign in until you unblock them. Their data is kept.`,{ok:'Block'}))return;
   busy(b,async()=>{await callFn('admin',{action:'ban',id:b.dataset.id,on});toast(on?'Customer blocked':'Customer unblocked');route()})};
 ACT['cu-del']=async b=>{if(!await confirmBox('Delete this customer?',`This permanently deletes <b>${esc(b.dataset.email)}</b>'s account, food logs, settings and support tickets. It can't be undone.`,{ok:'Delete permanently',danger:1,typed:b.dataset.email}))return;
   busy(b,async()=>{await callFn('admin',{action:'delete',id:b.dataset.id});toast('Customer deleted');location.hash='#/customers'})};
 
-// ================= Revenue & Plans =================
-// Premium waitlist: real sign-ups from the app (supabase/premium.sql), shown before any checkout exists
-async function waitlistCard(){const{data,count,error}=await sb.from('premium_waitlist').select('email,created_at',{count:'exact'}).order('created_at',{ascending:false}).limit(50);
-  if(error)return`<section class="card" style="margin-top:16px"><header><h2>Premium waitlist</h2></header>${empty('info','Waitlist not set up yet','Run <code>supabase/premium.sql</code> in the Supabase SQL Editor.')}</section>`;
-  return`<section class="card" style="margin-top:16px"><header><h2>Premium waitlist</h2><span class="help">${count||0} ${count===1?'person':'people'} want Premium · newest first</span></header>${
-   data.length?`<div class="tw"><table><thead><tr><th>Email</th><th>Joined</th></tr></thead><tbody>${data.map(w=>`<tr><td>${esc(w.email||'(no email)')}</td><td>${esc(new Date(w.created_at).toLocaleDateString())}</td></tr>`).join('')}</tbody></table></div>`
-   :empty('users','No one yet','Customers can join from Profile → Calora Premium in the app.')}</section>`}
-PAGES.revenue=async plan=>{const[plans,o,s]=await Promise.all([loadPlans(),rpc('admin_overview',{p_today:startDay(Date.now()).toISOString()}),series(periodRange('daily'))]);
-  if(plan)return planPage(plans.find(p=>p.id===plan),o,s);
-  const growth=delta(s.now.signups,s.prev.signups);
-  return`<div class="ph"><div><h1>Revenue & Plans</h1><p>Plans, prices and (once checkout exists) revenue.</p></div><div class="acts"><button class="btn pri" data-act="plan-edit">${I('plus')}Add plan</button></div></div>
-  <div class="note acc" style="margin-bottom:16px">${I('info')}<span><b>${NA_PAY}.</b> Nobody can be charged yet, so revenue, MRR, renewals and refunds show as not available instead of $0. Prices you set here are used for promo code previews and are ready for checkout later. Owners never pay.</span></div>
-  <div class="grid g4">${kpi('Total revenue',null,NA_PAY)}${kpi('Monthly recurring revenue',null,NA_PAY)}${kpi('Paying subscribers',null,NA_PAY)}${kpi('Refunds',null,NA_PAY)}</div>
-  ${await waitlistCard()}
-  <section class="card" style="margin-top:16px"><header><h2>Plan breakdown</h2><span class="help">Click a plan for details</span></header><div class="tw"><table><thead><tr><th>Plan</th><th class="num">Subscribers</th><th class="num">Price</th><th class="num">Revenue</th><th>Growth (30 days)</th><th></th></tr></thead><tbody>
-   ${plans.map(p=>{const free=p.price_cents===0;return`<tr class="link" data-href="#/revenue/${esc(p.id)}"><td><b>${esc(p.name)}</b> <span class="sub">${free?'Everyone starts here':p.on_sale?'Marked on sale · no checkout yet':'Not on sale'}</span></td>
-     <td class="num">${free?num(o.users):'<span style="color:var(--muted)">—</span>'}</td><td class="num">${free?money(0,p.currency):money(p.price_cents,p.currency)+(p.interval?` / ${p.interval}`:'')}</td>
-     <td class="num">${free?money(0,p.currency):'<span style="color:var(--muted)">—</span>'}</td><td>${free?growth||'—':'<span style="color:var(--muted)">Not available</span>'}</td>
-     <td class="num"><button class="btn sm ghost" data-act="plan-edit" data-id="${esc(p.id)}" aria-label="Edit ${esc(p.name)}">${I('edit')}</button></td></tr>`}).join('')}</tbody></table></div>
-   ${plans.some(p=>p.price_cents>0)?'':`<div class="pad"><p class="help">No paid plans yet. Add your Monthly and Yearly plans with their real prices when you've decided them.</p></div>`}</section>
-  <div class="grid g2" style="margin-top:16px">${card('Free vs paid',`<div class="pad">${donut([{label:'Free',value:o.users,color:C1},{label:'Paid',value:0,color:C2}],{label:'Free vs paid',center:num(o.users)})}</div>`)}
-   ${card('Monthly vs yearly subscriptions',empty('card','No subscriptions yet',NA_PAY+'.'))}</div>`};
-function planPage(p,o,s){if(!p)return`<a class="back" href="#/revenue">${I('left')}Revenue & Plans</a>`+empty('card','Plan not found','');const free=p.price_cents===0,n=s.now;
-  return`<a class="back" href="#/revenue">${I('left')}Revenue & Plans</a><div class="ph"><div><h1>${esc(p.name)}</h1><p>${free?'Free plan':`${money(p.price_cents,p.currency)} / ${p.interval||'one-time'}`} · ${p.on_sale?'Marked on sale':'Not on sale'}</p></div><div class="acts"><button class="btn" data-act="plan-edit" data-id="${esc(p.id)}">${I('edit')}Edit plan</button></div></div>
-  <div class="grid g4">${kpi('Subscribers',free?num(o.users):null,free?'All registered users':NA_PAY)}${kpi('Revenue',free?money(0):null,free?'':NA_PAY)}
-   ${kpi('Conversion',null,free?'Needs paid plans':NA_PAY)}${kpi('7-day retention',free&&n.d7_cohort?pct(n.d7_kept,n.d7_cohort):null,free?'New users in the last 30 days who came back after a week':NA_PAY)}</div>
-  <div style="margin-top:16px">${card('Churn',empty('card',free?'Not applicable':'Not available',free?'Free users don\'t churn from a subscription.':NA_PAY+'.'))}</div>`}
+// ================= Revenue =================
+// Money waits in Stripe (euros). Withdraw sends the whole available balance to the bank account saved in Stripe,
+// through the admin server function (admin_ok checked there); the panel never sees a Stripe key.
+async function balanceCard(){let b;try{b=await callFn('admin',{action:'balance'})}catch(e){
+  return card('Withdraw',empty('card','Balance not available',esc(e.message)))}
+  const can=b.available_eur_cents>=100;
+  return card('Withdraw',`<div class="pad stack"><div class="grid g2">${kpi('Ready to withdraw',usd(b.available_usd_cents),'Converted from euros at today\'s rate')}${kpi('On the way',usd(b.pending_usd_cents),'Recent payments Stripe is still settling')}</div>
+   <button class="btn pri" data-act="withdraw" data-eur="${b.available_eur_cents}" ${can?'':'disabled'}>${I('down')}Withdraw to bank</button>
+   <p class="help">Sends everything that's ready to the bank account saved in Stripe. It usually arrives in 1–3 business days.${can?'':' Nothing is ready to withdraw yet.'}</p></div>`)}
+PAGES.revenue=async()=>{const[b,pays,plans,bal]=await Promise.all([rpc('admin_billing'),run(sb.from('payments').select('id,kind,amount_usd_cents,plan,created_at').order('created_at',{ascending:false}).limit(10)),loadPlans(),balanceCard()]);
+  return`<div class="ph"><div><h1>Revenue</h1><p>Subscriptions sold through Stripe. Amounts are in US dollars, converted on the day of each payment.</p></div></div>
+  <div class="grid g4">${kpi('Total revenue',usd(b.revenue_usd_cents),'After refunds')}${kpi('Monthly recurring revenue',usd(b.mrr_usd_cents),'Yearly plans count as a twelfth')}
+   ${kpi('Paying subscribers',num(b.paying),`${num(b.trialing)} on a free trial · ${num(b.canceling)} cancelling`)}${kpi('Refunds',usd(b.refunds_usd_cents),`${num(b.refunds)} refund${b.refunds===1?'':'s'}`)}</div>
+  <div class="grid g2" style="margin-top:16px">${bal}${card('Revenue per month',revenueChart(b))}</div>
+  <div class="grid g2" style="margin-top:16px">${subDonuts(b)}</div>
+  <section class="card" style="margin-top:16px"><header><h2>Latest payments</h2></header>${pays.length?`<div class="tw"><table><thead><tr><th>Date</th><th>What</th><th class="num">Amount</th></tr></thead><tbody>${pays.map(p=>`<tr><td>${fdate(p.created_at)}</td><td>${p.kind==='refund'?'Refund':(p.plan==='yearly'?'Yearly':'Monthly')+' plan'}</td><td class="num">${p.kind==='refund'?'−':''}${usd(p.amount_usd_cents)}</td></tr>`).join('')}</tbody></table></div>`:empty('card','No payments yet','Free trials cost nothing, so they show up here once they turn into paid months.')}</section>
+  <section class="card" style="margin-top:16px"><header><h2>Promo price list</h2><button class="btn sm" data-act="plan-edit">${I('plus')}Add</button></header>
+   <div class="pad"><p class="help">Only used to preview promo code discounts. What customers actually pay is set in Stripe.</p></div><div class="tw"><table><thead><tr><th>Name</th><th class="num">Price</th><th></th></tr></thead><tbody>
+   ${plans.map(p=>`<tr><td><b>${esc(p.name)}</b></td><td class="num">${money(p.price_cents,p.currency)}${p.interval?` / ${p.interval}`:''}</td><td class="num"><button class="btn sm ghost" data-act="plan-edit" data-id="${esc(p.id)}" aria-label="Edit ${esc(p.name)}">${I('edit')}</button></td></tr>`).join('')}</tbody></table></div></section>`};
+ACT.withdraw=async b=>{if(!await confirmBox('Withdraw to bank?',`Stripe sends <b>€${(b.dataset.eur/100).toFixed(2)}</b> (everything that's ready) to the bank account saved in Stripe. It usually arrives in 1–3 business days.`,{ok:'Withdraw'}))return;
+  busy(b,async()=>{const r=await callFn('admin',{action:'payout'});toast(r.arrival_date?`On its way · expected ${fdate(r.arrival_date*1000)}`:'Withdrawal started');route()})};
 ACT['plan-edit']=async b=>{const p=S.plans.find(x=>x.id===b.dataset.id)||{currency:'USD',interval:'month',on_sale:false,price_cents:0,sort:S.plans.length};const isNew=!b.dataset.id;
   modal({title:isNew?'Add plan':'Edit plan',body:`<form id="plan-form" data-form="plan" class="stack" novalidate>
    <label class="f">Plan name<input type="text" name="name" value="${esc(p.name||'')}" maxlength="60" required autofocus placeholder="e.g. Monthly"></label>
@@ -571,7 +577,7 @@ ACT['plan-edit']=async b=>{const p=S.plans.find(x=>x.id===b.dataset.id)||{curren
     <label class="f">Currency<input type="text" name="currency" value="${esc(p.currency)}" maxlength="3" pattern="[A-Za-z]{3}" required></label>
     <label class="f">Billing<select name="interval" ${p.id==='free'?'disabled':''}><option value="month" ${p.interval==='month'?'selected':''}>Monthly</option><option value="year" ${p.interval==='year'?'selected':''}>Yearly</option></select></label></div>
    <label class="switch"><input type="checkbox" name="on_sale" ${p.on_sale?'checked':''} ${p.id==='free'?'disabled':''}>Mark as on sale</label>
-   <p class="help">Marking a plan on sale doesn't charge anyone. Checkout and payments still need to be built.</p><p class="err" id="plan-err" role="alert"></p></form>`,
+   <p class="help">Only used for promo code previews. What customers pay is set in Stripe.</p><p class="err" id="plan-err" role="alert"></p></form>`,
    actions:`${!isNew&&p.id!=='free'?`<button class="btn danger" data-act="plan-del" data-id="${esc(p.id)}" style="margin-right:auto">${I('trash')}Delete</button>`:''}<button class="btn" data-act="modal-close">Cancel</button><button class="btn pri" form="plan-form">Save plan</button>`});
   $('#plan-form').dataset.id=p.id||''};
 FORM.plan=f=>{const name=f.name.value.trim(),price=Math.round(parseFloat(f.price.value||'0')*100),cur=f.currency.value.trim().toUpperCase(),id=f.dataset.id;
@@ -579,7 +585,7 @@ FORM.plan=f=>{const name=f.name.value.trim(),price=Math.round(parseFloat(f.price
   const row={name,currency:cur};if(id!=='free')Object.assign(row,{price_cents:price,interval:f.interval.value,on_sale:f.on_sale.checked});
   const btn=$('#modal footer .pri');busy(btn,async()=>{if(id)await run(sb.from('plans').update(row).eq('id',id));
     else{const slug=name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,30)||'plan';await run(sb.from('plans').insert({...row,id:slug.length<2?slug+'-1':slug,sort:S.plans.length}))}
-    closeModal();toast('Plan saved');route()})};
+    closeModal();toast('Saved');route()})};
 ACT['plan-del']=async b=>{closeModal();if(!await confirmBox('Delete this plan?','Promo codes limited to this plan are deleted too. This can\'t be undone.',{ok:'Delete plan',danger:1}))return;
   busy(b,async()=>{await run(sb.from('plans').delete().eq('id',b.dataset.id));toast('Plan deleted');location.hash='#/revenue';route()})};
 
@@ -705,7 +711,7 @@ let CODES=[],CSTATS={};
 const codeState=c=>!c.active?['Inactive','']:c.expires_at&&new Date(c.expires_at)<=new Date()?['Expired','warn']:c.max_uses&&(CSTATS[c.id]?.uses||0)>=c.max_uses?['Used up','warn']:['Active','ok'];
 PAGES.promos=async sub=>{await loadPlans();if(sub==='new')return promoNew();[CODES,CSTATS]=await Promise.all([run(sb.from('promo_codes').select('*').order('created_at',{ascending:false})),rpc('admin_promo_stats')]);
   const pn=id=>id?S.plans.find(p=>p.id===id)?.name||id:'All paid plans';
-  return`<div class="ph"><div><h1>Promo Codes</h1><p>Codes are checked by the server at checkout, so nobody can change a discount in the app.</p></div><div class="acts"><a class="btn pri" href="#/promos/new">${I('plus')}Generate promo code</a></div></div>
+  return`<div class="ph"><div><h1>Promo Codes</h1><p>Discount codes and their previews. They aren't applied at Stripe checkout yet.</p></div><div class="acts"><a class="btn pri" href="#/promos/new">${I('plus')}Generate promo code</a></div></div>
   ${S.plans.some(p=>p.price_cents>0)?'':`<div class="note" style="margin-bottom:16px">${I('info')}<span>No paid plans with prices yet, so codes can't be used by customers. <a href="#/revenue">Add your plans</a> to see real price previews.</span></div>`}
   <section class="card">${CODES.length?`<div class="tw"><table><thead><tr><th>Code</th><th>Discount</th><th class="hide-m">Plan</th><th class="num">Uses</th><th class="hide-m">Expires</th><th>Status</th><th class="num">Actions</th></tr></thead><tbody>${CODES.map(c=>{const st=CSTATS[c.id]||{};return`<tr>
    <td><b style="font-family:ui-monospace,Menlo,monospace">${esc(c.code)}</b>${c.email?`<span class="sub">Only for ${esc(c.email)}</span>`:''}</td><td>${c.percent}% off</td><td class="hide-m">${esc(pn(c.plan_id))}</td>
@@ -746,7 +752,7 @@ ACT['code-del']=async b=>{if(!await confirmBox(`Delete ${b.dataset.code}?`,'The 
   busy(b,async()=>{await run(sb.from('promo_codes').delete().eq('id',b.dataset.id));toast('Code deleted');route()})};
 ACT['code-stats']=b=>{const c=CODES.find(x=>x.id===b.dataset.id),s=CSTATS[c.id]||{uses:0,discount_cents:0,revenue_cents:0,customers:[]};
   modal({title:`${c.code}: redemptions`,body:`<div class="grid g2">${kpi('Redemptions',num(s.uses))}${kpi('Remaining uses',c.max_uses?num(Math.max(0,c.max_uses-s.uses)):'Unlimited')}${kpi('Revenue generated',money(s.revenue_cents))}${kpi('Discount given',money(s.discount_cents))}</div>
-   <div><b>Customers who used it</b>${s.customers.length?`<ul>${s.customers.map(e=>`<li>${esc(e)}</li>`).join('')}</ul>`:'<p class="help">Nobody yet. Redemptions are recorded at checkout once payments exist.</p>'}</div>`})};
+   <div><b>Customers who used it</b>${s.customers.length?`<ul>${s.customers.map(e=>`<li>${esc(e)}</li>`).join('')}</ul>`:'<p class="help">Nobody yet. Codes aren\'t applied at Stripe checkout yet.</p>'}</div>`})};
 
 // ================= pages: idea lab, support, activity, settings =================
 const ISTAT={idea:['Idea',''],under_review:['Under review','info'],testing:['Testing','warn'],approved:['Approved','ok'],rejected:['Rejected','bad'],archived:['Archived','']};
