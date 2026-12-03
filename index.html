@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-nSc04j6KnkDctrH5A4QCDBuHgCqd4+EK59J8ew9HbX8=' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' blob: data: https://crsvvpklbpfdxndksogi.supabase.co https://cdn.jsdelivr.net https://huggingface.co https://*.huggingface.co https://*.hf.co https://world.openfoodfacts.org https://fastly.jsdelivr.net; font-src 'self' data:; media-src 'self' blob:; manifest-src 'self' data:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-qvngyDWGJIseCUMIwIbR7atH7v46b0snV7Yviz8guiI=' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' blob: data: https://crsvvpklbpfdxndksogi.supabase.co https://cdn.jsdelivr.net https://huggingface.co https://*.huggingface.co https://*.hf.co https://world.openfoodfacts.org https://fastly.jsdelivr.net; font-src 'self' data:; media-src 'self' blob:; manifest-src 'self' data:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Today — Calora</title>
 <meta name="description" content="Snap a photo or describe your meal and Calora estimates its calories, protein, carbs and fat.">
@@ -356,7 +356,7 @@ main{container-type:inline-size}
 <ul>
 <li><b>Photo recognition:</b> an AI model (CLIP, made by OpenAI) runs on your own device and suggests what food is in your photo. The photo isn't sent to us or anyone else to be analysed.</li>
 <li><b>AI coach and label reading</b> (signed in only): when you message the coach, your message, recent chat, goals, today's food, allergies and the foods you log most are sent to Groq, an AI company, to write the reply. Groq is set not to store them (Zero Data Retention). Food label and meal photos are sent only after you agree, and Calora doesn't keep them. For recipes, what you type about your fridge is sent the same way. Calora counts how many AI requests you make each day to apply the daily limits.</li>
-<li><b>Premium waitlist:</b> if you join it, we keep your email address so we can tell you when Premium is ready. You can leave it any time in Profile.</li>
+<li><b>Earlier Premium waitlist:</b> if you joined it before subscriptions launched, we keep your email address only to tell you about Calora's plans. Email us and we'll remove it.</li>
 <li><b>Barcode lookups:</b> when you scan or type a barcode, only its number is sent to Open Food Facts to find the product.</li>
 <li><b>Products you add:</b> if a product is missing and you add it from its pack, its name, brand and nutrition are shared with everyone who uses Calora. Your name isn't shown; we keep which account added it so owners can remove misuse.</li>
 <li><b>Typed meals and the coach:</b> these don't use AI. Calora matches what you type against its food list, and the built-in coach answers with fixed rules based on your goals and logs. Both run on your device.</li>
@@ -519,7 +519,7 @@ const CALORA_CONFIG={
  supabaseKey:'sb_publishable_nRz5LF9brdDEAa-TgdPV0Q_nfmd9NJn', // publishable key: safe in the app; the secret key never goes here
  appleSignIn:false,   // set to true only after Sign in with Apple is set up in Apple Developer and Supabase (SETUP.md, step 6)
  googleSignIn:true,
- stripe:{monthly:'',yearly:'',trial:''}, // Stripe Payment Link URLs (https://buy.stripe.com/...): monthly and yearly with no trial, trial = monthly with a 14-day trial; empty = that button stays off
+ stripe:{monthly:'https://buy.stripe.com/aFa5kDexDgGUfEn1m75kk00',yearly:'https://buy.stripe.com/7sY14nahneyMfEn9SD5kk01',trial:'https://buy.stripe.com/dRm5kDcpv3U8ak3d4P5kk02',portal:'https://billing.stripe.com/p/login/aFa5kDexDgGUfEn1m75kk00'}, // Stripe Payment Links (https://buy.stripe.com/...): monthly and yearly with no trial, trial = monthly with a 14-day trial; portal = Stripe's page to cancel or change card
 };
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1057,7 +1057,7 @@ profile(){const p=S.profile,g=S.goals,ch=(f,v,l)=>`<button class="chip bub" data
  const GOAL={lose:'Lose weight',maintain:'Maintain',build:'Build muscle'},TH={system:'Automatic',light:'Light',dark:'Dark'},TS={m:'Standard',l:'Large',xl:'Larger',xxl:'Largest'};
  const body=[p.sex&&cap(p.sex),p.age,p.height&&p.height+' cm',GOAL[p.goal]].filter(Boolean).join(' · ')||'Not set yet',n=(x,w)=>`${x} ${w}${x===1?'':'s'}`;
  const row=(k,sum)=>`<button class="bub" data-psec="${k}"><span class="rt"><span>${SEC[k][0]}</span><span class="sub">${sum}</span></span>${CHEV}</button>`;
- return top()+`<h1>Profile</h1>${acctCard()}
+ return top()+`<h1>Profile</h1>${acctCard()}${subRow()}
  <h2>You</h2><div class="card rows">${row('body',body)}${row('goals',`${fmt(g.kcal)} kcal · ${g.p} g protein`)}${row('allergies',esc(allergyNames().join(', '))||'None')}${diaryOn()?row('memory',S.favs.length||S.meals.length?`${n(S.favs.length,'favourite')} · ${n(S.meals.length,'saved meal')}`:'Nothing saved yet'):''}</div>
  <h2>App</h2><div class="card rows">${row('look',`${TH[S.theme]||'Automatic'} · ${TS[S.size||'m']} text`)}${row('ai',AI?'Using Claude':S.devReady?'Ready on this device':'Not downloaded')}${row('reminders',S.rem?`Meals at ${S.rem.b}, ${S.rem.l} and ${S.rem.d}${S.rem.water?' · water':''}`:'Meals and water, in your calendar')}<button class="bub" data-act="home"><span class="rt"><span>Add to Home Screen</span><span class="sub">Open Calora like an app</span></span>${CHEV}</button></div>
  ${helpRows()}${legalRows()}${acctRows()}`},
@@ -1231,7 +1231,14 @@ const acctRows=()=>{const er=`<button class="bad" data-act="erase">Erase my logs
 // ---------- owners: accounts in Supabase's admin_emails table (they manage Calora at /admin) ----------
 const isOwner=()=>!!USER?.admin; // owners (admin_emails) never pay: any future paywall must check this first, and the server must check is_admin()
 const lsGet=k=>{try{return localStorage.getItem(k)}catch(_){return null}};
-async function checkAdmin(){if(!sb||!USER)return;const{data,error}=await sb.rpc('is_admin');if(error||!USER)return;const was=USER.admin;USER.admin=data===true;if(S.owner!==USER.admin){S.owner=USER.admin;save()}if(was!==USER.admin){render();maybeOnboard()}}
+// Also asks the server whether this account may use Calora (owner, trial or paid: has_access() in supabase/billing.sql)
+// and loads its subscription for Profile. S.access caches the answer for offline starts.
+async function checkAdmin(){if(!sb||!USER)return;
+ const[a,h,s]=await Promise.all([sb.rpc('is_admin'),sb.rpc('has_access'),sb.from('subscriptions').select('plan,status,trial_end,current_period_end,cancel_at_period_end').maybeSingle()]);
+ if(a.error||h.error||!USER)return;const key=()=>JSON.stringify([USER.admin,USER.access,USER.sub]),was=key();
+ USER.admin=a.data===true;USER.access=h.data===true;USER.sub=s.error?USER.sub??null:s.data;
+ if(S.access!==USER.access){S.access=USER.access;save()}
+ if(was!==key()){render();maybeOnboard()}}
 
 // ---------- news, coming soon and support (managed in the admin panel at /admin) ----------
 let APPCFG={news_enabled:true,support_enabled:true,support_email:'calora.scan@gmail.com'},NEWS=[],SOON=[],TIX=null,TKM=[],POSTSEL='',TKSEL='',supErr='';
@@ -1673,21 +1680,33 @@ function weeklyHTML(){const a=weekStats(T),b=weekStats(add(T,-7)),g=S.goals;
 // ---------- Calora subscription: the plan page after sign-up ----------
 // Calora has no free version: after creating an account (and accepting the terms) everyone except the owners
 // (admin_emails) picks a plan on Stripe: monthly or yearly paid today, or the 14-day free trial if they choose it. Owners never see this page.
-// Checkout is a Stripe Payment Link per choice, set in CALORA_CONFIG.stripe; until a choice has its link its
-// button stays off and says payments open soon (no pretend checkout).
+// Checkout is a Stripe Payment Link per choice (CALORA_CONFIG.stripe). The link carries the account id, Stripe tells the
+// stripe-webhook function, and the database unlocks the account: the app only asks has_access(), it never decides.
 // Three choices: the free trial only when picked (then monthly), or a plan paid today. One Stripe Payment Link each.
 const PLANS={trial:{name:'14-day free trial',price:7.99,per:'month'},monthly:{name:'Monthly',price:7.99,per:'month'},yearly:{name:'Yearly',price:49.99,per:'year'}},TRIAL=14;
 let PLAN='yearly';
 const eur=n=>new Intl.NumberFormat('en-IE',{style:'currency',currency:'EUR'}).format(n);
 const planSave=()=>Math.round((1-PLANS.yearly.price/(PLANS.monthly.price*12))*100);
 const payLink=k=>{const u=CALORA_CONFIG.stripe?.[k]||'';return/^https:\/\/buy\.stripe\.com\//.test(u)?u:''};
-// S.owner caches the server's answer for offline starts. This page is the app's door, not its lock:
-// shortcut: no subscription records yet, so every non-owner sees it; add the Stripe subscription check (webhook) and server-side access rules when Stripe is connected
-const needsPlan=()=>!!USER&&(USER.admin??S.owner)!==true;
-function plansHTML(){const brand=`<div class="si-hero"><span class="logo3d">${LOGO(72)}</span><h1 style="font-size:36px;margin-top:8px">Calora</h1></div>`;
- if(USER.admin===undefined&&S.owner===undefined)return`<div class="signin">${brand}<div class="card" role="status" style="text-align:center"><span class="spin" aria-hidden="true"></span> Checking your account…</div></div>`;
+// This page is the app's door, not its lock: saving logs and the AI also check has_access() on the server.
+const needsPlan=()=>!!USER&&(USER.access??S.access)!==true;
+// After Stripe's checkout the webhook takes a few seconds: keep asking while the plan page is on screen,
+// and ask again whenever Calora comes back to the screen (a trial that ended, a cancelled plan).
+setInterval(()=>{if(document.visibilityState==='visible'&&USER?.access===false)checkAdmin().catch(()=>{})},5000);
+addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&USER)checkAdmin().catch(()=>{})});
+const portalLink=()=>{const u=CALORA_CONFIG.stripe?.portal||'';return/^https:\/\/billing\.stripe\.com\//.test(u)?`${u}?prefilled_email=${encodeURIComponent(USER?.email||'')}`:''};
+const shortDate=t=>{const d=new Date(t);return d.toLocaleDateString('en-GB',{day:'numeric',month:'short',...(d.getFullYear()!==new Date().getFullYear()&&{year:'numeric'})})};
+// Profile row: what the server last said about this account's subscription
+function subRow(){if(!USER||USER.admin)return'';const s=USER.sub,link=portalLink(),name=s?.plan==='yearly'?'Yearly':'Monthly';
+ const txt=!s?'No subscription':s.status==='trialing'?`Free trial · ends ${shortDate(s.trial_end)}`:s.status==='past_due'?'Payment failed · update your card'
+  :s.status==='active'?(s.cancel_at_period_end?`Cancelled · access until ${shortDate(s.current_period_end)}`:`${name} · renews ${shortDate(s.current_period_end)}`):'Not active';
+ return`<h2>Subscription</h2><div class="card rows">${link?`<a class="bub" href="${esc(link)}" target="_blank" rel="noopener noreferrer"><span class="rt"><span>Manage subscription</span><span class="sub">${esc(txt)}</span></span>${CHEV}</a>`
+  :`<div><span class="rt"><span>Subscription</span><span class="sub">${esc(txt)}</span></span></div>`}</div>`}
+function plansHTML(){if(USER.sub&&PLAN==='trial')PLAN='yearly';const brand=`<div class="si-hero"><span class="logo3d">${LOGO(72)}</span><h1 style="font-size:36px;margin-top:8px">Calora</h1></div>`;
+ if(USER.access===undefined&&S.access===undefined)return`<div class="signin">${brand}<div class="card" role="status" style="text-align:center"><span class="spin" aria-hidden="true"></span> Checking your account…</div></div>`;
  const trial=PLAN==='trial',p=PLANS[PLAN],link=payLink(PLAN);
  const opts=[['yearly',`${eur(PLANS.yearly.price)} a year · ${eur(PLANS.yearly.price/12)} a month`,`Save ${planSave()}%`],['monthly',`${eur(PLANS.monthly.price)} a month`,''],['trial',`Free for ${TRIAL} days, then ${eur(PLANS.trial.price)} a month`,'']]
+  .filter(([k])=>k!=='trial'||!USER.sub) // one free trial per account: anyone who has had a subscription pays from day one
   .map(([k,d,b])=>`<button class="opt bub" data-plan="${k}" aria-pressed="${PLAN===k}"><b>${PLANS[k].name}${b?` <span class="badge">${b}</span>`:''}</b><span class="sub">${d}</span></button>`).join('');
  const label=trial?`Start ${TRIAL}-day free trial`:`Subscribe · ${eur(p.price)} a ${p.per}`;
  const go=link?`<a class="btn pri bub" href="${esc(`${link}?client_reference_id=${encodeURIComponent(USER.id)}&prefilled_email=${encodeURIComponent(USER.email||'')}`)}">${label}</a>`
