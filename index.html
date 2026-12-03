@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-JY0rXig3wsmieucukH6ZtvZuhvu+oWukEUtjXikEGI0=' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' blob: data: https://crsvvpklbpfdxndksogi.supabase.co https://cdn.jsdelivr.net https://huggingface.co https://*.huggingface.co https://*.hf.co https://world.openfoodfacts.org https://fastly.jsdelivr.net; font-src 'self' data:; media-src 'self' blob:; manifest-src 'self' data:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-UOJFHxpyyfn97okZcSloZt/khi7W+ie5CPKrlUb4V8Q=' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' blob: data: https://crsvvpklbpfdxndksogi.supabase.co https://cdn.jsdelivr.net https://huggingface.co https://*.huggingface.co https://*.hf.co https://world.openfoodfacts.org https://fastly.jsdelivr.net; font-src 'self' data:; media-src 'self' blob:; manifest-src 'self' data:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Today — Calora</title>
 <meta name="description" content="Snap a photo or describe your meal and Calora estimates its calories, protein, carbs and fat.">
@@ -327,6 +327,7 @@ main{container-type:inline-size}
 .mealpick{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 2px 14px;font-weight:700;color:var(--ink2)}
 .mealpick select,.f select{min-height:44px;border-radius:14px;border:0;background:var(--chip);color:var(--ink);font:inherit;font-weight:800;padding:0 12px}
 .f select{width:100%;margin-top:6px}
+.gprog{margin:12px 0 16px}.gprog .row{margin-bottom:8px}
 </style>
 </head>
 <body>
@@ -1033,11 +1034,12 @@ today(){const g=S.goals,s=sum(sel),d=dayR(sel),left=g.kcal-s.kcal,over=left<0,mo
  <div class="card fw"><div><span class="sub">Fiber</span><div class="val">${fmt(s.fib)} / ${g.fib} g${done(s.fib,g.fib)}</div></div>
  <div class="water"><div class="wave ${Date.now()<waveUntil?'go':''}" data-h="${(Math.min(d.water/g.water,1)*100).toFixed(1)}" style="translate:0 ${100-lastH}%" aria-hidden="true">${WAVE}${WAVE}</div><div><span class="sub">Water</span><div class="val">${+(d.water/1000).toFixed(2)} / ${+(g.water/1000).toFixed(2)} L${done(d.water,g.water)}</div></div><span class="steps"><button class="step bub" data-w="-250" aria-label="Remove 250 millilitres">${I('minus',2.4)}</button><button class="step plus bub" data-w="250" aria-label="Add 250 millilitres">${I('plus',2.4)}</button></span></div></div>
  <div class="acts"><button class="act gel bub" data-log="scan">${I('cam')}Scan<br>food</button><button class="act bub" data-log="describe">${I('text')}Describe</button><button class="act bub" data-log="manual">${I('pen')}Manual</button></div>
- ${newsCard()}<h2>Logged food</h2>${loggedHTML(d.items,i=>{const fl=flags(i);return`<div class="item"><div class="av" aria-hidden="true" style="${i.img?`background-image:url(${i.img})`:''}">${i.img?'':letterAv(i.name)}</div><${diaryOn()?`button class="ibtn bub" data-edit="${i.id}" aria-label="Edit ${esc(i.name)}"`:'div'}><span class="row"><b>${esc(i.name)}</b><span class="kc">${fmt(i.kcal)} kcal</span></span><span class="sub">${i.p}g protein · ${i.c}g carbs · ${i.f}g fat</span>${fl.length?`<br><span class="tag">${I('warn',2.4)}Contains ${esc(fl.join(', '))}</span>`:''}</${diaryOn()?'button':'div'}><button class="x bub" data-del="${i.id}" aria-label="Delete ${esc(i.name)}">${I('x',2.4)}</button></div>`})}`},
+ ${newsCard()}<h2>Logged food</h2>${loggedHTML(d.items,i=>{const fl=flags(i);return`<div class="item"><div class="av" aria-hidden="true" style="${i.img?`background-image:url(${i.img})`:''}">${i.img?'':letterAv(i.name)}</div><${diaryOn()?`button class="ibtn bub" data-edit="${i.id}" aria-label="Edit ${esc(i.name)}"`:'div'}><span class="row"><b>${esc(i.name)}</b><span class="kc">${fmt(i.kcal)} kcal</span></span><span class="sub">${i.p}g protein · ${i.c}g carbs · ${i.f}g fat</span>${fl.length?`<br><span class="tag">${I('warn',2.4)}Contains ${esc(fl.join(', '))}</span>`:''}</${diaryOn()?'button':'div'}><button class="x bub" data-del="${i.id}" aria-label="Delete ${esc(i.name)}">${I('x',2.4)}</button></div>`})}${sel===T&&real&&left>=150?ideasHTML(left):''}`},
 
-coach(){const sug=["I'm 180cm, 85kg, 28 y/o male and want to lose 8kg",'I want to build muscle — what should I eat?','What should I eat for the rest of today?'];
- return top()+`<h1>Assistant</h1><p class="lead">Tell me about you and your goal — I'll build your plan.</p><div class="chat" id="chat" role="log" aria-live="polite" aria-label="Conversation with your coach">${S.chat.length?S.chat.map((m,i)=>`<div class="msg ${m.role==='user'?'u':'a'}" ${i===S.chat.length-1&&m.role!=='user'?'id="live"':''}>${m.content?(m.role==='user'?esc(m.content):md(m.content)):'<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="vh">Coach is typing</span>'}</div>`).join(''):
- `<div class="card welcome"><span class="logo3d">${LOGO(64)}</span><p>Hi! I'm your Calora coach. Share your height, weight, age and goal.</p>${sug.map(s=>`<button class="say bub" data-say="${esc(s)}">${esc(s)}</button>`).join('')}</div>`}
+coach(){const sug=goalsReal()?['What should I eat for the rest of today?','How did my last 7 days go?',S.profile.target&&S.profile.goal!=='maintain'?'How close am I to my goal weight?':'How can I get more protein?']
+  :["I'm 180cm, 85kg, 28 y/o male and want to lose 8kg",'I want to build muscle — what should I eat?','What should I eat for the rest of today?'];
+ return top()+`<h1>Assistant</h1><p class="lead">${goalsReal()?'Ask about your meals, your week or your goal. I can see your log.':"Tell me about you and your goal — I'll build your plan."}</p><div class="chat" id="chat" role="log" aria-live="polite" aria-label="Conversation with your coach">${S.chat.length?S.chat.map((m,i)=>`<div class="msg ${m.role==='user'?'u':'a'}" ${i===S.chat.length-1&&m.role!=='user'?'id="live"':''}>${m.content?(m.role==='user'?esc(m.content):md(m.content)):'<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="vh">Coach is typing</span>'}</div>`).join(''):
+ `<div class="card welcome"><span class="logo3d">${LOGO(64)}</span><p>${goalsReal()?`Hi${USER&&USER.name?' '+esc(USER.name.split(' ')[0]):''}! I'm your Calora coach. What would you like to know?`:"Hi! I'm your Calora coach. Share your height, weight, age and goal."}</p>${sug.map(s=>`<button class="say bub" data-say="${esc(s)}">${esc(s)}</button>`).join('')}</div>`}
  <p class="note" style="text-align:center">${aiOn()&&!AI?`<button class="link" data-act="recipe" style="min-height:44px">Recipe from what I have</button> · <button class="link" data-act="label" style="min-height:44px">Explain a food label</button>${S.chat.length?' · ':''}`:''}${S.chat.length?`<button class="link" data-act="clearchat" style="min-height:44px">Start a new chat</button>`:''}</p><p class="note" style="text-align:center">${AI?'Coach powered by Claude.':aiOn()?`AI coach, powered by Groq${AILEFT!=null&&AILEFT<100?` · ${AILEFT} message${AILEFT===1?'':'s'} left today`:''}.`:'Built-in coach with fixed answers, on your device.'} General tips, not medical advice.</p></div>
  <form class="composer glass" id="composer"><input id="msg" placeholder="Message your coach…" autocomplete="off" aria-label="Message your coach"><button class="send bub" aria-label="Send" ${coachBusy?'disabled':''}>${I('send',2.6)}</button></form>`},
 
@@ -1056,7 +1058,7 @@ progress(){const p=S.profile,ws=Object.entries(S.weights).sort(),lw=ws.length?ws
  const g=S.goals,mon=add(T,-((D(T).getDay()+6)%7)),ks=[...Array(7)].map((_,i)=>add(mon,i)),ss=ks.map(sum),lg=ss.filter((s,i)=>s.kcal&&ks[i]<=T),avg=lg.length?lg.reduce((a,s)=>a+s.kcal,0)/lg.length:0,mx=Math.max(g.kcal*1.25,...ss.map(s=>s.kcal));
  const bmiL=b=>b<18.5?'Under':b<25?'Healthy':b<30?'Over':'High';
  return top()+`<h1>Insights</h1>${weeklyHTML()}<div class="tiles" style="margin-top:var(--gap)"><div class="card"><span class="sub">Weight</span><b>${lw?lw+' kg':'– kg'}</b></div><div class="card"><span class="sub">Goal</span><b>${p.target?p.target+' kg':'– kg'}</b></div><div class="card"><span class="sub">BMI</span><b>${bmi?bmi.toFixed(1):'–'}</b>${bmi?`<span class="sub">${bmiL(bmi)}</span>`:''}</div></div>
- <div class="card" style="margin-top:var(--gap)"><h2 class="ct">Weight trend</h2><div class="inline"><input type="number" id="wt" inputmode="decimal" step="0.1" min="20" max="400" placeholder="Today's weight (kg)" aria-label="Today's weight in kilograms"><button class="btn pri bub" data-act="logw">Log</button></div>
+ <div class="card" style="margin-top:var(--gap)"><h2 class="ct">Weight trend</h2>${goalProgHTML()}<div class="inline"><input type="number" id="wt" inputmode="decimal" step="0.1" min="20" max="400" placeholder="Today's weight (kg)" aria-label="Today's weight in kilograms"><button class="btn pri bub" data-act="logw">Log</button></div>
  ${ws.length>=2?lineChart(ws.slice(-30)):`<p class="sub" style="margin:12px 0 0">Log your weight on a couple of days to see your trend.</p>`}${weightTrendHTML()}</div>
  <div class="card" style="margin-top:var(--gap)"><div class="row"><h2 class="ct">This week</h2><span class="sub">avg ${fmt(avg)} kcal</span></div>
  <div class="bars" role="img" aria-label="Calories this week: ${ks.map((k,i)=>D(k).toLocaleDateString('en-GB',{weekday:'short'})+' '+fmt(ss[i].kcal)).join(', ')}. Goal ${fmt(g.kcal)}."><span class="goal" style="bottom:${29+g.kcal/mx*171}px"><span>Goal ${fmt(g.kcal)}</span></span>${ks.map((k,i)=>`<div title="${fmt(ss[i].kcal)} kcal"><i class="${ss[i].kcal>g.kcal*1.1?'over':ss[i].kcal?'':'zero'}" style="height:${Math.max(6,ss[i].kcal/mx*171)}px"></i>${D(k).toLocaleDateString('en-GB',{weekday:'short'})}</div>`).join('')}</div>
@@ -1606,16 +1608,24 @@ const noCut=p=>p.age<18||p.weight/(p.height/100)**2<18.5; // teens and underweig
 function calcGoals(p){const bmr=10*p.weight+6.25*p.height-5*p.age+(p.sex==='male'?5:-161);let kcal=bmr*ACT[p.activity]+(p.goal==='lose'?(noCut(p)?0:-500):p.goal==='build'?300:0);kcal=r(Math.max(kcal,p.sex==='male'?1500:1200)/10)*10;
  const pr=r(p.weight*(p.goal==='build'?2:p.goal==='lose'?1.8:1.6)),f=r(kcal*.27/9);return{kcal,p:pr,c:Math.max(0,r((kcal-pr*4-f*9)/4)),f,fib:r(kcal/1000*14),water:r(p.weight*35/100)*100}}
 const goalLine=g=>`**${fmt(g.kcal)} kcal** a day: ${g.p}g protein, ${g.c}g carbs, ${g.f}g fat, ${g.fib}g fiber and ${+(g.water/1000).toFixed(1)}L water.`;
-// Food ideas that fit the eating style chosen in Profile (judged from the food's name, so it errs on the side of leaving foods out)
-const MEAT=/chicken|beef|pork|lamb|turkey|bacon|\bham\b|sausage|steak|duck|veal|venison|salami|pepperoni|prosciutto|chorizo|meat|burger|hot dog|kebab|gyro|brisket|ribs|wings|nugget|jerky|pastrami|liver|gelatin/i;
-function dietOK(f){const d=S.profile.diet,n=f.n,sea=ALG.fish[1].test(n)||ALG.shellfish[1].test(n);
- return d==='vegetarian'?!MEAT.test(n)&&!sea:d==='vegan'?!MEAT.test(n)&&!sea&&!ALG.dairy[1].test(n)&&!ALG.eggs[1].test(n)&&!/honey/i.test(n):d==='pescatarian'?!MEAT.test(n):d==='lowcarb'?f.c*f.d<=15:true}
+// Food ideas that fit the eating style chosen in Profile (judged from the food's name and allergens, so it errs on the side of leaving foods out)
+// Dishes that usually contain meat are left out too ("taco", "ramen", "pizza"): wrongly leaving a food out is better than suggesting meat.
+const NOTVEG=/chicken|beef|pork|lamb|turkey|bacon|\bham\b|sausage|steak|duck|veal|venison|salami|pepperoni|prosciutto|chorizo|meat|burger|hot dog|kebab|gyro|brisket|ribs|wings|nugget|jerky|pastrami|liver|gelatin|taco|dumpling|gyoza|spring roll|sandwich|croque|\bpho\b|ramen|lasagna|bolognese|carbonara|burrito|bibimbap|fried rice|hot and sour|paella|soup \(bowl\)|pizza|onion soup|chowder|ravioli|miso|panna cotta|foie|filet mignon/i;
+function dietOK(f){const d=S.profile.diet,n=f.n,a=f.a||[],sea=a.includes('fish')||a.includes('shellfish')||ALG.fish[1].test(n)||ALG.shellfish[1].test(n),meat=NOTVEG.test(n);
+ return d==='vegetarian'?!meat&&!sea:d==='vegan'?!meat&&!sea&&!a.includes('dairy')&&!a.includes('eggs')&&!ALG.dairy[1].test(n)&&!ALG.eggs[1].test(n)&&!/honey/i.test(n):d==='pescatarian'?!meat:d==='lowcarb'?f.c*f.d<=15:true}
+const FANCY=/filet mignon|foie|prime rib|scallop|lobster|escargot|carpaccio|tartare|peking|oyster|crab|bisque|baby back|caviar|beer|wine|soft drink|juice|latte|milk \(|oil \(|butter \(|tbsp|smoothie|shake/; // not meal ideas
+function pickIdeas(n,lim,seed){const hi=Math.min(lim,750),lo=Math.max(40,Math.min(hi*.35,250));let s=seed;const rnd=seed==null?Math.random:()=>(s=(s*9301+49297)%233280)/233280;
+ return FOODS.filter(f=>{const k=f.k*f.d;return k>=lo&&k<=hi&&!FANCY.test(f.n)&&dietOK(f)&&!flags(mk(f)).length}).sort((x,y)=>y.p/y.k-x.p/x.k).slice(0,12)
+  .map(f=>[rnd(),f]).sort((a,b)=>a[0]-b[0]).slice(0,n).map(x=>x[1])}
+function ideasHTML(left){const fs=pickIdeas(3,left,+T.replace(/-/g,'')%233280);if(!fs.length)return'';
+ return`<h2>Ideas for your ${fmt(left)} kcal left</h2><div class="card list">${fs.map(f=>{const k=r(f.k*f.d);return`<div class="item two"><button class="ibtn bub" data-idea="${FOODS.indexOf(f)}" aria-label="Log ${esc(qn(f))}, ${fmt(k)} kcal"><span class="row"><b>${esc(qn(f))}</b><span class="kc">${fmt(k)} kcal</span></span><span class="sub">${r(f.p*f.d)}g protein · ${r(f.c*f.d)}g carbs · ${r(f.f*f.d)}g fat</span></button></div>`}).join('')}</div>
+ <p class="note">From Calora's food list${(m=>m.length?', matched to your '+m.join(' and '):'')([S.allergies.length||others().length?'allergies':'',S.profile.diet&&S.profile.diet!=='any'?'eating style':''].filter(Boolean))}. Tap one to log it, or <button class="link" data-ask="What should I eat for the rest of today?" style="min-height:44px">ask the coach</button>.</p>`}
 // Calora's built-in coach: works on this device without Claude
 function localCoach(t){const s=t.toLowerCase(),p=S.profile,g=S.goals,su=sum(T),kl=g.kcal-su.kcal,pl=g.p-su.p;
  const num=re=>{const m=s.match(re);return m?parseFloat(m[1].replace(',','.')):null};
  const h=num(/(\d{3})\s*cm/),w=num(/(\d{2,3}(?:[.,]\d)?)\s*kg/),a=num(/(\d{2})\s*(?:y\/?o\b|years?|yrs?)/);
  const goal=/lose|cut\b|drop|slim|fat loss/.test(s)?'lose':/muscle|bulk|gain|bigger|stronger/.test(s)?'build':/maintain|keep my weight/.test(s)?'maintain':null;
- const ideas=(n,lim)=>FOODS.filter(f=>f.k*f.d>40&&f.k*f.d<=lim&&dietOK(f)&&!flags(mk(f)).length&&!/filet mignon|foie|prime rib|scallop|lobster|escargot|carpaccio|tartare|peking|oyster|crab|bisque|baby back|caviar/.test(f.n)).sort((x,y)=>y.p/y.k-x.p/x.k).slice(0,12).sort(()=>Math.random()-.5).slice(0,n).map(f=>`- ${qn(f)}: **${r(f.p*f.d)}g protein**, ${r(f.k*f.d)} kcal`).join('\n');
+ const ideas=(n,lim)=>pickIdeas(n,lim).map(f=>`- ${qn(f)}: **${r(f.p*f.d)}g protein**, ${r(f.k*f.d)} kcal`).join('\n');
  const hasAl=S.allergies.length||others().length;
  if(h&&w&&a){Object.assign(p,{height:h,weight:w,age:a});if(/female|woman|\bgirl|\bshe\b/.test(s))p.sex='female';else if(/\bmale\b|\bman\b|\bguy\b|\bhe\b/.test(s))p.sex='male';if(goal)p.goal=goal;
   const lose=num(/lose\s*(\d+(?:[.,]\d)?)\s*kg/),gain=num(/gain\s*(\d+(?:[.,]\d)?)\s*kg/),tooLow=lose&&(w-lose)/(h/100)**2<18.5;if(lose&&!tooLow)p.target=+(w-lose).toFixed(1);else if(gain)p.target=+(w+gain).toFixed(1);
@@ -1631,6 +1641,7 @@ function localCoach(t){const s=t.toLowerCase(),p=S.profile,g=S.goals,su=sum(T),k
  if(goal){p.goal=goal;S.goals=calcGoals(p);save();return`Done. Your goal is now **${({lose:'lose weight',build:'build muscle',maintain:'maintain'})[goal]}**, based on your Profile (${p.height} cm, ${p.weight} kg, ${p.age} years): ${goalLine(S.goals)}\n\nIf those numbers aren't right, tell me your height, weight and age.`}
  if(/protein/.test(s))return pl>0?`You need **${fmt(pl)}g more protein** today. Easy wins${hasAl?' that avoid your allergies':''}:\n\n${ideas(3,Math.max(kl,300))}`:`You've hit your protein goal today: **${fmt(su.p)}g** of ${g.p}g. Nice work.`;
  if(/water|drink|hydrat|thirst/.test(s)){const left=Math.max(0,g.water-dayR(T).water);return left?`You've had **${+(dayR(T).water/1000).toFixed(2)} L** of ${g.water/1000} L today. About **${Math.ceil(left/250)} more glasses** to go. Tap + on the Water card each time.`:`You've hit your water goal today. Nice work.`}
+ if(/goal weight|target weight|how close/.test(s)){const q=goalProg();return q?`You're **${q.done?'at':q.left+' kg from'}** your ${q.tg} kg goal${q.done?'. Nice work!':` (${Math.round(q.pct*100)}% of the way)`}. ${q.ch<0.1?'No change':`${q.moved>0?'Down':'Up'} **${q.ch} kg**`} since your first weigh-in on ${shortDate(D(q.d0))}.`:`Set a goal weight in Profile → Body & goal and log your weight in Insights, and I'll tell you how close you are.`}
  if(/progress|week|how am i|doing|streak|on track/.test(s)){const ss=[...Array(7)].map((_,i)=>sum(add(T,i-6))).filter(x=>x.kcal),av=ss.length?ss.reduce((q,x)=>q+x.kcal,0)/ss.length:0;
   return ss.length?`In the last 7 days you logged **${ss.length} days**, averaging **${fmt(av)} kcal** against your ${fmt(g.kcal)} goal. ${Math.abs(av-g.kcal)<=g.kcal*.1?'Right on track.':av>g.kcal?'A little over on average: trim a snack or add a walk.':'Under on average: eat enough to keep your energy up.'} Current streak: **${streak()} days**.`:`Log a few meals and I'll tell you how your week is going.`}
  if(/allerg|intoleran/.test(s)){const al=allergyNames();return al.length?`I'm watching for **${al.join(', ')}**. If a scanned or logged food may contain them, you'll see a red "Don't eat this" warning. You can change them in Profile → Allergies.`:`You haven't added any allergies yet. Add them in Profile → Allergies and I'll warn you whenever a food may contain them.`}
@@ -1673,11 +1684,16 @@ const aiOn=()=>APPCFG.ai_assistant!==false&&!!(sb&&USER&&!USER.offline);
 let AILEFT=null;
 // what the AI knows about you: profile, goals, today, allergies, and the foods you log most ("food memory")
 function aiContext(){const su=sum(T),p=S.profile,g=S.goals,week=[...new Set(Object.keys(S.days).sort().slice(-7).flatMap(k=>dayR(k).items.map(i=>i.name)))].slice(-25);
- return`Profile: ${p.sex}, ${p.age} y, ${p.height} cm, ${p.weight} kg, target ${p.target} kg, goal ${p.goal}, activity ${p.activity}.
+ const days=[...Array(7)].map((_,i)=>add(T,i-7)).map(k=>{const s=sum(k),w=dayR(k).water;return s.kcal||w?`${k}: ${r(s.kcal)} kcal, ${r(s.p)} g protein, ${w} ml water`:`${k}: nothing logged`});
+ const ws=Object.entries(S.weights||{}).sort().filter(([k])=>k>=add(T,-28)).slice(-8).map(([k,w])=>`${k} ${w} kg`);
+ return`Today is ${T}.
+Profile: ${p.sex}, ${p.age} y, ${p.height} cm, ${p.weight} kg, target ${p.target} kg, goal ${p.goal}, activity ${p.activity}.
 Daily goals: ${g.kcal} kcal, protein ${g.p} g, carbs ${g.c} g, fat ${g.f} g, fiber ${g.fib} g, water ${g.water} ml.
-Eaten today: ${r(su.kcal)} kcal, protein ${r(su.p)} g, carbs ${r(su.c)} g, fat ${r(su.f)} g. Foods: ${dayR(T).items.map(i=>i.name).join('; ')||'nothing yet'}.
+Eaten today: ${r(su.kcal)} kcal, protein ${r(su.p)} g, carbs ${r(su.c)} g, fat ${r(su.f)} g. Water today: ${dayR(T).water} ml. Foods: ${dayR(T).items.map(i=>i.name).join('; ')||'nothing yet'}.
+Previous 7 days: ${days.join('; ')}.
+Weigh-ins, last 4 weeks: ${ws.join('; ')||'none'}. Logging streak: ${streak()} days.
 Allergies: ${allergyNames().join(', ')||'none'}. Eating style: ${DIETS[p.diet]||'no preference'}.
-Favourite foods: ${S.favs.map(f=>f.name).join('; ')||'none'}. Saved meals: ${S.meals.map(m=>m.name).join('; ')||'none'}.
+Favourite foods: ${S.favs.slice(0,15).map(f=>f.name).join('; ')||'none'}. Saved meals: ${S.meals.slice(0,10).map(m=>m.name).join('; ')||'none'}.
 Foods logged this week: ${week.join('; ')||'none'}.`}
 async function invokeAI(body){const {data,error}=await sb.functions.invoke('assistant',{body:{...body,context:aiContext()}});
  if(error){const st=error.context?.status;throw Object.assign(new Error('assistant'),{status:st})}
@@ -1721,16 +1737,21 @@ async function makeRecipe(){const ask=($('#rask')?.value||'').trim();if(ask.leng
 // Only your own logs, compared with the 7 days before. Neutral words, no red.
 function weekStats(end){const ks=[...Array(7)].map((_,i)=>add(end,i-6)),lg=ks.filter(k=>sum(k).kcal>0),avg=f=>lg.length?lg.reduce((a,k)=>a+sum(k)[f],0)/lg.length:0,n={};
  for(const k of lg)for(const i of dayR(k).items)n[i.name]=(n[i.name]||0)+1;
- return{logged:lg.length,hit:ks.filter(k=>dayStatus(k)==='hit').length,kcal:avg('kcal'),p:avg('p'),top:Object.entries(n).filter(([,c])=>c>1).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([x])=>x)}}
+ const wd=ks.filter(k=>dayR(k).water>0);
+ return{wdays:wd.length,water:wd.length?wd.reduce((a,k)=>a+dayR(k).water,0)/wd.length:0,whit:ks.filter(k=>dayR(k).water>=S.goals.water).length,logged:lg.length,hit:ks.filter(k=>dayStatus(k)==='hit').length,kcal:avg('kcal'),p:avg('p'),top:Object.entries(n).filter(([,c])=>c>1).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([x])=>x)}}
 function weeklyHTML(){const a=weekStats(T),b=weekStats(add(T,-7)),g=S.goals;
  if(a.logged<2)return`<div class="card" style="margin-top:var(--gap)"><h2 class="ct">Your last 7 days</h2><p class="sub" style="margin:8px 0 0">Log food on two or more days and your weekly review appears here: daily averages, days on goal and the foods you log most.</p></div>`;
  const vs=(x,y,u)=>b.logged>=2&&r(x)!==r(y)?`<span class="sub"> · ${fmt(Math.abs(r(x-y)))}${u} ${x>y?'more':'less'} than the week before</span>`:'';
+ const ws=Object.entries(S.weights||{}).sort(),from=add(T,-6),cur=ws.filter(([k])=>k>=from).pop(),prev=ws.filter(([k])=>k<from&&k>=add(T,-20)).pop(),
+  wd=cur&&prev?+(cur[1]-prev[1]).toFixed(1):null,wch=wd===null?'':`${cur[1]} kg · ${Math.abs(wd)<0.1?'about the same as':`${Math.abs(wd)} kg ${wd<0?'less':'more'} than`} on ${shortDate(D(prev[0]))}`;
  const row=(l,v)=>`<div class="item two"><span><b>${l}</b><span class="sub" style="display:block;margin-top:2px">${v}</span></span></div>`;
  return`<div class="card list" style="margin-top:var(--gap)"><h2 class="ct" style="padding:14px 16px 4px">Your last 7 days</h2>${
   row('Days logged',`${a.logged} of 7${a.hit?` · ${a.hit} on goal`:''}`)+
   row('Average a day',`${fmt(r(a.kcal))} kcal of your ${fmt(g.kcal)} goal${vs(a.kcal,b.kcal,' kcal')}`)+
   row('Protein a day',`${r(a.p)} g of your ${g.p} g goal${vs(a.p,b.p,' g')}`)+
-  (a.top.length?row('You log most often',esc(a.top.join(', '))):'')}</div>`}
+  (a.wdays?row('Water a day',`${+(a.water/1000).toFixed(1)} L on the ${a.wdays} day${a.wdays>1?'s':''} you logged it${a.whit?` · goal reached on ${a.whit}`:''}`):'')+
+  (wch?row('Weight',wch):'')+
+  (a.top.length?row('You log most often',esc(a.top.join(', '))):'')}<p class="note" style="margin:0;padding:2px 16px 8px"><button class="link" data-ask="How did my last 7 days go? What should I focus on this week?" style="min-height:44px">Ask the coach about your week</button></p></div>`}
 // ---------- Calora subscription: the plan page after sign-up ----------
 // Calora has no free version: after creating an account (and accepting the terms) everyone except the owners
 // (admin_emails) picks a plan on Stripe: monthly or yearly paid today, or the 14-day free trial if they choose it. Owners never see this page.
@@ -1791,6 +1812,14 @@ function downloadReminders(){const R={b:$('#r-b').value||REMDEF.b,l:$('#r-l').va
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='calora-reminders.ics';document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);
  toast('Reminders file ready. Open it to add the reminders to your calendar.')}
 
+// ---------- goal weight: how far you've come from your first weigh-in ----------
+function goalProg(){const p=S.profile,tg=+p.target,ws=Object.entries(S.weights||{}).sort();if(!tg||p.goal==='maintain'||!ws.length)return null;
+ if(p.goal==='lose'&&(+p.age<18||tg/((p.height/100)**2)<18.5))return null; // no weight-loss tracking for under-18s or a goal below a healthy weight
+ const[d0,w0]=ws[0],now=ws[ws.length-1][1],total=w0-tg,moved=w0-now;if(Math.abs(total)<0.1)return null;
+ return{tg,d0,moved,ch:+Math.abs(moved).toFixed(1),left:+Math.abs(now-tg).toFixed(1),pct:Math.min(Math.max(moved/total,0),1),done:total>0?now<=tg:now>=tg}}
+function goalProgHTML(){const q=goalProg();if(!q)return'';
+ return`<div class="gprog"><div class="row"><span class="sub">Goal ${q.tg} kg</span><b>${q.done?'Goal reached':`${q.left} kg to go`}</b></div>${bar(q.done?1:q.pct,'acc')}
+ <p class="sub" style="margin:6px 0 0">${q.ch<0.1?'No change':`${q.moved>0?'Down':'Up'} ${q.ch} kg`} since your first weigh-in on ${shortDate(D(q.d0))}</p></div>`}
 // ---------- weight trend: pace over your last 4 weeks of weigh-ins, and roughly when you'd reach your goal ----------
 function weightTrendHTML(){const ws=Object.entries(S.weights||{}).sort(),cut=add(T,-28),last=ws.filter(([k])=>k>=cut);
  if(last.length<3)return ws.length>=2?`<p class="note" style="margin:10px 0 0">Log your weight on 3 or more days over a week or two to see your pace.</p>`:'';
@@ -1833,6 +1862,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(d.again){const[k,id]=d.again.split('|'),i=dayR(k).items.find(x=>x.id===id);if(i)logAgain(i);return}
  if(d.del){const L=day(sel).items,i=L.findIndex(x=>x.id===d.del),[it]=L.splice(i,1);save();render();return toast(`Deleted ${it.name}`,()=>{L.splice(i,0,it);save();render()})}
  if(d.say)return sendMsg(d.say);
+ if(d.ask){go('coach');return sendMsg(d.ask)}
+ if(d.idea)return addItems([mk(FOODS[+d.idea])]);
  if(d.cal){calSel=d.cal;return render()}
  if(d.open){sel=d.open;return go('today')}
  if(d.m){const f=D(calM+'-01');f.setMonth(f.getMonth()+ +d.m);calM=K(f).slice(0,7);return render()}
