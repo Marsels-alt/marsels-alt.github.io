@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-58gpQ2ZqTAvi69VX3wsFQGhGDNOkcs3+KKKPeI+ingg=' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' blob: data: https://crsvvpklbpfdxndksogi.supabase.co https://cdn.jsdelivr.net https://huggingface.co https://*.huggingface.co https://*.hf.co https://world.openfoodfacts.org https://fastly.jsdelivr.net; font-src 'self' data:; media-src 'self' blob:; manifest-src 'self' data:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-5TWcjHVrcQEFoadHjoj1+e/u2p0/QKA3pCRfSN+dNgs=' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' blob: data: https://crsvvpklbpfdxndksogi.supabase.co https://cdn.jsdelivr.net https://huggingface.co https://*.huggingface.co https://*.hf.co https://world.openfoodfacts.org https://fastly.jsdelivr.net; font-src 'self' data:; media-src 'self' blob:; manifest-src 'self' data:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Today — Calora</title>
 <meta name="description" content="Snap a photo or describe your meal and Calora estimates its calories, protein, carbs and fat.">
@@ -328,6 +328,17 @@ main{container-type:inline-size}
 .mealpick select,.f select{min-height:44px;border-radius:14px;border:0;background:var(--chip);color:var(--ink);font:inherit;font-weight:800;padding:0 12px}
 .f select{width:100%;margin-top:6px}
 .gprog{margin:12px 0 16px}.gprog .row{margin-bottom:8px}
+.promo{display:flex;align-items:center;gap:10px;padding:6px 6px 6px 14px;border-radius:14px;background:var(--acc-bg);color:var(--ink);font-size:15px}.promo>.i{color:var(--acc);flex:none}.promo>span{flex:1}.promo b{font-family:ui-monospace,Menlo,monospace;letter-spacing:.02em}
+#promo{text-transform:uppercase;font-family:ui-monospace,Menlo,monospace}
+.pvlink{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;justify-self:center;align-self:center}.pvlink .i{width:20px;height:20px}
+.pvtrack{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:4px max(20px,calc(50% - 120px)) 10px;scrollbar-width:none;outline-offset:-2px}.pvtrack::-webkit-scrollbar{display:none}
+.pvslide{flex:0 0 240px;scroll-snap-align:center;margin:0;display:grid;gap:12px;justify-items:center;align-content:start}
+.pvphone{position:relative;width:240px;height:490px;border-radius:32px;overflow:hidden;clip-path:inset(0 round 32px);contain:paint;background:var(--bg);box-shadow:0 0 0 1px var(--sep),0 16px 36px -12px var(--sh)}
+.pvscreen{width:390px;padding:14px 18px 40px;transform:scale(.6154);transform-origin:0 0;container-type:inline-size;pointer-events:none;user-select:none}.pvsheet{padding-top:6px}.pvscreen .stick,.pvscreen .top{position:static}.pvscreen .stick{margin-bottom:0;padding-bottom:12px}
+.pvtag{position:absolute;left:50%;top:9px;translate:-50% 0;padding:3px 9px;border-radius:99px;background:var(--chip);color:var(--ink2);font-size:12px;font-weight:800}
+.pvslide figcaption{display:grid;gap:2px;text-align:center;font-size:15px;max-width:240px}
+.pvdots{display:flex;justify-content:center}.pvdots button{width:36px;height:44px;display:grid;place-items:center;border:0;background:none;padding:0}
+.pvdots button::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--sep);transition:width .2s,background .2s}.pvdots button[aria-current=true]::before{width:20px;border-radius:4px;background:var(--acc)}
 </style>
 </head>
 <body>
@@ -1193,7 +1204,7 @@ function authView(){const thm=`<div class="top" style="justify-content:flex-end"
   ${v==='check'?`<button class="btn sec bub" data-auth="resend" ${busy||A.cool>0?'disabled':''}>${busy==='resend'?spin+'Sending…':A.cool>0?`Send again in ${A.cool}s`:'Send the link again'}</button>`:''}<button class="btn pri bub" data-auth="signin" ${dis}>Go to sign in</button><p class="note" style="margin:0">Can't find it? Check your spam folder.</p></div>`;
  else if(v==='forgot')body=`${hero()}<form class="card stack" data-authform="forgot" novalidate><h3 style="margin:0">Reset your password</h3><p class="sub" style="margin:0">Enter your email and we'll send you a link to choose a new password.</p>${msg}${em}${go('Send reset link','Sending…')}${back}</form>`;
  else if(v==='reset')body=`${hero()}<form class="card stack" data-authform="reset" novalidate><h3 style="margin:0">Choose a new password</h3>${msg}${pw('pw','New password','new-password')}${pw('pw2','Confirm new password','new-password')}<p class="sub" style="margin:-6px 0 0">At least 8 characters, with letters and numbers.</p>${go('Save new password','Saving…')}</form>`;
- else body=`${hero(1)}<ul class="perks">${[['cam','Snap a photo','Estimate calories and macros'],['warn','Allergy alerts','Flags foods that may contain your allergens'],['cal','Your month at a glance','Streaks, goals and progress']].map(([i,a,b])=>`<li><span class="ic">${I(i)}</span><span><b>${a}</b><span class="sub">${b}</span></span></li>`).join('')}</ul>${fileWarn}${msg}
+ else body=`${hero(1)}<ul class="perks">${[['cam','Snap a photo','Estimate calories and macros'],['warn','Allergy alerts','Flags foods that may contain your allergens'],['cal','Your month at a glance','Streaks, goals and progress']].map(([i,a,b])=>`<li><span class="ic">${I(i)}</span><span><b>${a}</b><span class="sub">${b}</span></span></li>`).join('')}</ul><button class="link pvlink" data-act="preview">${I('eye')}See inside the app</button>${fileWarn}${msg}
   ${SB_ON?`<div class="stack" style="gap:10px">${CALORA_CONFIG.appleSignIn?`<button class="btn sso apple bub" data-auth="apple" ${dis}>${busy==='apple'?spin+'Opening Apple…':'Continue with Apple'}</button>`:''}${CALORA_CONFIG.googleSignIn?`<button class="btn sso google bub" data-auth="google" ${dis}>${busy==='google'?spin+'Opening Google…':'Continue with Google'}</button>`:''}<button class="btn pri bub" data-auth="signup" ${dis}>Create account</button><button class="btn sec bub" data-auth="signin" ${dis}>I already have an account</button></div><p class="note" style="text-align:center;margin:0">€7.99 a month or €49.99 a year, or try it free for 14 days. Prices include VAT.</p>`
   :`<div class="card stack"><b>Accounts aren't connected yet</b><p class="sub" style="margin:0">This copy of Calora isn't linked to its account service, so sign-in is off. You can still use Calora, and your data stays on this device.</p><button class="btn pri bub" data-auth="guest">Continue without an account</button></div>`}
   <p class="note" style="text-align:center;margin:0">${SB_ON?'Only you can see your data.':'Your data stays private on this device.'} By continuing, you agree to the <a href="?terms" class="link" style="font-weight:800">Terms</a> and <a href="?privacy" class="link" style="font-weight:800">Privacy Policy</a>.</p>
@@ -1361,7 +1372,7 @@ function paintWater(){const w=$('.fw .water');if(!w)return render();const d=dayR
 let sheetOpener=null;
 function openSheet(kind){sheetKind=kind;renderSheet();const d=$('#sheet');d.style.translate='';if(!d.open){sheetOpener=focusKey(document.activeElement,'body');d.showModal()}}
 function closeSheet(){const d=$('#sheet');if(!d.open)return;d.classList.remove('drag');d.style.translate='';d.close()} // the exit slide is CSS (dialog:not([open]))
-function renderSheet(){const fk=focusKey(document.activeElement,'#sh');$('#sh').innerHTML='<div class="grab" aria-hidden="true"></div>'+({log:logHTML,edit:editHTML,label:labelHTML,recipe:recipeHTML,product:productHTML,welcome:welcomeHTML,goals:goalsHTML,confirm:confirmHTML,home:homeHTML,delacct:delHTML,applegone:appleGoneHTML,chpw:chpwHTML,news:newsHTML,post:postHTML,support:supportHTML,ticket:ticketHTML})[sheetKind]();restoreFocus(fk);const ms=$('#meal');if(ms&&sheetKind==='log')ms.onchange=()=>SH.meal=ms.value;const bn=$('#barnum');if(bn)bn.onkeydown=e=>{if(e.key==='Enter')lookupBarcode(bn.value)};const ta=$('#desc');if(ta)ta.oninput=()=>{SH.text=ta.value;const q=$('#quick');if(q)q.hidden=!!SH.text.trim();SH.savedMeal='';if(!AI){SH.ai=false;SH.fix=null;SH.items=SH.text.trim()?localParse(SH.text):null;$('#res').innerHTML=resHTML();const eb=$('[data-act=estimate]');if(eb)eb.disabled=!SH.text.trim()}}}
+function renderSheet(){const fk=focusKey(document.activeElement,'#sh');$('#sh').innerHTML='<div class="grab" aria-hidden="true"></div>'+({log:logHTML,edit:editHTML,label:labelHTML,recipe:recipeHTML,product:productHTML,welcome:welcomeHTML,goals:goalsHTML,confirm:confirmHTML,home:homeHTML,preview:previewHTML,delacct:delHTML,applegone:appleGoneHTML,chpw:chpwHTML,news:newsHTML,post:postHTML,support:supportHTML,ticket:ticketHTML})[sheetKind]();restoreFocus(fk);if(sheetKind==='preview')previewMount();const ms=$('#meal');if(ms&&sheetKind==='log')ms.onchange=()=>SH.meal=ms.value;const bn=$('#barnum');if(bn)bn.onkeydown=e=>{if(e.key==='Enter')lookupBarcode(bn.value)};const ta=$('#desc');if(ta)ta.oninput=()=>{SH.text=ta.value;const q=$('#quick');if(q)q.hidden=!!SH.text.trim();SH.savedMeal='';if(!AI){SH.ai=false;SH.fix=null;SH.items=SH.text.trim()?localParse(SH.text):null;$('#res').innerHTML=resHTML();const eb=$('[data-act=estimate]');if(eb)eb.disabled=!SH.text.trim()}}}
 const shh=t=>`<div class="shh"><span></span><h2 id="shtitle">${t}</h2><button class="tbtn bub" data-close aria-label="Close">${I('x',2.4)}</button></div>`;
 function logHTML(){if(SH.mode==='barcode'&&!barcodeOn())SH.mode='describe';const m=SH.mode;
  const seg=`<div class="seg" role="group" aria-label="How to log">${[['scan','Scan','cam'],['describe','Describe','text'],['manual','Manual','pen']].map(([k,l,ic])=>`<button class="bub" data-mode="${k}" aria-pressed="${k===m||(k==='scan'&&m==='barcode')}">${I(ic)}${l}</button>`).join('')}</div>`;
@@ -1765,6 +1776,32 @@ function weeklyHTML(){const a=weekStats(T),b=weekStats(add(T,-7)),g=S.goals;
 // Three choices: the free trial only when picked (then monthly), or a plan paid today. One Stripe Payment Link each.
 const PLANS={trial:{name:'14-day free trial',price:7.99,per:'month'},monthly:{name:'Monthly',price:7.99,per:'month'},yearly:{name:'Yearly',price:49.99,per:'year'}},TRIAL=14;
 let PLAN='yearly';
+// Promo code on the plan page. The server prices it (promo_quote) and the checkout function opens Stripe with the discount;
+// the app only shows what the server said.
+let PROMO={open:false,code:'',q:null,busy:'',err:''};
+const PROMO_ERR={invalid:"That code isn't valid. Check the spelling.",expired:'That code has expired.',used_up:'That code has been used up.',
+ already_used:"You've already used that code.",plan:"That code doesn't work with this plan. Try another plan.",sign_in:'Sign in again to use a code.',
+ subscribed:'You already have a subscription.',no_trial:'The free trial is for new accounts. Choose Monthly or Yearly to use the code.'};
+async function promoQuote(){const code=PROMO.code;if(!/^[A-Z0-9_-]{3,32}$/.test(code)){PROMO.q=null;PROMO.err=code?PROMO_ERR.invalid:'Enter a promo code.';return render()}
+ PROMO.busy='quote';PROMO.err='';render();let q;
+ try{const{data,error}=await sb.rpc('promo_quote',{p_code:code,p_plan:PLAN==='trial'?'monthly':PLAN});if(error)throw error;q=data}
+ catch(e){q={reason:'offline'}}
+ if(code!==PROMO.code)return; // edited meanwhile
+ PROMO.busy='';PROMO.q=q?.valid?q:null;PROMO.err=q?.valid?'':q?.reason==='offline'?"Couldn't check the code. Check your connection and try again.":PROMO_ERR[q?.reason]||PROMO_ERR.invalid;render();if(PROMO.q)$('[data-act=promoclear]')?.focus()}
+async function promoPay(){PROMO.busy='pay';PROMO.err='';render();let why='unavailable';
+ try{const{data,error}=await sb.functions.invoke('checkout',{body:{plan:PLAN,code:PROMO.code}});
+  if(/^https:\/\/checkout\.stripe\.com\//.test(data?.url||''))return location.assign(data.url);
+  why=data?.error||(await error?.context?.json?.().catch(()=>null))?.error||why}catch(e){}
+ PROMO.busy='';if(why in PROMO_ERR&&why!=='subscribed'&&why!=='no_trial')PROMO.q=null;
+ PROMO.err=PROMO_ERR[why]||"Checkout with a code isn't working right now. Try again in a minute, or remove the code to continue without it.";
+ if(why==='subscribed')checkAdmin().catch(()=>{});render()}
+// coming back from Stripe with the Back button restores this page as it was: don't leave it stuck on "Opening…"
+addEventListener('pageshow',e=>{if(e.persisted&&PROMO.busy){PROMO.busy='';render()}});
+function promoHTML(){const{q,busy,err}=PROMO,spin='<span class="spin" aria-hidden="true"></span>';
+ if(q)return`<div class="promo" role="status">${I('check',2.6)}<span><b>${esc(PROMO.code)}</b> · ${q.percent}% off your first payment</span><button class="link" data-act="promoclear" style="min-height:44px">Remove</button></div>`;
+ if(!PROMO.open)return`<button class="link" data-act="promoopen" style="min-height:44px;justify-self:start">Have a promo code?</button>`;
+ return`<div class="stack" style="gap:6px"><div class="inline"><input id="promo" value="${esc(PROMO.code)}" placeholder="Promo code" aria-label="Promo code" autocapitalize="characters" autocomplete="off" spellcheck="false" maxlength="32" ${err?'aria-invalid="true" aria-describedby="promoerr"':''}>
+  <button class="btn sec bub" data-act="promogo" ${busy?'disabled':''}>${busy==='quote'?spin+'Checking…':'Apply'}</button></div>${err?`<p class="err" id="promoerr" role="alert" style="margin:0">${esc(err)}</p>`:''}</div>`}
 const eur=n=>new Intl.NumberFormat('en-IE',{style:'currency',currency:'EUR'}).format(n);
 const planSave=()=>Math.round((1-PLANS.yearly.price/(PLANS.monthly.price*12))*100);
 const payLink=k=>{const u=CALORA_CONFIG.stripe?.[k]||'';return/^https:\/\/buy\.stripe\.com\//.test(u)?u:''};
@@ -1789,18 +1826,52 @@ function plansHTML(){if(USER.sub&&PLAN==='trial')PLAN='yearly';const brand=`<div
  const opts=[['yearly',`${eur(PLANS.yearly.price)} a year · ${eur(PLANS.yearly.price/12)} a month`,`Save ${planSave()}%`],['monthly',`${eur(PLANS.monthly.price)} a month`,''],['trial',`Free for ${TRIAL} days, then ${eur(PLANS.trial.price)} a month`,'']]
   .filter(([k])=>k!=='trial'||!USER.sub) // one free trial per account: anyone who has had a subscription pays from day one
   .map(([k,d,b])=>`<button class="opt bub" data-plan="${k}" aria-pressed="${PLAN===k}"><b>${PLANS[k].name}${b?` <span class="badge">${b}</span>`:''}</b><span class="sub">${d}</span></button>`).join('');
- const label=trial?`Start ${TRIAL}-day free trial`:`Subscribe · ${eur(p.price)} a ${p.per}`;
- const go=link?`<a class="btn pri bub" href="${esc(`${link}?client_reference_id=${encodeURIComponent(USER.id)}&prefilled_email=${encodeURIComponent(USER.email||'')}`)}">${label}</a>`
+ const q=PROMO.q,first=q?q.final_cents/100:p.price,off=q?` (${q.percent}% off with ${esc(PROMO.code)})`:'';
+ const label=trial?`Start ${TRIAL}-day free trial`:q?`Subscribe · ${eur(first)} for your first ${p.per}`:`Subscribe · ${eur(p.price)} a ${p.per}`;
+ const go=q?`<button class="btn pri bub" data-act="promopay" ${PROMO.busy?'disabled':''}>${PROMO.busy==='pay'?'<span class="spin" aria-hidden="true"></span>Opening secure checkout…':label}</button>${PROMO.err?`<p class="err" role="alert" style="margin:0">${esc(PROMO.err)}</p>`:''}`
+  :link?`<a class="btn pri bub" href="${esc(`${link}?client_reference_id=${encodeURIComponent(USER.id)}&prefilled_email=${encodeURIComponent(USER.email||'')}`)}">${label}</a>`
   :`<button class="btn pri bub" disabled>${label}</button><p class="sub" style="margin:0;text-align:center">Payments open very soon.</p>`;
  const next=new Date();if(trial)next.setDate(next.getDate()+TRIAL);else if(p.per==='year')next.setFullYear(next.getFullYear()+1);else next.setMonth(next.getMonth()+1);
- const when=trial?`<div class="tline" aria-label="How the trial works"><div><b>Today</b><span class="sub">Full access, free for ${TRIAL} days</span></div><div><b>${shortDate(next)}</b><span class="sub">First payment of ${eur(p.price)}, then every month</span></div></div>`:'';
- const fine=trial?`You enter your card on Stripe's secure page, but nothing is charged until ${shortDate(next)}. Cancel before then and you pay nothing. After that, ${eur(p.price)} a month, VAT included.`
-  :`${eur(p.price)} today, then ${eur(p.price)} every ${p.per} from ${shortDate(next)}, VAT included. Paid on Stripe's secure page.`;
+ const when=trial?`<div class="tline" aria-label="How the trial works"><div><b>Today</b><span class="sub">Full access, free for ${TRIAL} days</span></div><div><b>${shortDate(next)}</b><span class="sub">First payment of ${eur(first)}${off}, then ${q?`${eur(p.price)} `:''}every month</span></div></div>`:'';
+ const fine=trial?`You enter your card on Stripe's secure page, but nothing is charged until ${shortDate(next)}. Cancel before then and you pay nothing. After that, ${q?`${eur(first)} for your first month, then `:''}${eur(p.price)} a month, VAT included.`
+  :`${eur(first)} today${off}, then ${eur(p.price)} every ${p.per} from ${shortDate(next)}, VAT included. Paid on Stripe's secure page.`;
  return`<div class="signin">${brand}<div class="card stack"><h2 style="margin:0">Choose your plan</h2>
-  <ul class="perks sm">${['Snap a meal and Calora AI estimates it','Barcode and nutrition-label scanning','An AI coach that knows your goals and log','Recipes, allergy alerts and weekly insights'].map(t=>`<li><span class="ic">${I('check',2.6)}</span>${t}</li>`).join('')}</ul>
-  <div class="stack" role="group" aria-label="Plan" style="gap:10px">${opts}</div>${when}${go}
+  <ul class="perks sm">${['Snap a meal and Calora AI estimates it','Barcode and nutrition-label scanning','An AI coach that knows your goals and log','Recipes, allergy alerts and weekly insights'].map(t=>`<li><span class="ic">${I('check',2.6)}</span>${t}</li>`).join('')}</ul><button class="link pvlink" data-act="preview">${I('eye')}See inside the app</button>
+  <div class="stack" role="group" aria-label="Plan" style="gap:10px">${opts}</div>${promoHTML()}${when}${go}
   <p class="note" style="margin:0">${fine} Renews automatically until you cancel. <a class="link" href="?terms">Terms</a> · <a class="link" href="?refunds">Refunds</a></p></div>
   <p class="note" style="text-align:center;margin:0">Signed in as ${esc(USER.email)} · <button class="link" data-auth="signout" style="min-height:44px">Sign out</button></p></div>`}
+// ---------- "See inside Calora": a look at the app before buying ----------
+// Not pictures: each slide is the app's own screen, drawn from a made-up account with real food values from Calora's
+// food list and a reply from the built-in coach, so the preview always matches the current app. The slides say
+// they're example data, and they're inert: nothing in them can be tapped or focused.
+const PV=[['today','Today','Calories left, macros, water and your meals at a glance.'],
+ ['log','Log a meal','Snap a photo, scan a barcode or just type what you ate.'],
+ ['coach','Coach','Ask what to eat next. It knows your goals and your log.'],
+ ['progress','Insights','Your week, your streak and progress toward your goal weight.']];
+function demoState(){const s=structuredClone(DEF),p={sex:'female',age:32,height:168,weight:70.4,target:66,activity:'moderate',goal:'lose',diet:'any'};
+ Object.assign(s,{profile:p,goals:calcGoals(p),goalsSet:true,onboarded:true,consent:S.consent,theme:S.theme,size:S.size});
+ const items=(text,meal)=>{SH={items:localParse(text)};return resItems().map(i=>({...i,id:uid(),meal}))};
+ const meals=[['200 g greek yogurt, 1 banana','breakfast'],['150 g chicken breast, 1 cup rice, 1 cup broccoli','lunch'],['1 apple, 30 g almonds','snack'],['150 g salmon, 200 g potatoes','dinner']];
+ for(let i=6;i>=0;i--)s.days[add(T,-i)]={items:(i?meals:meals.slice(0,3)).flatMap(([t,m])=>items(t,m)),water:i?1800+i*100:1250};
+ [[27,72.1],[20,71.6],[13,71.2],[6,70.9],[0,70.4]].forEach(([d,w])=>s.weights[add(T,-d)]=w);
+ return s}
+function previewScreens(){const keep={S,SH,sel,USER,coachBusy};
+ try{S=demoState();sel=T;coachBusy=false;USER={id:'demo',name:'Anna',email:''};
+  const ask='What should I eat for the rest of today?';S.chat=[{role:'user',content:ask},{role:'assistant',content:localCoach(ask)}];
+  SH={mode:'describe',text:'150 g salmon, 1 cup rice, 1 cup broccoli'};SH.items=localParse(SH.text);
+  return{today:V.today(),log:logHTML(),coach:V.coach(),progress:V.progress()}}
+ finally{({S,SH,sel,USER,coachBusy}=keep)}}
+function previewHTML(){const scr=previewScreens();
+ return shh('A look inside Calora')+`<p class="sub" style="margin:0 0 14px;text-align:center">Real Calora screens with example data. Swipe to see more.</p>
+ <div class="pvtrack" id="pvtrack" tabindex="0" role="region" aria-label="App screens">${PV.map(([k,t,d],i)=>`<figure class="pvslide" id="pv${i}"><div class="pvphone" aria-hidden="true"><div class="pvscreen${k==='log'?' pvsheet':''}" inert>${scr[k]}</div><span class="pvtag">Example</span></div>
+  <figcaption><b>${t}</b><span class="sub">${d}</span></figcaption></figure>`).join('')}</div>
+ <div class="pvdots" role="group" aria-label="Choose a screen">${PV.map(([,t],i)=>`<button class="bub" data-pv="${i}" aria-label="${t}, screen ${i+1} of ${PV.length}" aria-current="${!i}"></button>`).join('')}</div>
+ ${USER?'':`<button class="btn pri bub" data-pvgo style="margin-top:8px">Create account</button>`}`}
+// the arcs and water level animate in on the real Today screen; here they're set straight away
+function previewMount(){$$('#sh .arc[data-d]').forEach(a=>{a.style.strokeDasharray=a.dataset.d;if(a.dataset.zero)a.style.opacity=0});
+ $$('#sh .wave[data-h]').forEach(w=>w.style.translate='0 '+(100-w.dataset.h)+'%');
+ const tr=$('#pvtrack');if(!tr)return;
+ tr.onscroll=()=>{const i=Math.round(tr.scrollLeft/(tr.scrollWidth/PV.length));$$('[data-pv]').forEach((b,n)=>b.setAttribute('aria-current',String(n===i)))}}
 // ---------- reminders: your phone's calendar does the reminding, so they work even when Calora is closed ----------
 const REMDEF={b:'08:00',l:'12:30',d:'18:30',water:true};
 const remindersHTML=()=>{const R={...REMDEF,...S.rem};return`<div class="card stack"><p class="sub" style="margin:0">Pick your times, then add them to your phone's calendar. The calendar reminds you, even when Calora is closed.</p>
@@ -1843,7 +1914,7 @@ function weightTrendHTML(){const ws=Object.entries(S.weights||{}).sort(),cut=add
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.tab)return go(d.tab);
  if(d.day){sel=d.day;return render()}
- if(d.plan){PLAN=d.plan;render();$(`[data-plan="${PLAN}"]`)?.focus();return}
+ if(d.plan){PLAN=d.plan;render();$(`[data-plan="${PLAN}"]`)?.focus();if(PROMO.q||PROMO.err&&PROMO.code)promoQuote();return}
  if(d.psec!==undefined){const from=PSEC;PSEC=d.psec||null;render();scrollTo(0,0);(PSEC?$('.back'):$(`[data-psec="${from}"]`))?.focus({preventScroll:!PSEC});return}
  if(d.memrm)return memoryRemove(d.memrm);
  if(d.palg){keepProdFields();const L=PROD.allergens=PROD.allergens||[],i=L.indexOf(d.palg);i<0?L.push(d.palg):L.splice(i,1);return renderSheet()}
@@ -1857,6 +1928,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(d.gq){const it=SH.items[+d.n],g=it.g*it.q;setG(it,g+ +d.gq*gstep(g));$('#res').innerHTML=resHTML();$(`[data-gq="${d.gq}"][data-n="${d.n}"]`)?.focus();return}
  if(d.fix!==undefined){SH.fix=+d.fix;$('#res').innerHTML=resHTML();const f=$('#fixname');f?.focus();f?.select();return}
  if(d.alt){SH.items[0]=mk(FOODS[+d.alt]);$('#res').innerHTML=resHTML();return}
+ if(d.pvgo!==undefined){closeSheet();return authAction('signup')}
+ if(d.pv!==undefined)return $('#pv'+d.pv)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',inline:'center',block:'nearest'});
  if(d.auth)return authAction(d.auth);
  if(d.size){S.size=d.size;save();return render()}
  if(d.rm){SH.items.splice(+d.rm,1);$('#res').innerHTML=resHTML();return}
@@ -1938,6 +2011,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  case'confno':closeSheet();break;
  case'home':openSheet('home');break;
  case'install':installEvt?.prompt();installEvt=null;closeSheet();break;
+ case'preview':openSheet('preview');break;
+ case'promoopen':PROMO.open=true;render();$('#promo')?.focus();break;
+ case'promogo':promoQuote();break;
+ case'promoclear':PROMO={open:false,code:'',q:null,busy:'',err:''};render();$('[data-act=promoopen]')?.focus();break;
+ case'promopay':promoPay();break;
  case'clearchat':S.chat=[];save();render();break;
  case'logw':{const v=+$('#wt').value;if(v<20||v>400){$('#wt').focus();break}S.weights[T]=+v.toFixed(1);S.profile.weight=+v.toFixed(1);save();render();toast(`Logged ${v} kg`);break}
  case'calc':{const nx=calcGoals(S.profile);if(goalsReal()&&JSON.stringify(nx)!==JSON.stringify(S.goals))confirmSheet({title:'Replace your daily goals?',body:`This replaces your current goals (${fmt(S.goals.kcal)} kcal and ${S.goals.p} g protein a day) with goals calculated from your body details.`,ok:'Replace my goals',run:setGoalsFromProfile});else setGoalsFromProfile();break}
@@ -1945,7 +2023,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  case'pick':$('#file').click();break;
   case'devretry':SH.devRetry=true;estimate();break;
  case'erase':confirmSheet({title:'Erase your logs and chats?',body:`This permanently erases all your logged food and water, your weight entries and your coach chats${USER?', on every device signed in to your account':''}. Your ${USER?'account, ':''}goals and settings stay. It can't be undone.`,ok:'Erase my logs and chats',warn:true,run:()=>{S.days={};S.weights={};S.chat=[];if(USER)S._wipe=true;save();render();toast('Your logs and chats were erased.')}});break}});
-document.addEventListener('input',e=>{const t=e.target;if(t.id==='dsearch'){DQ=t.value;$('#dres').innerHTML=searchHTML(DQ);return}if(t.dataset.af){A.f[t.dataset.af]=t.value;t.removeAttribute('aria-invalid')}
+document.addEventListener('input',e=>{const t=e.target;if(t.id==='promo'){PROMO.code=t.value.trim().toUpperCase();return}if(t.id==='dsearch'){DQ=t.value;$('#dres').innerHTML=searchHTML(DQ);return}if(t.dataset.af){A.f[t.dataset.af]=t.value;t.removeAttribute('aria-invalid')}
  if(t.dataset.pn){const k=t.dataset.pn,v=+t.value,[lo,hi]=PNR[k];t.removeAttribute('aria-invalid');if(v>=lo&&v<=hi){S.profile[k]=k==='weight'||k==='target'?+v.toFixed(1):r(v);save()}}
  if(t.id==='other'){S.other=t.value;save();const w=$('[data-act=welcomed]');if(w)w.textContent=S.allergies.length||S.other.trim()?'Continue':'No allergies — continue'}
  if(t.id&&t.id.startsWith('ob-')){OB[t.id.slice(3)]=t.value;t.removeAttribute('aria-invalid')}
@@ -1957,7 +2035,7 @@ document.addEventListener('submit',e=>{if(e.target.dataset.supform){e.preventDef
  const af=e.target.dataset.authform;if(af){e.preventDefault();af==='chpw'?changePassword():authSubmit(af);return}if(e.target.id==='composer'){e.preventDefault();const i=$('#msg');sendMsg(i.value);i.value=''}});
 document.addEventListener('change',e=>{const t=e.target;if(t.dataset.pn){const[lo,hi]=PNR[t.dataset.pn],v=+t.value;if(!(v>=lo&&v<=hi))t.setAttribute('aria-invalid','true');return}
  if(t.dataset.gi!==undefined&&SH.items){const it=SH.items[+t.dataset.gi],v=+t.value;if(it&&v>0)setG(it,v);$('#res').innerHTML=resHTML();return}});
-document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const id=e.target.id;if(id==='fixname'){e.preventDefault();fixItem()}else if(id==='addmiss'){e.preventDefault();addMissed()}else if(e.target.dataset?.gi!==undefined){e.preventDefault();e.target.blur()}});
+document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const id=e.target.id;if(id==='fixname'){e.preventDefault();fixItem()}else if(id==='promo'){e.preventDefault();promoQuote()}else if(id==='addmiss'){e.preventDefault();addMissed()}else if(e.target.dataset?.gi!==undefined){e.preventDefault();e.target.blur()}});
 document.addEventListener('change',e=>{const t=e.target,k=t.dataset.goal;if(!k)return;let v=+t.value;if(!(v>0)){t.value=S.goals[k];return}
  if(k==='kcal'&&v<1200){v=1200;t.value=1200;toast('For safety, the lowest daily goal is 1,200 kcal. Talk to a doctor about anything lower.')}S.goals[k]=r(v);S.goalsSet=true;save()});
 $('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet()});
