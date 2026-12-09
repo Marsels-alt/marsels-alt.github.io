@@ -2,7 +2,7 @@
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-QaTLHF/BlLBFQAgA/XBEdrQXmNTjtBWRfhxhOecOaVs=' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' blob: data: https://crsvvpklbpfdxndksogi.supabase.co https://cdn.jsdelivr.net; font-src 'self' data:; media-src 'self' blob:; manifest-src 'self' data:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-OoWcDpABjchmuSSDh8RPcnDsKSPUDfzbHiaf8u9NOVQ=' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' blob: data: https://crsvvpklbpfdxndksogi.supabase.co https://cdn.jsdelivr.net; font-src 'self' data:; media-src 'self' blob:; manifest-src 'self' data:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
@@ -362,7 +362,7 @@ function donut(parts,{label='Chart',center=''}={}){const tot=parts.reduce((a,p)=
    <div class="legend" style="display:grid;gap:6px">${parts.map(p=>`<span><i style="background:${p.color}"></i>${esc(p.label)}: <b style="color:var(--text)">${num(p.value)}</b> (${pct(p.value,tot)})</span>`).join('')}</div></div>`}
 
 // ---------- layout ----------
-const NAV=[['Main',[['overview','Overview','home'],['analytics','Analytics & Growth','chart'],['customers','Customers','users'],['revenue','Revenue & Plans','card']]],
+const NAV=[['Main',[['overview','Overview','home'],['analytics','Analytics & Growth','chart'],['traffic','Visits & Clicks','eye'],['customers','Customers','users'],['revenue','Revenue & Plans','card']]],
   ['Store & Marketing',[['news','News & Updates','news'],['upcoming','Coming Soon / Deals','cal'],['promos','Promo Codes','tag']]],
   ['Workspace',[['ideas','Idea Lab & AI','bulb'],['support','Support Inbox','inbox'],['activity','Activity Log','list'],['settings','Settings','gear']]]];
 let counts={support:0};
@@ -501,6 +501,42 @@ function download(name,rows){const csv=rows.map(r=>r.map(v=>{let s=String(v??'')
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
 ACT['an-export']=async b=>busy(b,async()=>{if(!anData)return;download(`calora-analytics-${new Date().toISOString().slice(0,10)}.csv`,[['period_start','registrations','active_users','support_tickets','promo_redemptions'],...anData.s.buckets.map(x=>[x.t,x.signups,x.active,x.tickets,x.redemptions])]);
   await rpc('log_admin',{p_action:'exported',p_label:'analytics CSV'});toast('Downloaded')});
+
+// ================= Visits & Clicks (supabase/traffic.sql) =================
+// Counted by the app without cookies or personal data: daily totals per screen and per button only.
+const TR={days:30};
+const TR_NAME={welcome:'Welcome screen',signin:'Sign in',signup:'Create account',check:'Check your email',sent:'Password email sent',forgot:'Forgot password',reset:'Choose a new password',
+  consent:'Terms consent',plans:'Plan page',today:'Today',coach:'Assistant',calendar:'Diary',progress:'Insights',profile:'Profile',
+  'auth:google':'Continue with Google','auth:apple':'Continue with Apple','auth:signup':'Create account','auth:signin':'Sign in / I already have an account','auth:forgot':'Forgot password?',
+  'auth:back':'Back','auth:guest':'Continue without an account','auth:login':'Sign in (Profile)','auth:signout':'Sign out','auth:delete':'Delete account','auth:resend':'Send the link again',
+  'auth:toggle':'Show or hide password','auth:chpw':'Change password','act:preview':'See inside the app','act:promostart':'Use promo code (welcome)','act:promoopen':'Use promo code (plan page)',
+  'act:promogo':'Apply promo code','act:promopay':'Pay with promo code','act:promoclear':'Remove promo code','act:theme':'Light or dark mode','act:welcomed':'Get started','act:obskip':'Skip goal setup',
+  'act:obsave':'Save goals','act:savemeal':'Save as a meal for next time','act:mealsave':'Save meal','act:estimate':'Estimate with AI','act:photoai':'Use AI photos instead','act:label':'Explain a food label',
+  'act:logw':'Log weight','act:ics':'Add to my calendar','act:recipe':'Recipe from what I have','act:mkrecipe':'Make a recipe','act:fav':'Add or remove favourite','act:addmanual':'Add to log',
+  'act:pickbar':'Photo of a barcode','act:barlookup':'Look up barcode','act:calc':'Calculate my goals','act:again':'Log again today','act:clearchat':'Start a new chat','act:setgoal':'Set your goal',
+  'act:erase':'Erase my logs and chats','act:wipe':'Delete all data on this device','act:install':'Add to Home Screen','act:support':'Help & support','act:newslist':'News & updates',
+  'tab:today':'Tab: Today','tab:coach':'Tab: Assistant','tab:calendar':'Tab: Diary','tab:progress':'Tab: Insights','tab:profile':'Tab: Profile',
+  'link:terms':'Terms link','link:privacy':'Privacy link','link:refunds':'Refunds link','link:email':'Email us link','link:admin':'Admin panel link',
+  'link:buy.stripe.com':'Plan button (opens Stripe checkout)','link:billing.stripe.com':'Manage subscription (Stripe)'};
+const trName=n=>`${esc(TR_NAME[n]||n.replace(/^(act|auth|btn|link):/,''))}<span class="sub">${esc(n)}</span>`;
+function trTable(rows,none){if(!rows.length)return empty('chart',none,'');
+  return`<div class="tw"><table><thead><tr><th>Name</th><th class="num">Not signed in</th><th class="num">Signed in</th><th class="num">Total</th></tr></thead><tbody>${rows.map(r=>
+    `<tr><td>${trName(r.name)}</td><td class="num">${num(r.signed_out)}</td><td class="num">${num(r.signed_in)}</td><td class="num"><b>${num(r.signed_out+r.signed_in)}</b></td></tr>`).join('')}</tbody></table></div>`}
+PAGES.traffic=async()=>{const t=await rpc('admin_traffic',{p_days:TR.days}),by={},key=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  for(const d of t.days)by[d.day]=d;
+  const days=Array.from({length:TR.days},(_,i)=>{const d=daysAgo(TR.days-1-i),x=by[key(d)]||{};return{t:d.toISOString(),visits:x.visits||0,out:x.visits_out||0,clicks:(x.site_clicks||0)+(x.app_clicks||0),site:x.site_clicks||0,app:x.app_clicks||0}});
+  const tot=k=>days.reduce((a,d)=>a+d[k],0),V=tot('visits'),top=(area,kind)=>t.rows.filter(r=>r.area===area&&r.kind===kind).sort((a,b)=>b.signed_out+b.signed_in-a.signed_out-a.signed_in);
+  const R=[7,30,90].map(n=>`<button data-act="tr-range" data-k="${n}" aria-pressed="${TR.days===n}">${n} days</button>`).join('');
+  const since=t.first&&t.first>t.from?`<div class="note" style="margin-bottom:16px">${I('info')}<span>Counting started on ${fdate(t.first)}, so days before that show zero.</span></div>`:'';
+  return`<div class="ph"><div><h1>Visits & Clicks</h1><p>Last ${TR.days} days. Everyone is counted, signed in or not, without cookies or personal data.</p></div></div>
+  <div style="margin-bottom:16px"><div class="seg" role="group" aria-label="Date range">${R}</div></div>${since}
+  ${!t.first?empty('eye','No visits counted yet','Visits and clicks show up here a few seconds after someone opens calora.you. Owners and bots aren\'t counted.'):`
+  <div class="grid g4">${kpi('Visits',num(V),'Each time someone opens the site or app')}${kpi('Visits not signed in',V?pct(tot('out'),V):'—',`${num(tot('out'))} of ${num(V)} visits`)}
+   ${kpi('Website clicks',num(tot('site')),'Welcome, sign-in and plan pages')}${kpi('App clicks',num(tot('app')),'Inside the app, after sign-in')}</div>
+  <div style="margin-top:16px">${card('Visits and clicks per day',`<div class="pad">${lineChart(days,[{key:'visits',label:'Visits',color:C1},{key:'clicks',label:'Clicks',color:C2}],{label:'Visits and clicks per day'})}</div>`)}</div>
+  <div class="grid g2" style="margin-top:16px">${card('Website: most clicked',trTable(top('site','click').slice(0,20),'No website clicks in this period'))}${card('App: most clicked',trTable(top('app','click').slice(0,20),'No app clicks in this period'))}</div>
+  <div style="margin-top:16px">${card('Screens viewed',trTable([...top('site','view'),...top('app','view')],'No screens viewed in this period'))}</div>`}`};
+ACT['tr-range']=b=>{TR.days=+b.dataset.k;route()};
 
 // ================= Customers =================
 const CU={q:'',filter:'all',sort:'newest',page:0,size:25};
@@ -974,7 +1010,7 @@ ACT['mfa-off']=async b=>{if(!await confirmBox('Turn off two-factor?','Your admin
   busy(b,async()=>{const{error}=await sb.auth.mfa.unenroll({factorId:S.factor.id});if(error)throw fail(error);await sb.auth.refreshSession();toast('Two-factor is off');route()})};
 
 // ================= sign-in, routing, events =================
-const TITLES={overview:'Overview',analytics:'Analytics & Growth',customers:'Customers',revenue:'Revenue & Plans',news:'News & Updates',upcoming:'Coming Soon / Deals',promos:'Promo Codes',ideas:'Idea Lab',support:'Support Inbox',activity:'Activity Log',settings:'Settings'};
+const TITLES={overview:'Overview',analytics:'Analytics & Growth',traffic:'Visits & Clicks',customers:'Customers',revenue:'Revenue & Plans',news:'News & Updates',upcoming:'Coming Soon / Deals',promos:'Promo Codes',ideas:'Idea Lab',support:'Support Inbox',activity:'Activity Log',settings:'Settings'};
 let routeSeq=0,poll=null;
 async function route(){if(!S.entered)return;const[name='overview',a,b]=location.hash.replace(/^#\/?/,'').split('/').map(decodeURIComponent);
   if(!PAGES[name]){location.replace('#/overview');return}setCurrent(name);closeMenu();closePop();
