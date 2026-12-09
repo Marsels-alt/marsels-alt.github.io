@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-FeLzAepZWpKlv5uk36PEQ9JgsSfnylQgya1Qpf4CkZk=' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' blob: data: https://crsvvpklbpfdxndksogi.supabase.co https://cdn.jsdelivr.net https://huggingface.co https://*.huggingface.co https://*.hf.co https://world.openfoodfacts.org https://fastly.jsdelivr.net; font-src 'self' data:; media-src 'self' blob:; manifest-src 'self' data:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-argethgMStQTdUfEQfsXW/NK90k8Vfn800oYbL9UVfI=' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' blob: data: https://crsvvpklbpfdxndksogi.supabase.co https://cdn.jsdelivr.net https://huggingface.co https://*.huggingface.co https://*.hf.co https://world.openfoodfacts.org https://fastly.jsdelivr.net; font-src 'self' data:; media-src 'self' blob:; manifest-src 'self' data:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Today — Calora</title>
 <meta name="description" content="Snap a photo or describe your meal and Calora estimates its calories, protein, carbs and fat.">
@@ -1189,13 +1189,13 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 // ---------- sign-in screens ----------
 // "Use promo code" on the welcome screen: the code waits in this tab until the plan page after sign-in, where the server checks it
 function promoStartHTML(dis){if(!A.promo)return`<button class="btn sec bub" data-act="promostart" ${dis}>${I('tag')}Use promo code</button>`;
- return`<form class="stack" data-promostart style="gap:6px"><div class="inline" style="margin-top:0"><input type="text" id="promo0" placeholder="Promo code" aria-label="Promo code" autocapitalize="characters" autocomplete="off" spellcheck="false" maxlength="32" ${A.promoErr?'aria-invalid="true" aria-describedby="promo0err"':''}>
-  <button class="btn sec bub" ${dis}>Continue</button></div>${A.promoErr?`<p class="err" id="promo0err" role="alert" style="margin:0">${esc(A.promoErr)}</p>`:''}</form>`}
+ return`<form class="stack" data-promostart style="gap:6px"><div class="inline" style="margin-top:0"><input type="text" id="promo0" value="${esc(A.promoCode||'')}" placeholder="Promo code" aria-label="Promo code" autocapitalize="characters" autocomplete="off" spellcheck="false" maxlength="32" ${A.promoErr?'aria-invalid="true" aria-describedby="promo0err"':''}>
+  <button class="btn sec bub" ${dis||A.promoBusy?'disabled':''}>${A.promoBusy?'<span class="spin" aria-hidden="true"></span>Checking…':'Continue'}</button></div>${A.promoErr?`<p class="err" id="promo0err" role="alert" style="margin:0">${esc(A.promoErr)}</p>`:''}</form>`}
 function authView(){const thm=`<div class="top" style="justify-content:flex-end"><button class="tbtn glass bub" data-act="theme" aria-label="Switch to ${isDark()?'light':'dark'} mode">${I(isDark()?'sun':'moon')}</button></div>`;
  if(!authReady||firstPull)return`<div class="boot" role="status" aria-live="polite"><span class="logo3d">${LOGO(96)}</span><span class="spin lg" aria-hidden="true"></span><span class="sub">Loading Calora…</span></div>`;
  const v=A.view,f=A.f,busy=A.busy,dis=busy?'disabled':'',spin='<span class="spin" aria-hidden="true"></span>';
  const msg=(A.err?`<div class="alert" role="alert">${I('warn',2.2)}<div>${esc(A.err)}</div></div>`:'')+(A.info?`<div class="ok" role="status">${esc(A.info)}</div>`:'')
-  +(PROMO.code&&/^sign(in|up)$/.test(A.view)?`<div class="ok" role="status">Promo code <b>${esc(PROMO.code)}</b> is saved. It's applied after you sign in.</div>`:'');
+  +(PROMO.code&&/^sign(in|up)$/.test(A.view)?`<div class="ok" role="status">Promo code <b>${esc(PROMO.code)}</b>${PROMO.pct?`: ${PROMO.pct}% off your first payment${PROMO.plan?` on the ${esc(PROMO.plan)} plan`:''}`:' is saved'}. It's applied after you sign in.</div>`:'');
  const hero=big=>`<div class="si-hero"><span class="logo3d">${LOGO(big?108:72)}</span><h1 ${big?'':'style="font-size:36px;margin-top:8px"'}>Calora</h1>${big?'<p class="lead" style="margin:0">Snap. Track. Thrive.</p>':''}</div>`;
  const em=`<label class="f">Email address<input type="email" id="email" data-af="email" value="${esc(f.email||'')}" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" required ${dis}></label>`;
  const pw=(id,label,ac)=>`<label class="f">${label}<span class="pwrap"><input type="${A.show?'text':'password'}" id="${id}" data-af="${id}" value="${esc(f[id]||'')}" autocomplete="${ac}" required ${dis}><button type="button" class="eye" data-auth="toggle" aria-label="${A.show?'Hide':'Show'} password" aria-pressed="${A.show}">${I(A.show?'eyeoff':'eye')}</button></span></label>`;
@@ -1795,6 +1795,15 @@ async function promoQuote(){const code=PROMO.code;PROMO.auto=false;promoForget()
  catch(e){q={reason:'offline'}}
  if(code!==PROMO.code)return; // edited meanwhile
  PROMO.busy='';PROMO.q=q?.valid?q:null;PROMO.err=q?.valid?'':q?.reason==='offline'?"Couldn't check the code. Check your connection and try again.":PROMO_ERR[q?.reason]||PROMO_ERR.invalid;render();if(PROMO.q)$('[data-act=promoclear]')?.focus()}
+// the welcome screen's code: checked by the server (it exists, is on, not expired or used up) before it's kept for after sign-in
+async function promoStart(){const code=($('#promo0')?.value||'').trim().toUpperCase(),bad=m=>{A.promoErr=m;render();$('#promo0')?.focus()};A.promoCode=code;
+ if(!/^[A-Z0-9_-]{3,32}$/.test(code))return bad('Enter the code as you got it: 3 to 32 letters or numbers.');
+ A.promoBusy=true;A.promoErr='';render();let r;
+ try{const{data,error}=await sb.rpc('promo_check',{p_code:code});if(error)throw error;r=data}catch(e){r={reason:'offline'}}
+ A.promoBusy=false;
+ if(!r?.valid)return bad(r?.reason==='offline'?"Couldn't check the code. Check your connection and try again.":PROMO_ERR[r?.reason]||PROMO_ERR.invalid);
+ try{sessionStorage.setItem(PROMO_KEY,code)}catch(e){}
+ PROMO={open:true,code,q:null,busy:'',err:'',auto:true,pct:r.percent,plan:r.plan};A.promo=false;A.promoCode='';authAction('signup')}
 async function promoPay(){PROMO.busy='pay';PROMO.err='';render();let why='unavailable';
  try{const{data,error}=await sb.functions.invoke('checkout',{body:{plan:PLAN,code:PROMO.code}});
   if(/^https:\/\/checkout\.stripe\.com\//.test(data?.url||''))return location.assign(data.url);
@@ -2038,10 +2047,7 @@ document.addEventListener('input',e=>{const t=e.target;if(t.id==='promo'){PROMO.
  if(t.id&&t.id.startsWith('ob-')){OB[t.id.slice(3)]=t.value;t.removeAttribute('aria-invalid')}
  if(t.id&&t.id.startsWith('m-')){const it={name:$('#m-name').value,ingredients:$('#m-ing').value.split(',')};$('#malert').innerHTML=alertHTML(flags(it))}});
 document.addEventListener('submit',e=>{if(e.target.dataset.supform){e.preventDefault();return supSubmit(e.target)}
- if('promostart' in e.target.dataset){e.preventDefault();const code=$('#promo0').value.trim().toUpperCase();
-  if(!/^[A-Z0-9_-]{3,32}$/.test(code)){A.promoErr='Enter the code as you got it: 3 to 32 letters or numbers.';render();return $('#promo0')?.focus()}
-  try{sessionStorage.setItem(PROMO_KEY,code)}catch(_){}
-  PROMO={open:true,code,q:null,busy:'',err:'',auto:true};A.promo=false;A.promoErr='';return authAction('signup')}
+ if('promostart' in e.target.dataset){e.preventDefault();return promoStart()}
  if('consent' in e.target.dataset){e.preventDefault();const t=$('#c-terms').checked,h=$('#c-health').checked;
   if(t&&h){S.consent={v:1,at:new Date().toISOString()};cErr='';save();render();syncNav();return maybeOnboard()}
   cErr=t?"Calora needs your OK to store your health information. Without it, the app can't work.":'Calora is for people aged 13 and older who agree to the Terms of Service and Privacy Policy.';render();$('#c-terms').checked=t;$('#c-health').checked=h;return}
