@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-5TWcjHVrcQEFoadHjoj1+e/u2p0/QKA3pCRfSN+dNgs=' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' blob: data: https://crsvvpklbpfdxndksogi.supabase.co https://cdn.jsdelivr.net https://huggingface.co https://*.huggingface.co https://*.hf.co https://world.openfoodfacts.org https://fastly.jsdelivr.net; font-src 'self' data:; media-src 'self' blob:; manifest-src 'self' data:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-FeLzAepZWpKlv5uk36PEQ9JgsSfnylQgya1Qpf4CkZk=' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' blob: data: https://crsvvpklbpfdxndksogi.supabase.co https://cdn.jsdelivr.net https://huggingface.co https://*.huggingface.co https://*.hf.co https://world.openfoodfacts.org https://fastly.jsdelivr.net; font-src 'self' data:; media-src 'self' blob:; manifest-src 'self' data:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Today — Calora</title>
 <meta name="description" content="Snap a photo or describe your meal and Calora estimates its calories, protein, carbs and fat.">
@@ -329,7 +329,7 @@ main{container-type:inline-size}
 .f select{width:100%;margin-top:6px}
 .gprog{margin:12px 0 16px}.gprog .row{margin-bottom:8px}
 .promo{display:flex;align-items:center;gap:10px;padding:6px 6px 6px 14px;border-radius:14px;background:var(--acc-bg);color:var(--ink);font-size:15px}.promo>.i{color:var(--acc);flex:none}.promo>span{flex:1}.promo b{font-family:ui-monospace,Menlo,monospace;letter-spacing:.02em}
-#promo{text-transform:uppercase;font-family:ui-monospace,Menlo,monospace}
+#promo,#promo0{text-transform:uppercase;font-family:ui-monospace,Menlo,monospace}
 .pvlink{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;justify-self:center;align-self:center}.pvlink .i{width:20px;height:20px}
 .pvtrack{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:4px max(20px,calc(50% - 120px)) 10px;scrollbar-width:none;outline-offset:-2px}.pvtrack::-webkit-scrollbar{display:none}
 .pvslide{flex:0 0 240px;scroll-snap-align:center;margin:0;display:grid;gap:12px;justify-items:center;align-content:start}
@@ -551,7 +551,7 @@ const add=(k,n)=>{const d=D(k);d.setDate(d.getDate()+n);return K(d)};
 const T=K(new Date()),r=Math.round,fmt=n=>r(n).toLocaleString('en-GB'),uid=()=>Math.random().toString(36).slice(2,9);
 const longDate=k=>D(k).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const P={eye:'<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>',eyeoff:'<path d="M3 3l18 18M10.6 6.1A9.7 9.7 0 0 1 12 6c6 0 9.5 6 9.5 6a17 17 0 0 1-3 3.6M6.6 6.6C4 8.3 2.5 12 2.5 12s3.5 6.5 9.5 6.5a9 9 0 0 0 4.4-1.1M9.9 9.9a3 3 0 0 0 4.2 4.2"/>',mail:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/>',home:'<path d="M4 10.5 12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5H15v-6H9v6H5.5A1.5 1.5 0 0 1 4 19z"/>',
+const P={eye:'<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>',tag:'<path d="M12.6 2.6A2 2 0 0 0 11.2 2H4a2 2 0 0 0-2 2v7.2a2 2 0 0 0 .6 1.4l8.7 8.7a2.4 2.4 0 0 0 3.4 0l6.6-6.6a2.4 2.4 0 0 0 0-3.4z"/><circle cx="7.5" cy="7.5" r="1.2"/>',eyeoff:'<path d="M3 3l18 18M10.6 6.1A9.7 9.7 0 0 1 12 6c6 0 9.5 6 9.5 6a17 17 0 0 1-3 3.6M6.6 6.6C4 8.3 2.5 12 2.5 12s3.5 6.5 9.5 6.5a9 9 0 0 0 4.4-1.1M9.9 9.9a3 3 0 0 0 4.2 4.2"/>',mail:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/>',home:'<path d="M4 10.5 12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5H15v-6H9v6H5.5A1.5 1.5 0 0 1 4 19z"/>',
 chat:'<path d="M12 4c4.7 0 8.5 3.1 8.5 7s-3.8 7-8.5 7c-1 0-2-.1-2.9-.4L5 19.5l1.2-3.6C4.6 14.6 3.5 12.9 3.5 11 3.5 7.1 7.3 4 12 4z"/>',
 cal:'<rect x="3.5" y="5" width="17" height="15.5" rx="4"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01"/>',
 prog:'<path d="M4 19.5h16M5.5 15.5l4-5 3.5 3 5.5-6.5"/>',
@@ -1187,10 +1187,15 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&USER&&Date.now()-lastPull>30000)pull()});
 
 // ---------- sign-in screens ----------
+// "Use promo code" on the welcome screen: the code waits in this tab until the plan page after sign-in, where the server checks it
+function promoStartHTML(dis){if(!A.promo)return`<button class="btn sec bub" data-act="promostart" ${dis}>${I('tag')}Use promo code</button>`;
+ return`<form class="stack" data-promostart style="gap:6px"><div class="inline" style="margin-top:0"><input type="text" id="promo0" placeholder="Promo code" aria-label="Promo code" autocapitalize="characters" autocomplete="off" spellcheck="false" maxlength="32" ${A.promoErr?'aria-invalid="true" aria-describedby="promo0err"':''}>
+  <button class="btn sec bub" ${dis}>Continue</button></div>${A.promoErr?`<p class="err" id="promo0err" role="alert" style="margin:0">${esc(A.promoErr)}</p>`:''}</form>`}
 function authView(){const thm=`<div class="top" style="justify-content:flex-end"><button class="tbtn glass bub" data-act="theme" aria-label="Switch to ${isDark()?'light':'dark'} mode">${I(isDark()?'sun':'moon')}</button></div>`;
  if(!authReady||firstPull)return`<div class="boot" role="status" aria-live="polite"><span class="logo3d">${LOGO(96)}</span><span class="spin lg" aria-hidden="true"></span><span class="sub">Loading Calora…</span></div>`;
  const v=A.view,f=A.f,busy=A.busy,dis=busy?'disabled':'',spin='<span class="spin" aria-hidden="true"></span>';
- const msg=(A.err?`<div class="alert" role="alert">${I('warn',2.2)}<div>${esc(A.err)}</div></div>`:'')+(A.info?`<div class="ok" role="status">${esc(A.info)}</div>`:'');
+ const msg=(A.err?`<div class="alert" role="alert">${I('warn',2.2)}<div>${esc(A.err)}</div></div>`:'')+(A.info?`<div class="ok" role="status">${esc(A.info)}</div>`:'')
+  +(PROMO.code&&/^sign(in|up)$/.test(A.view)?`<div class="ok" role="status">Promo code <b>${esc(PROMO.code)}</b> is saved. It's applied after you sign in.</div>`:'');
  const hero=big=>`<div class="si-hero"><span class="logo3d">${LOGO(big?108:72)}</span><h1 ${big?'':'style="font-size:36px;margin-top:8px"'}>Calora</h1>${big?'<p class="lead" style="margin:0">Snap. Track. Thrive.</p>':''}</div>`;
  const em=`<label class="f">Email address<input type="email" id="email" data-af="email" value="${esc(f.email||'')}" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" required ${dis}></label>`;
  const pw=(id,label,ac)=>`<label class="f">${label}<span class="pwrap"><input type="${A.show?'text':'password'}" id="${id}" data-af="${id}" value="${esc(f[id]||'')}" autocomplete="${ac}" required ${dis}><button type="button" class="eye" data-auth="toggle" aria-label="${A.show?'Hide':'Show'} password" aria-pressed="${A.show}">${I(A.show?'eyeoff':'eye')}</button></span></label>`;
@@ -1205,7 +1210,7 @@ function authView(){const thm=`<div class="top" style="justify-content:flex-end"
  else if(v==='forgot')body=`${hero()}<form class="card stack" data-authform="forgot" novalidate><h3 style="margin:0">Reset your password</h3><p class="sub" style="margin:0">Enter your email and we'll send you a link to choose a new password.</p>${msg}${em}${go('Send reset link','Sending…')}${back}</form>`;
  else if(v==='reset')body=`${hero()}<form class="card stack" data-authform="reset" novalidate><h3 style="margin:0">Choose a new password</h3>${msg}${pw('pw','New password','new-password')}${pw('pw2','Confirm new password','new-password')}<p class="sub" style="margin:-6px 0 0">At least 8 characters, with letters and numbers.</p>${go('Save new password','Saving…')}</form>`;
  else body=`${hero(1)}<ul class="perks">${[['cam','Snap a photo','Estimate calories and macros'],['warn','Allergy alerts','Flags foods that may contain your allergens'],['cal','Your month at a glance','Streaks, goals and progress']].map(([i,a,b])=>`<li><span class="ic">${I(i)}</span><span><b>${a}</b><span class="sub">${b}</span></span></li>`).join('')}</ul><button class="link pvlink" data-act="preview">${I('eye')}See inside the app</button>${fileWarn}${msg}
-  ${SB_ON?`<div class="stack" style="gap:10px">${CALORA_CONFIG.appleSignIn?`<button class="btn sso apple bub" data-auth="apple" ${dis}>${busy==='apple'?spin+'Opening Apple…':'Continue with Apple'}</button>`:''}${CALORA_CONFIG.googleSignIn?`<button class="btn sso google bub" data-auth="google" ${dis}>${busy==='google'?spin+'Opening Google…':'Continue with Google'}</button>`:''}<button class="btn pri bub" data-auth="signup" ${dis}>Create account</button><button class="btn sec bub" data-auth="signin" ${dis}>I already have an account</button></div><p class="note" style="text-align:center;margin:0">€7.99 a month or €49.99 a year, or try it free for 14 days. Prices include VAT.</p>`
+  ${SB_ON?`<div class="stack" style="gap:10px">${CALORA_CONFIG.appleSignIn?`<button class="btn sso apple bub" data-auth="apple" ${dis}>${busy==='apple'?spin+'Opening Apple…':'Continue with Apple'}</button>`:''}${CALORA_CONFIG.googleSignIn?`<button class="btn sso google bub" data-auth="google" ${dis}>${busy==='google'?spin+'Opening Google…':'Continue with Google'}</button>`:''}<button class="btn pri bub" data-auth="signup" ${dis}>Create account</button><button class="btn sec bub" data-auth="signin" ${dis}>I already have an account</button>${promoStartHTML(dis)}</div><p class="note" style="text-align:center;margin:0">€7.99 a month or €49.99 a year, or try it free for 14 days. Prices include VAT.</p>`
   :`<div class="card stack"><b>Accounts aren't connected yet</b><p class="sub" style="margin:0">This copy of Calora isn't linked to its account service, so sign-in is off. You can still use Calora, and your data stays on this device.</p><button class="btn pri bub" data-auth="guest">Continue without an account</button></div>`}
   <p class="note" style="text-align:center;margin:0">${SB_ON?'Only you can see your data.':'Your data stays private on this device.'} By continuing, you agree to the <a href="?terms" class="link" style="font-weight:800">Terms</a> and <a href="?privacy" class="link" style="font-weight:800">Privacy Policy</a>.</p>
   <footer class="note co"><a href="?terms">Terms</a> · <a href="?privacy">Privacy</a> · <a href="?refunds">Refunds</a><br>SIA "Fitsypro" · Reg.&nbsp;No.&nbsp;40203120888 · VAT&nbsp;No.&nbsp;LV40203120888<br>Alberta iela 1-17, Rīga, Latvia · <a href="mailto:calora.scan@gmail.com">calora.scan@gmail.com</a></footer>`;
@@ -1778,11 +1783,13 @@ const PLANS={trial:{name:'14-day free trial',price:7.99,per:'month'},monthly:{na
 let PLAN='yearly';
 // Promo code on the plan page. The server prices it (promo_quote) and the checkout function opens Stripe with the discount;
 // the app only shows what the server said.
-let PROMO={open:false,code:'',q:null,busy:'',err:''};
+const PROMO_KEY='calora:promo',promoSaved=(()=>{try{return sessionStorage.getItem(PROMO_KEY)||''}catch(e){return''}})();
+const promoForget=()=>{try{sessionStorage.removeItem(PROMO_KEY)}catch(e){}};
+let PROMO={open:!!promoSaved,code:promoSaved,q:null,busy:'',err:'',auto:!!promoSaved};
 const PROMO_ERR={invalid:"That code isn't valid. Check the spelling.",expired:'That code has expired.',used_up:'That code has been used up.',
  already_used:"You've already used that code.",plan:"That code doesn't work with this plan. Try another plan.",sign_in:'Sign in again to use a code.',
  subscribed:'You already have a subscription.',no_trial:'The free trial is for new accounts. Choose Monthly or Yearly to use the code.'};
-async function promoQuote(){const code=PROMO.code;if(!/^[A-Z0-9_-]{3,32}$/.test(code)){PROMO.q=null;PROMO.err=code?PROMO_ERR.invalid:'Enter a promo code.';return render()}
+async function promoQuote(){const code=PROMO.code;PROMO.auto=false;promoForget();if(!/^[A-Z0-9_-]{3,32}$/.test(code)){PROMO.q=null;PROMO.err=code?PROMO_ERR.invalid:'Enter a promo code.';return render()}
  PROMO.busy='quote';PROMO.err='';render();let q;
  try{const{data,error}=await sb.rpc('promo_quote',{p_code:code,p_plan:PLAN==='trial'?'monthly':PLAN});if(error)throw error;q=data}
  catch(e){q={reason:'offline'}}
@@ -1798,9 +1805,10 @@ async function promoPay(){PROMO.busy='pay';PROMO.err='';render();let why='unavai
 // coming back from Stripe with the Back button restores this page as it was: don't leave it stuck on "Opening…"
 addEventListener('pageshow',e=>{if(e.persisted&&PROMO.busy){PROMO.busy='';render()}});
 function promoHTML(){const{q,busy,err}=PROMO,spin='<span class="spin" aria-hidden="true"></span>';
+ if(PROMO.auto&&sb&&USER){PROMO.auto=false;setTimeout(promoQuote)} // the code entered before signing in
  if(q)return`<div class="promo" role="status">${I('check',2.6)}<span><b>${esc(PROMO.code)}</b> · ${q.percent}% off your first payment</span><button class="link" data-act="promoclear" style="min-height:44px">Remove</button></div>`;
- if(!PROMO.open)return`<button class="link" data-act="promoopen" style="min-height:44px;justify-self:start">Have a promo code?</button>`;
- return`<div class="stack" style="gap:6px"><div class="inline"><input id="promo" value="${esc(PROMO.code)}" placeholder="Promo code" aria-label="Promo code" autocapitalize="characters" autocomplete="off" spellcheck="false" maxlength="32" ${err?'aria-invalid="true" aria-describedby="promoerr"':''}>
+ if(!PROMO.open)return`<button class="btn sec bub" data-act="promoopen">${I('tag')}Use promo code</button>`;
+ return`<div class="stack" style="gap:6px"><div class="inline"><input type="text" id="promo" value="${esc(PROMO.code)}" placeholder="Promo code" aria-label="Promo code" autocapitalize="characters" autocomplete="off" spellcheck="false" maxlength="32" ${err?'aria-invalid="true" aria-describedby="promoerr"':''}>
   <button class="btn sec bub" data-act="promogo" ${busy?'disabled':''}>${busy==='quote'?spin+'Checking…':'Apply'}</button></div>${err?`<p class="err" id="promoerr" role="alert" style="margin:0">${esc(err)}</p>`:''}</div>`}
 const eur=n=>new Intl.NumberFormat('en-IE',{style:'currency',currency:'EUR'}).format(n);
 const planSave=()=>Math.round((1-PLANS.yearly.price/(PLANS.monthly.price*12))*100);
@@ -2012,6 +2020,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  case'home':openSheet('home');break;
  case'install':installEvt?.prompt();installEvt=null;closeSheet();break;
  case'preview':openSheet('preview');break;
+ case'promostart':A.promo=true;A.promoErr='';render();$('#promo0')?.focus();break;
  case'promoopen':PROMO.open=true;render();$('#promo')?.focus();break;
  case'promogo':promoQuote();break;
  case'promoclear':PROMO={open:false,code:'',q:null,busy:'',err:''};render();$('[data-act=promoopen]')?.focus();break;
@@ -2029,6 +2038,10 @@ document.addEventListener('input',e=>{const t=e.target;if(t.id==='promo'){PROMO.
  if(t.id&&t.id.startsWith('ob-')){OB[t.id.slice(3)]=t.value;t.removeAttribute('aria-invalid')}
  if(t.id&&t.id.startsWith('m-')){const it={name:$('#m-name').value,ingredients:$('#m-ing').value.split(',')};$('#malert').innerHTML=alertHTML(flags(it))}});
 document.addEventListener('submit',e=>{if(e.target.dataset.supform){e.preventDefault();return supSubmit(e.target)}
+ if('promostart' in e.target.dataset){e.preventDefault();const code=$('#promo0').value.trim().toUpperCase();
+  if(!/^[A-Z0-9_-]{3,32}$/.test(code)){A.promoErr='Enter the code as you got it: 3 to 32 letters or numbers.';render();return $('#promo0')?.focus()}
+  try{sessionStorage.setItem(PROMO_KEY,code)}catch(_){}
+  PROMO={open:true,code,q:null,busy:'',err:'',auto:true};A.promo=false;A.promoErr='';return authAction('signup')}
  if('consent' in e.target.dataset){e.preventDefault();const t=$('#c-terms').checked,h=$('#c-health').checked;
   if(t&&h){S.consent={v:1,at:new Date().toISOString()};cErr='';save();render();syncNav();return maybeOnboard()}
   cErr=t?"Calora needs your OK to store your health information. Without it, the app can't work.":'Calora is for people aged 13 and older who agree to the Terms of Service and Privacy Policy.';render();$('#c-terms').checked=t;$('#c-health').checked=h;return}
