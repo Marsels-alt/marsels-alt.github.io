@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-DuH5DGjd2dKVOH/bFr2svHimW+kV8YLQL7rY5koejhE=' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' blob: data: https://crsvvpklbpfdxndksogi.supabase.co https://cdn.jsdelivr.net https://huggingface.co https://*.huggingface.co https://*.hf.co https://world.openfoodfacts.org https://fastly.jsdelivr.net; font-src 'self' data:; media-src 'self' blob:; manifest-src 'self' data:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-vigUmaF5tBD6gvyh6XYSL7irLuhekTFMVhYnxizfys0=' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' blob: data: https://crsvvpklbpfdxndksogi.supabase.co https://cdn.jsdelivr.net https://huggingface.co https://*.huggingface.co https://*.hf.co https://world.openfoodfacts.org https://fastly.jsdelivr.net; font-src 'self' data:; media-src 'self' blob:; manifest-src 'self' data:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Today — Calora</title>
 <meta name="description" content="Snap a photo or describe your meal and Calora estimates its calories, protein, carbs and fat.">
@@ -340,6 +340,18 @@ main{container-type:inline-size}
 .pvdots{display:flex;justify-content:center}.pvdots button{width:36px;height:44px;display:grid;place-items:center;border:0;background:none;padding:0}
 .pvdots button::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--sep);transition:width .2s,background .2s}.pvdots button[aria-current=true]::before{width:20px;border-radius:4px;background:var(--acc)}
 
+/* Rate Calora: native radio buttons drawn as stars (arrow keys work); the chosen star and those before it fill in */
+.stars{display:flex;flex-wrap:wrap;gap:2px;border:0;margin:0;padding:0;min-width:0}
+.stars legend{width:100%;padding:0;margin-bottom:8px;font-weight:800}
+.stars input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.stars label{display:grid;place-items:center;width:52px;height:52px;border-radius:14px;color:var(--ink2);cursor:pointer;transition:color .15s,transform .2s var(--out)}
+.stars label .i{width:36px;height:36px;fill:transparent;transition:fill .15s}
+.stars input:checked+label,.stars:has(:checked) label{color:#E89B00}
+.stars input:checked+label .i,.stars:has(:checked) label .i{fill:#F5B000}
+.stars input:checked+label~label{color:var(--ink2)}.stars input:checked+label~label .i{fill:transparent}
+.stars input:focus-visible+label{outline:2.5px solid var(--acc);outline-offset:1px}
+.stars label:active{transform:scale(.9)}
+
 /* ================= Christmas edition (html.xm, until 31 December 2026; js/95-xmas.js turns it on and off) =================
    A winter night over Calora: midnight sky with aurora and stars, snow on the hills, one string of lights, frost on glass.
    The brand stays: the logo, cobalt, SF Pro Rounded, the same layout. Nothing here applies without html.xm. */
@@ -441,7 +453,7 @@ main{container-type:inline-size}
 <template id="privacy-page"><main class="pp">
 <a class="brand" href="./" style="text-decoration:none;color:inherit"><svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><rect x="1" y="1" width="62" height="62" rx="16" fill="#F4F0E9"/><g fill="#141414" transform="translate(4.5 0) skewX(-7)"><rect x="17" y="34" width="8" height="15" rx="4"/><rect x="28.5" y="25" width="8" height="24" rx="4"/><rect x="40" y="15" width="8" height="34" rx="4"/></g></svg>Calora</a>
 <h1>Privacy Policy</h1>
-<p class="sub">Last updated 9 December 2026</p>
+<p class="sub">Last updated 10 December 2026</p>
 <div class="card">
 <h2>Who we are</h2>
 <p>Calora is a calorie and macro tracker run by SIA "Fitsypro" (registration No. 40203120888, VAT No. LV40203120888), Alberta iela 1-17, Rīga, Latvia, in the European Union. We are responsible for your data (the "controller" under the GDPR). Questions? Email <a href="mailto:calora.scan@gmail.com">calora.scan@gmail.com</a>.</p>
@@ -451,6 +463,7 @@ main{container-type:inline-size}
 <li><b>Your account:</b> your name and email address. If you choose "Continue with Google", Google shares your name and email address with us.</li>
 <li><b>Health information you enter:</b> the food you log, small photos of meals you choose to save, water and weight entries, your goals and body details (sex, age, height and weight), your allergies, and your messages to the coach.</li>
 <li><b>Support messages:</b> what you write to us through Help & support, and our replies.</li>
+<li><b>Feedback:</b> the star rating and any comment you send through Rate Calora. It's deleted with your account.</li>
 <li><b>Your choices:</b> appearance and text size settings, and when you agreed to this policy.</li>
 </ul>
 <p>We don't use advertising, tracking or marketing emails, and we never sell your data. We do keep anonymous counts of visits and taps, explained below.</p>
@@ -495,7 +508,7 @@ main{container-type:inline-size}
 <li><b>Stripe Payments Europe, Limited</b>: only if you buy something, to take the payment and send your receipt.</li>
 </ul>
 <p>Like any website, these services can see your IP address and basic browser details when your browser connects to them. Some are US companies. Where data leaves the EU, it's protected by the safeguards the GDPR requires, such as the EU's Standard Contractual Clauses.</p>
-<p>Our team can see a list of accounts (name, email address, sign-in method, sign-up date and last sign-in), simple activity counts (how many days you've logged food and when you last used the app, never what you ate), and the support messages you send us. We use this to run, improve and protect the service. We don't look at your food logs, weight or other health information.</p>
+<p>Our team can see a list of accounts (name, email address, sign-in method, sign-up date and last sign-in), simple activity counts (how many days you've logged food and when you last used the app, never what you ate), and the support messages and feedback you send us. We use this to run, improve and protect the service. We don't look at your food logs, weight or other health information.</p>
 <p>We also count, as daily totals, how often Calora is opened, which screens are viewed and which buttons are tapped, and whether that happened while signed in (for example: "Create account was tapped 12 times today"). These counts contain no name, email address, account, IP address, cookie, device ID or anything you type, so they can't be linked to you. We use them to see which parts of Calora are used and to improve it.</p>
 
 <h2>Cookies and storage on your device</h2>
@@ -653,7 +666,7 @@ sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4
 moon:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
 bar:'<path d="M4 6v12M7 6v12M10.5 6v12M13 6v12M16.5 6v12M20 6v12"/>',plus:'<path d="M12 5v14M5 12h14"/>',minus:'<path d="M5 12h14"/>',x:'<path d="M6 6l12 12M18 6 6 18"/>',
 send:'<path d="M12 19V5M6 11l6-6 6 6"/>',news:'<path d="M4 10.2v3.6a1 1 0 0 0 1 1h2.2L13 19V5L7.2 9.2H5a1 1 0 0 0-1 1z"/><path d="M16.5 9.5a3.5 3.5 0 0 1 0 5M18.8 7a7 7 0 0 1 0 10"/>',warn:'<path d="M12 3.8 21.6 20H2.4z"/><path d="M12 10v4.5M12 17.3h.01"/>',
-home2:'<path d="M12 3v12M7 8l5-5 5 5"/><rect x="4" y="11" width="16" height="10" rx="3"/>',chev:'<path d="m9.5 6 6 6-6 6"/>',back:'<path d="m14.5 6-6 6 6 6"/>',spark:'<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/>',check:'<path d="m5 12.5 4.5 4.5L19 7.5"/>',flake:'<path d="M12 2.5v19M9.6 4.4 12 6.8l2.4-2.4M9.6 19.6 12 17.2l2.4 2.4"/><path transform="rotate(60 12 12)" d="M12 2.5v19M9.6 4.4 12 6.8l2.4-2.4M9.6 19.6 12 17.2l2.4 2.4"/><path transform="rotate(-60 12 12)" d="M12 2.5v19M9.6 4.4 12 6.8l2.4-2.4M9.6 19.6 12 17.2l2.4 2.4"/>',out:'<path d="M8 16 16.5 7.5M9.5 7.5h7v7"/>'};
+home2:'<path d="M12 3v12M7 8l5-5 5 5"/><rect x="4" y="11" width="16" height="10" rx="3"/>',chev:'<path d="m9.5 6 6 6-6 6"/>',back:'<path d="m14.5 6-6 6 6 6"/>',spark:'<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/>',check:'<path d="m5 12.5 4.5 4.5L19 7.5"/>',star:'<path d="M12 3.2l2.7 5.5 6 .9-4.35 4.25 1.03 6L12 17l-5.38 2.85 1.03-6L3.3 9.6l6-.9z"/>',flake:'<path d="M12 2.5v19M9.6 4.4 12 6.8l2.4-2.4M9.6 19.6 12 17.2l2.4 2.4"/><path transform="rotate(60 12 12)" d="M12 2.5v19M9.6 4.4 12 6.8l2.4-2.4M9.6 19.6 12 17.2l2.4 2.4"/><path transform="rotate(-60 12 12)" d="M12 2.5v19M9.6 4.4 12 6.8l2.4-2.4M9.6 19.6 12 17.2l2.4 2.4"/>',out:'<path d="M8 16 16.5 7.5M9.5 7.5h7v7"/>'};
 const I=(k,w=2)=>`<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[k]}</svg>`;
 const CHEV=`<span class="chev" aria-hidden="true">${I('chev',2.4)}</span>`;
 const LOGO=s=>`<svg width="${s}" height="${s}" viewBox="0 0 64 64" aria-hidden="true"><rect x="1" y="1" width="62" height="62" rx="16" fill="#F4F0E9"/><rect x="1" y="1" width="62" height="62" rx="16" fill="url(#g-tile)"/><rect x="1.5" y="1.5" width="61" height="61" rx="15.5" fill="none" stroke="#000" stroke-opacity=".07"/><g fill="#141414" transform="translate(4.5 0) skewX(-7)"><rect x="17" y="34" width="8" height="15" rx="4"/><rect x="28.5" y="25" width="8" height="24" rx="4"/><rect x="40" y="15" width="8" height="34" rx="4"/></g></svg>`;
@@ -1357,7 +1370,7 @@ async function changePassword(){const f=A.f,pw=f.pw||'';A.err='';
 
 const acctCard=()=>USER?`<div class="card acct" style="margin-top:18px"><span class="avatar" aria-hidden="true">${esc((USER.name||USER.email).split(/[\s@.]+/).filter(Boolean).map(w=>w[0]).slice(0,2).join('').toUpperCase())}</span><div><b style="display:block;overflow:hidden;text-overflow:ellipsis">${esc(USER.name||'Your account')}</b><span class="sub" style="display:block;overflow:hidden;text-overflow:ellipsis">${esc(USER.email)}${USER.provider!=='email'?` · ${USER.provider==='apple'?'Apple':'Google'}`:''}</span><span class="sub" id="syncstate" role="status" style="display:block;font-size:13px">${SYNC_TXT[sync]}</span>${isOwner()?'<span class="utag" style="background:var(--acc-bg);color:var(--acc)">Owner · everything is free for you</span>':''}</div></div>${isOwner()?'<div class="card rows" style="margin-top:var(--gap)"><a class="bub" href="/admin" target="_blank" rel="noopener">Admin panel<span class="chev" aria-hidden="true">'+I('out',2.4)+'</span></a></div>':''}`
  :`<div class="card acct" style="margin-top:18px"><span class="avatar" aria-hidden="true">${I('user')}</span><div><b style="display:block">Not signed in</b><span class="sub">Your data is saved only on this device.</span></div>${SB_ON?'<button class="btn pri bub" data-auth="login" style="width:auto;min-height:44px;padding:0 18px;font-size:15px">Sign in</button>':''}</div>`;
-const helpRows=()=>`<h2>Updates & help</h2><div class="card rows">${APPCFG.news_enabled!==false?`<button data-act="newslist">News & updates${NEWS.length?`<span class="sub">${NEWS.length}</span>`:CHEV}</button>`:''}<button data-act="support">Help & support${(TIX||[]).some(newReply)?'<span class="utag" style="background:var(--acc-bg);color:var(--acc)">New reply</span>':CHEV}</button></div>`;
+const helpRows=()=>`<h2>Updates & help</h2><div class="card rows">${APPCFG.news_enabled!==false?`<button data-act="newslist">News & updates${NEWS.length?`<span class="sub">${NEWS.length}</span>`:CHEV}</button>`:''}${USER&&SB_ON?`<button data-act="feedback">Rate Calora${CHEV}</button>`:''}<button data-act="support">Help & support${(TIX||[]).some(newReply)?'<span class="utag" style="background:var(--acc-bg);color:var(--acc)">New reply</span>':CHEV}</button></div>`;
 const legalRows=()=>`<h2>About</h2><div class="card rows"><a href="?terms">Terms of Service${CHEV}</a><a href="?privacy">Privacy Policy${CHEV}</a><a href="?refunds">Refunds and withdrawal${CHEV}</a><a href="mailto:calora.scan@gmail.com">Contact us<span class="sub">Email</span></a></div><p class="note">Calora is run by the Calora team in Latvia. Its numbers are estimates, not medical advice.</p>`;
 const acctRows=()=>{const er=`<button class="bad" data-act="erase">Erase my logs and chats</button>`;
  return USER?`<h2>Account</h2><div class="card rows">${USER.provider==='email'&&!USER.offline?'<button data-auth="chpw">Change password'+CHEV+'</button>':''}<button data-auth="signout">${A.outForce?'Tap again to sign out anyway':'Sign out'}</button>${er}${USER.offline?'':'<button class="bad" data-auth="delete">Delete account</button>'}</div>`
@@ -1431,6 +1444,20 @@ const ticketHTML=()=>{const t=(TIX||[]).find(x=>x.id===TKSEL);if(!t)return shh('
   <button class="btn sec bub" data-act="support" style="margin-top:10px">All messages</button>`};
 async function openTicket(id){TKSEL=id;supErr='';const{data}=await sb.from('support_messages').select('from_admin,body,created_at').eq('ticket_id',id).order('created_at');TKM=data||[];
  const t=TIX.find(x=>x.id===id);if(t)try{localStorage.setItem('calora:tk:'+id,t.last_message_at)}catch(_){}openSheet('ticket');if(tab==='profile')render()}
+// ---------- Rate Calora: 1 to 5 stars and an optional complaint or suggestion (supabase/feedback.sql), read in /admin → Feedback ----------
+let FB={r:0,msg:'',err:''};
+const FBW=['','Very poor','Poor','Okay','Good','Excellent'];
+const feedbackHTML=()=>shh('Rate Calora')+`<form class="card stack" data-fbform novalidate><fieldset class="stars"><legend>How do you like Calora?</legend>
+  ${[1,2,3,4,5].map(n=>`<input type="radio" name="rating" id="fb${n}" value="${n}" ${FB.r===n?'checked':''}><label for="fb${n}" title="${FBW[n]}">${I('star',1.6)}<span class="vh">${n} star${n>1?'s':''}, ${FBW[n]}</span></label>`).join('')}</fieldset>
+  <label class="f">Complaint or suggestion <small>Optional</small><textarea name="msg" maxlength="2000" placeholder="What should we fix or add? What do you like?">${esc(FB.msg)}</textarea></label>
+  ${FB.err?`<div class="alert" role="alert">${I('warn',2.2)}<div>${esc(FB.err)}</div></div>`:''}<button class="btn pri bub">Send feedback</button>
+  <p class="note" style="margin:0">The Calora team reads every one. For help with your account, use Help & support so we can reply to you.</p></form>`;
+async function fbSubmit(f){const r=+(f.rating.value||0),msg=f.msg.value.trim(),btn=f.querySelector('button.pri');FB={r,msg,err:''};
+ if(!r){FB.err='Choose 1 to 5 stars.';renderSheet();return $('#fb1')?.focus()}
+ btn.disabled=true;btn.innerHTML='<span class="spin" aria-hidden="true"></span>Sending…';
+ const{error}=await sb.rpc('send_feedback',{p_rating:r,p_message:msg});
+ if(error){FB.err=/Too many/.test(error.message)?"You've sent feedback a few times today. Please try again tomorrow.":"Couldn't send. Check your connection and try again.";return renderSheet()}
+ FB={r:0,msg:'',err:''};closeSheet();toast('Thanks! Your feedback was sent.')}
 async function supSubmit(f){const kind=f.dataset.supform,body=f.body.value.trim(),subject=kind==='new'?f.subject.value.trim():'',btn=f.querySelector('button.pri');
  if(kind==='new'&&!subject){supErr='Add a subject.';return renderSheet()}if(!body){supErr='Write a message.';return renderSheet()}
  btn.disabled=true;btn.innerHTML='<span class="spin" aria-hidden="true"></span>Sending…';const{data,error}=kind==='new'?await sb.rpc('create_ticket',{p_subject:subject,p_body:body}):await sb.rpc('reply_ticket',{p_ticket:TKSEL,p_body:body});
@@ -1489,7 +1516,7 @@ function paintWater(){const w=$('.fw .water');if(!w)return render();const d=dayR
 let sheetOpener=null;
 function openSheet(kind){sheetKind=kind;renderSheet();const d=$('#sheet');d.style.translate='';if(!d.open){sheetOpener=focusKey(document.activeElement,'body');d.showModal()}}
 function closeSheet(){const d=$('#sheet');if(!d.open)return;d.classList.remove('drag');d.style.translate='';d.close()} // the exit slide is CSS (dialog:not([open]))
-function renderSheet(){const fk=focusKey(document.activeElement,'#sh');$('#sh').innerHTML='<div class="grab" aria-hidden="true"></div>'+({log:logHTML,edit:editHTML,label:labelHTML,recipe:recipeHTML,product:productHTML,welcome:welcomeHTML,goals:goalsHTML,confirm:confirmHTML,home:homeHTML,preview:previewHTML,delacct:delHTML,applegone:appleGoneHTML,chpw:chpwHTML,news:newsHTML,post:postHTML,support:supportHTML,ticket:ticketHTML})[sheetKind]();restoreFocus(fk);if(sheetKind==='preview')previewMount();const ms=$('#meal');if(ms&&sheetKind==='log')ms.onchange=()=>SH.meal=ms.value;const bn=$('#barnum');if(bn)bn.onkeydown=e=>{if(e.key==='Enter')lookupBarcode(bn.value)};const ta=$('#desc');if(ta)ta.oninput=()=>{SH.text=ta.value;const q=$('#quick');if(q)q.hidden=!!SH.text.trim();SH.savedMeal='';if(!AI){SH.ai=false;SH.fix=null;SH.items=SH.text.trim()?localParse(SH.text):null;$('#res').innerHTML=resHTML();const eb=$('[data-act=estimate]');if(eb)eb.disabled=!SH.text.trim()}}}
+function renderSheet(){const fk=focusKey(document.activeElement,'#sh');$('#sh').innerHTML='<div class="grab" aria-hidden="true"></div>'+({log:logHTML,edit:editHTML,label:labelHTML,recipe:recipeHTML,product:productHTML,welcome:welcomeHTML,goals:goalsHTML,confirm:confirmHTML,home:homeHTML,preview:previewHTML,delacct:delHTML,applegone:appleGoneHTML,chpw:chpwHTML,news:newsHTML,post:postHTML,support:supportHTML,ticket:ticketHTML,feedback:feedbackHTML})[sheetKind]();restoreFocus(fk);if(sheetKind==='preview')previewMount();const ms=$('#meal');if(ms&&sheetKind==='log')ms.onchange=()=>SH.meal=ms.value;const bn=$('#barnum');if(bn)bn.onkeydown=e=>{if(e.key==='Enter')lookupBarcode(bn.value)};const ta=$('#desc');if(ta)ta.oninput=()=>{SH.text=ta.value;const q=$('#quick');if(q)q.hidden=!!SH.text.trim();SH.savedMeal='';if(!AI){SH.ai=false;SH.fix=null;SH.items=SH.text.trim()?localParse(SH.text):null;$('#res').innerHTML=resHTML();const eb=$('[data-act=estimate]');if(eb)eb.disabled=!SH.text.trim()}}}
 const shh=t=>`<div class="shh"><span></span><h2 id="shtitle">${t}</h2><button class="tbtn bub" data-close aria-label="Close">${I('x',2.4)}</button></div>`;
 function logHTML(){if(SH.mode==='barcode'&&!barcodeOn())SH.mode='describe';const m=SH.mode;
  const seg=`<div class="seg" role="group" aria-label="How to log">${[['scan','Scan','cam'],['describe','Describe','text'],['manual','Manual','pen']].map(([k,l,ic])=>`<button class="bub" data-mode="${k}" aria-pressed="${k===m||(k==='scan'&&m==='barcode')}">${I(ic)}${l}</button>`).join('')}</div>`;
@@ -2105,6 +2132,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  case'newsx':try{localStorage.setItem('calora:news',NEWS[0]?.id||'')}catch(_){}render();break;
  case'newslist':openSheet('news');break;
  case'support':supErr='';openSheet('support');loadTickets();break;
+ case'feedback':FB={r:0,msg:'',err:''};openSheet('feedback');break;
  case'ticket':openTicket(d.id);break;
  case'theme':S.theme=isDark()?'light':'dark';save();render();break;
  case'estimate':estimate();break;
@@ -2177,6 +2205,7 @@ document.addEventListener('input',e=>{const t=e.target;if(t.id==='promo'){PROMO.
  if(t.id&&t.id.startsWith('ob-')){OB[t.id.slice(3)]=t.value;t.removeAttribute('aria-invalid')}
  if(t.id&&t.id.startsWith('m-')){const it={name:$('#m-name').value,ingredients:$('#m-ing').value.split(',')};$('#malert').innerHTML=alertHTML(flags(it))}});
 document.addEventListener('submit',e=>{if(e.target.dataset.supform){e.preventDefault();return supSubmit(e.target)}
+ if('fbform' in e.target.dataset){e.preventDefault();return fbSubmit(e.target)}
  if('promostart' in e.target.dataset){e.preventDefault();return promoStart()}
  if('consent' in e.target.dataset){e.preventDefault();const t=$('#c-terms').checked,h=$('#c-health').checked;
   if(t&&h){S.consent={v:1,at:new Date().toISOString()};cErr='';save();render();syncNav();return maybeOnboard()}
