@@ -2,7 +2,7 @@
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-OoWcDpABjchmuSSDh8RPcnDsKSPUDfzbHiaf8u9NOVQ=' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' blob: data: https://crsvvpklbpfdxndksogi.supabase.co https://cdn.jsdelivr.net; font-src 'self' data:; media-src 'self' blob:; manifest-src 'self' data:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-SjE8joFy7djQrjUhb1Ucay/wmlcOqFBUEJG8i+eCTwc=' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' blob: data: https://crsvvpklbpfdxndksogi.supabase.co https://cdn.jsdelivr.net; font-src 'self' data:; media-src 'self' blob:; manifest-src 'self' data:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
@@ -281,7 +281,7 @@ const adminName=e=>!e?'':e===S.user?.email?'You':String(e);
 const P={home:'M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',chart:'M3 3v18h18M7 15l4-4 3 3 5-6',users:'M16 19v-1a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v1M9 10a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M22 19v-1a4 4 0 0 0-3-3.9M16 3.1a3.5 3.5 0 0 1 0 6.8',
 card:'M2 6h20v12H2zM2 10h20M6 15h4',news:'M3 11v2a1 1 0 0 0 1 1h2l5 4V6l-5 4H4a1 1 0 0 0-1 1zM16 8a5 5 0 0 1 0 8M19 5a9 9 0 0 1 0 14',cal:'M3 5h18v16H3zM3 9h18M8 3v4M16 3v4',
 tag:'M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8zM7.5 7.5h.01',bulb:'M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z',
-inbox:'M3 13h5l1.5 3h5l1.5-3h5M5.5 5h13L21 13v6H3v-6z',list:'M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01',gear:'M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6',
+inbox:'M3 13h5l1.5 3h5l1.5-3h5M5.5 5h13L21 13v6H3v-6z',star:'M12 3.2l2.7 5.5 6 .9-4.35 4.25 1.03 6L12 17l-5.38 2.85 1.03-6L3.3 9.6l6-.9z',list:'M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01',gear:'M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6',
 search:'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM21 21l-4.3-4.3',bell:'M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0',out:'M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9',
 menu:'M3 6h18M3 12h18M3 18h18',left:'M15 18l-6-6 6-6',right:'M9 18l6-6-6-6',plus:'M12 5v14M5 12h14',x:'M18 6 6 18M6 6l12 12',copy:'M9 9h11v11H9zM5 15H4V4h11v1',
 trash:'M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6',edit:'M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z',eye:'M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
@@ -364,7 +364,7 @@ function donut(parts,{label='Chart',center=''}={}){const tot=parts.reduce((a,p)=
 // ---------- layout ----------
 const NAV=[['Main',[['overview','Overview','home'],['analytics','Analytics & Growth','chart'],['traffic','Visits & Clicks','eye'],['customers','Customers','users'],['revenue','Revenue & Plans','card']]],
   ['Store & Marketing',[['news','News & Updates','news'],['upcoming','Coming Soon / Deals','cal'],['promos','Promo Codes','tag']]],
-  ['Workspace',[['ideas','Idea Lab & AI','bulb'],['support','Support Inbox','inbox'],['activity','Activity Log','list'],['settings','Settings','gear']]]];
+  ['Workspace',[['ideas','Idea Lab & AI','bulb'],['support','Support Inbox','inbox'],['feedback','Feedback','star'],['activity','Activity Log','list'],['settings','Settings','gear']]]];
 let counts={support:0};
 const admTheme=()=>lsGet('adm:theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
 function shell(){const t=admTheme();document.documentElement.dataset.theme=t;
@@ -390,7 +390,7 @@ async function refreshCounts(){try{const r=await run(sb.from('support_tickets').
 async function refreshNotifs(){try{S.notifs=await run(sb.from('admin_notifications').select('*').order('created_at',{ascending:false}).limit(40));
   S.prefs=(await setting('notify:'+S.user.id)).kinds||{};const n=unread().length,b=$('#bell-n');if(b){b.hidden=!n;b.textContent=n>99?'99+':n;$('#bell').setAttribute('aria-label',`Notifications${n?`, ${n} unread`:''}`)}}catch(_){}}
 const unread=()=>S.notifs.filter(n=>!n.read_by.includes(S.user.id)&&S.prefs[n.kind]!==false);
-const NK={customer:['users','New customer'],ticket:['inbox','Support'],reply:['inbox','Support'],redemption:['tag','Promo'],subscription:['card','Subscription'],payment:['card','Payment'],milestone:['spark','Milestone']};
+const NK={customer:['users','New customer'],ticket:['inbox','Support'],reply:['inbox','Support'],redemption:['tag','Promo'],subscription:['card','Subscription'],payment:['card','Payment'],milestone:['spark','Milestone'],feedback:['star','Feedback']};
 function bellHTML(){const list=S.notifs.filter(n=>S.prefs[n.kind]!==false);
   return`<header>Notifications<button class="btn sm ghost" data-act="read-all">Mark all as read</button></header><div class="list">${list.length?list.map(n=>`<a class="n${n.read_by.includes(S.user.id)?'':' unread'}" href="${esc(n.link||'#/overview')}" data-notif="${n.id}">${I(NK[n.kind]?.[0]||'bell')}<span><b>${esc(n.title)}</b><br><small style="color:var(--muted)">${esc(NK[n.kind]?.[1]||'')} · ${ago(n.created_at)}</small></span></a>`).join(''):empty('bell','All caught up','New customers, support tickets and promo redemptions show up here.')}</div>`}
 
@@ -752,7 +752,7 @@ PAGES.promos=async sub=>{await loadPlans();if(sub==='new')return promoNew();[COD
   ${S.plans.some(p=>p.price_cents>0)?'':`<div class="note" style="margin-bottom:16px">${I('info')}<span>No paid plans with prices yet, so codes can't be used by customers. <a href="#/revenue">Add your plans</a> to see real price previews.</span></div>`}
   <section class="card">${CODES.length?`<div class="tw"><table><thead><tr><th>Code</th><th>Discount</th><th class="hide-m">Plan</th><th class="num">Uses</th><th class="hide-m">Expires</th><th>Status</th><th class="num">Actions</th></tr></thead><tbody>${CODES.map(c=>{const st=CSTATS[c.id]||{};return`<tr>
    <td><b style="font-family:ui-monospace,Menlo,monospace">${esc(c.code)}</b>${c.email?`<span class="sub">Only for ${esc(c.email)}</span>`:''}</td><td>${c.percent}% off</td><td class="hide-m">${esc(pn(c.plan_id))}</td>
-   <td class="num">${num(st.uses||0)}${c.max_uses?` / ${num(c.max_uses)}`:''}</td><td class="hide-m">${c.expires_at?fdate(c.expires_at):'Never'}</td><td>${chip(...codeState(c))}</td>
+   <td class="num">${num(st.uses||0)}${c.max_uses?` / ${num(c.max_uses)}`:''}</td><td class="hide-m">${c.expires_at?fdt(c.expires_at):'Never'}</td><td>${chip(...codeState(c))}</td>
    <td class="num" style="white-space:nowrap"><button class="btn sm ghost" data-act="code-copy" data-code="${esc(c.code)}" aria-label="Copy ${esc(c.code)}">${I('copy')}</button><button class="btn sm ghost" data-act="code-stats" data-id="${c.id}" aria-label="Stats for ${esc(c.code)}">${I('chart')}</button>
     <button class="btn sm" data-act="code-toggle" data-id="${c.id}" data-on="${c.active?0:1}">${c.active?'Deactivate':'Activate'}</button><button class="btn sm ghost danger" data-act="code-del" data-id="${c.id}" data-code="${esc(c.code)}" aria-label="Delete ${esc(c.code)}">${I('trash')}</button></td></tr>`}).join('')}</tbody></table></div>`
    :empty('tag','No promo codes yet','Create a discount code for launches, partners or loyal users.','<a class="btn pri" href="#/promos/new">Generate a code</a>')}</section>`};
@@ -768,7 +768,7 @@ function promoNew(){const paid=S.plans.filter(p=>p.price_cents>0);
    <label class="f">1. Plan<select name="plan_id"><option value="">All eligible (paid) plans</option>${paid.map(p=>`<option value="${esc(p.id)}">${esc(p.name)} (${money(p.price_cents,p.currency)})</option>`).join('')}</select></label>
    <label class="f">2. Discount (%)<input type="number" name="percent" min="1" max="100" step="1" value="20" required autofocus></label>
    <div class="f" style="display:grid;gap:6px"><label for="pc-code" style="font-weight:600;font-size:13px">3. Code</label><div style="display:flex;gap:8px"><input type="text" id="pc-code" name="code" maxlength="32" value="${randomCode()}" style="text-transform:uppercase;font-family:ui-monospace,Menlo,monospace" required><button type="button" class="btn" data-act="code-random">${I('refresh')}Random</button></div><small style="color:var(--muted)">Letters, numbers, - and _ (3–32)</small></div>
-   <div class="row"><label class="f">4. Expires <small>Optional</small><input type="datetime-local" name="expires_at"></label><label class="f">5. Max uses <small>Empty = unlimited</small><input type="number" name="max_uses" min="1" step="1"></label></div>
+   <div class="row"><label class="f">4. Expires <small>Optional. The date and time it stops working, in your time zone. Leave empty to never expire.</small><input type="datetime-local" name="expires_at"></label><label class="f">5. Max uses <small>Empty = unlimited</small><input type="number" name="max_uses" min="1" step="1"></label></div>
    <label class="check"><input type="checkbox" name="one_per_customer" checked>6. One redemption per customer</label>
    <label class="f">7. Only for this email <small>Optional</small><input type="email" name="email" autocomplete="off"></label>
    <label class="switch"><input type="checkbox" name="active" checked>8. Active right away</label>
@@ -925,6 +925,22 @@ ACT['tk-draft']=b=>busy(b,async()=>{const ta=$('#tk-text');if(ta.value.trim()&&!
 ACT['tk-tone']=b=>busy(b,async()=>{const ta=$('#tk-text');if(!ta.value.trim())return toast('Write or draft a reply first',1);const r=await callFn('admin-ai',{action:'tone',text:ta.value,tone:$('#tk-tone').value});ta.value=r.text;toast('Tone adjusted')});
 ACT['tk-sum']=b=>busy(b,async()=>{const r=await callFn('admin-ai',{action:'summarize',id:TK.id});$('#tk-sum').innerHTML=`<div class="pad" style="border-bottom:1px solid var(--line);white-space:pre-wrap"><b>AI summary</b>\n${esc(r.text)}</div>`});
 
+// ================= Feedback (supabase/feedback.sql; customers send it from Profile → Rate Calora) =================
+let FBF='all';
+const FB_FILTERS=[['all','All'],['msg','With a message'],['low','1–2 stars'],['mid','3 stars'],['high','4–5 stars']];
+const fbStars=n=>`<span style="color:#E89B00;letter-spacing:1px;white-space:nowrap" aria-label="${n} of 5 stars">${'★'.repeat(n)}<span style="color:var(--line)">${'★'.repeat(5-n)}</span></span>`;
+PAGES.feedback=async()=>{const t=await rpc('admin_feedback',{p_limit:500}),keep={all:()=>1,msg:r=>r.message,low:r=>r.rating<=2,mid:r=>r.rating===3,high:r=>r.rating>=4}[FBF];
+  const rows=t.rows.filter(keep),max=Math.max(1,...Object.values(t.stars));
+  const dist=[5,4,3,2,1].map(s=>`<div style="display:grid;grid-template-columns:86px 1fr 44px;gap:10px;align-items:center">${fbStars(s)}<div style="height:8px;border-radius:4px;background:var(--line)"><div style="width:${t.stars[s]/max*100}%;height:100%;border-radius:4px;background:#F5B000"></div></div><span class="num">${num(t.stars[s])}</span></div>`).join('');
+  return`<div class="ph"><div><h1>Feedback</h1><p>Star ratings and messages customers send from Profile → Rate Calora.</p></div></div>
+  ${!t.count?empty('star','No feedback yet','When a customer rates Calora in the app, it shows up here and in your notifications.'):`
+  <div class="grid g4">${kpi('Average rating',`${t.avg} ★`,`from ${num(t.count)} rating${t.count===1?'':'s'}`)}${kpi('Ratings',num(t.count),'all time')}${kpi('With a message',num(t.rows.filter(r=>r.message).length),t.rows.length<t.count?`in the latest ${num(t.rows.length)}`:'complaints and suggestions')}${kpi('Last 7 days',num(t.week),'new ratings')}</div>
+  <div style="margin-top:16px;max-width:560px">${card('Ratings by stars',`<div class="pad stack" style="gap:10px">${dist}</div>`)}</div>
+  <div style="margin:16px 0"><div class="seg" role="group" aria-label="Show">${FB_FILTERS.map(([k,l])=>`<button data-act="fb-filter" data-k="${k}" aria-pressed="${FBF===k}">${l}</button>`).join('')}</div></div>
+  ${card(`${num(rows.length)} shown`,rows.length?`<div class="tw"><table><thead><tr><th>Rating</th><th>Message</th><th class="hide-m">Customer</th><th>Date</th></tr></thead><tbody>${rows.map(r=>
+    `<tr><td>${fbStars(r.rating)}</td><td style="white-space:pre-wrap;min-width:220px">${r.message?esc(r.message):'<span class="sub">No message</span>'}</td><td class="hide-m"><a href="#/customers/${esc(r.user_id)}">${esc(r.name||r.email)}</a>${r.name?`<span class="sub">${esc(r.email)}</span>`:''}</td><td style="white-space:nowrap">${fdt(r.created_at)}</td></tr>`).join('')}</tbody></table></div>`:empty('star','Nothing matches this filter',''))}`}`};
+ACT['fb-filter']=b=>{FBF=b.dataset.k;route()};
+
 // ================= Activity Log =================
 const AL={page:0,admin:'',type:'',q:''};
 PAGES.activity=async()=>{let qy=sb.from('admin_activity').select('*',{count:'exact'}).order('created_at',{ascending:false}).range(AL.page*50,AL.page*50+49);
@@ -962,9 +978,9 @@ FORM['set-app']=(f,e)=>{clearErr(f);const email=field(f,'support_email');if(!/^[
   return busy(e.submitter,async()=>{await saveSetting('app',{news_enabled:f.news_enabled.checked,support_enabled:f.support_enabled.checked,diary_tools:f.diary_tools.checked,barcode:f.barcode.checked,ai_assistant:f.ai_assistant.checked,premium_waitlist:f.premium_waitlist.checked,support_email:email});toast('Saved. Customers see this the next time they open the app.')})};
 async function setNotif(){const k=(await setting('notify:'+S.user.id)).kinds||{};
   return`<form class="card pad stack" data-form="set-notif" style="max-width:640px"><p class="help">Choose what shows in your notification bell. This only affects you.</p>
-   ${[['customer','New customers'],['ticket','New support tickets'],['reply','Customer replies to tickets'],['redemption','Promo code redemptions'],['milestone','Growth milestones'],['subscription','Subscription events (once payments exist)'],['payment','Payment events (once payments exist)']].map(([x,l])=>`<label class="switch"><input type="checkbox" name="${x}" ${k[x]!==false?'checked':''}>${l}</label>`).join('')}
+   ${[['customer','New customers'],['ticket','New support tickets'],['reply','Customer replies to tickets'],['redemption','Promo code redemptions'],['milestone','Growth milestones'],['subscription','Subscription events (once payments exist)'],['payment','Payment events (once payments exist)'],['feedback','New customer feedback']].map(([x,l])=>`<label class="switch"><input type="checkbox" name="${x}" ${k[x]!==false?'checked':''}>${l}</label>`).join('')}
    <div><button class="btn pri" data-busy="Saving…">Save</button></div></form>`}
-FORM['set-notif']=(f,e)=>busy(e.submitter,async()=>{const kinds={};for(const x of['customer','ticket','reply','redemption','milestone','subscription','payment'])kinds[x]=f[x].checked;await saveSetting('notify:'+S.user.id,{kinds});await refreshNotifs();toast('Saved')});
+FORM['set-notif']=(f,e)=>busy(e.submitter,async()=>{const kinds={};for(const x of['customer','ticket','reply','redemption','milestone','subscription','payment','feedback'])kinds[x]=f[x].checked;await saveSetting('notify:'+S.user.id,{kinds});await refreshNotifs();toast('Saved')});
 async function setBrand(){const sw=(c,l)=>`<div style="display:flex;gap:10px;align-items:center"><span style="width:28px;height:28px;border-radius:6px;background:${c};border:1px solid var(--line)"></span><span><b>${l}</b><br><code>${c}</code></span></div>`;
   return`<div class="grid g2">${card('Calora brand',`<div class="pad stack"><div style="display:flex;gap:14px;align-items:center">${LOGO(56)}<div><b style="font-size:18px">Calora</b><p class="help">Snap. Track. Thrive.</p></div></div>
    <div class="grid g2">${sw('#F4F0E9','Logo tile')}${sw('#141414','Logo bars')}${sw('#2B50F0','App blue')}${sw('#4A68F5','App blue (light)')}</div></div>`)}
@@ -1010,7 +1026,7 @@ ACT['mfa-off']=async b=>{if(!await confirmBox('Turn off two-factor?','Your admin
   busy(b,async()=>{const{error}=await sb.auth.mfa.unenroll({factorId:S.factor.id});if(error)throw fail(error);await sb.auth.refreshSession();toast('Two-factor is off');route()})};
 
 // ================= sign-in, routing, events =================
-const TITLES={overview:'Overview',analytics:'Analytics & Growth',traffic:'Visits & Clicks',customers:'Customers',revenue:'Revenue & Plans',news:'News & Updates',upcoming:'Coming Soon / Deals',promos:'Promo Codes',ideas:'Idea Lab',support:'Support Inbox',activity:'Activity Log',settings:'Settings'};
+const TITLES={overview:'Overview',analytics:'Analytics & Growth',traffic:'Visits & Clicks',customers:'Customers',revenue:'Revenue & Plans',news:'News & Updates',upcoming:'Coming Soon / Deals',promos:'Promo Codes',ideas:'Idea Lab',support:'Support Inbox',feedback:'Feedback',activity:'Activity Log',settings:'Settings'};
 let routeSeq=0,poll=null;
 async function route(){if(!S.entered)return;const[name='overview',a,b]=location.hash.replace(/^#\/?/,'').split('/').map(decodeURIComponent);
   if(!PAGES[name]){location.replace('#/overview');return}setCurrent(name);closeMenu();closePop();
