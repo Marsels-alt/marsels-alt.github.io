@@ -2,7 +2,7 @@
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-SjE8joFy7djQrjUhb1Ucay/wmlcOqFBUEJG8i+eCTwc=' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' blob: data: https://crsvvpklbpfdxndksogi.supabase.co https://cdn.jsdelivr.net; font-src 'self' data:; media-src 'self' blob:; manifest-src 'self' data:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-eHGt3BU8r4f8YqdcVJJ6+JS5ISKzXPOAWxPtDmFda5s=' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' blob: data: https://crsvvpklbpfdxndksogi.supabase.co https://cdn.jsdelivr.net; font-src 'self' data:; media-src 'self' blob:; manifest-src 'self' data:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
@@ -517,8 +517,10 @@ const TR_NAME={welcome:'Welcome screen',signin:'Sign in',signup:'Create account'
   'act:erase':'Erase my logs and chats','act:wipe':'Delete all data on this device','act:install':'Add to Home Screen','act:support':'Help & support','act:newslist':'News & updates',
   'tab:today':'Tab: Today','tab:coach':'Tab: Assistant','tab:calendar':'Tab: Diary','tab:progress':'Tab: Insights','tab:profile':'Tab: Profile',
   'link:terms':'Terms link','link:privacy':'Privacy link','link:refunds':'Refunds link','link:email':'Email us link','link:admin':'Admin panel link',
+  'src:direct':'Direct (typed the address, a bookmark or an app)','try:open':'Opened the free scan','try:photo':'Sent a photo','try:text':'Typed a meal','try:result':'Got a result','try:share':'Shared the result','try:signup':'Went on to create an account','try:limit':'Hit the daily limit',
+  'act:tryscan':'Try a free scan','act:tryshare':'Share (free scan)','act:share':'Share a scan','act:invite':'Invite a friend',
   'link:buy.stripe.com':'Plan button (opens Stripe checkout)','link:billing.stripe.com':'Manage subscription (Stripe)'};
-const trName=n=>`${esc(TR_NAME[n]||n.replace(/^(act|auth|btn|link):/,''))}<span class="sub">${esc(n)}</span>`;
+const trName=n=>`${esc(TR_NAME[n]||n.replace(/^(act|auth|btn|link|src):/,''))}<span class="sub">${esc(n)}</span>`;
 function trTable(rows,none){if(!rows.length)return empty('chart',none,'');
   return`<div class="tw"><table><thead><tr><th>Name</th><th class="num">Not signed in</th><th class="num">Signed in</th><th class="num">Total</th></tr></thead><tbody>${rows.map(r=>
     `<tr><td>${trName(r.name)}</td><td class="num">${num(r.signed_out)}</td><td class="num">${num(r.signed_in)}</td><td class="num"><b>${num(r.signed_out+r.signed_in)}</b></td></tr>`).join('')}</tbody></table></div>`}
@@ -526,6 +528,7 @@ PAGES.traffic=async()=>{const t=await rpc('admin_traffic',{p_days:TR.days}),by={
   for(const d of t.days)by[d.day]=d;
   const days=Array.from({length:TR.days},(_,i)=>{const d=daysAgo(TR.days-1-i),x=by[key(d)]||{};return{t:d.toISOString(),visits:x.visits||0,out:x.visits_out||0,clicks:(x.site_clicks||0)+(x.app_clicks||0),site:x.site_clicks||0,app:x.app_clicks||0}});
   const tot=k=>days.reduce((a,d)=>a+d[k],0),V=tot('visits'),top=(area,kind)=>t.rows.filter(r=>r.area===area&&r.kind===kind).sort((a,b)=>b.signed_out+b.signed_in-a.signed_out-a.signed_in);
+  const ev=n=>t.rows.filter(r=>r.kind==='event'&&r.name===n).reduce((a,r)=>a+r.signed_out+r.signed_in,0),src=t.rows.filter(r=>r.kind==='event'&&r.name.startsWith('src:')).sort((a,b)=>b.signed_out+b.signed_in-a.signed_out-a.signed_in);
   const R=[7,30,90].map(n=>`<button data-act="tr-range" data-k="${n}" aria-pressed="${TR.days===n}">${n} days</button>`).join('');
   const since=t.first&&t.first>t.from?`<div class="note" style="margin-bottom:16px">${I('info')}<span>Counting started on ${fdate(t.first)}, so days before that show zero.</span></div>`:'';
   return`<div class="ph"><div><h1>Visits & Clicks</h1><p>Last ${TR.days} days. Everyone is counted, signed in or not, without cookies or personal data.</p></div></div>
@@ -533,7 +536,10 @@ PAGES.traffic=async()=>{const t=await rpc('admin_traffic',{p_days:TR.days}),by={
   ${!t.first?empty('eye','No visits counted yet','Visits and clicks show up here a few seconds after someone opens calora.you. Owners and bots aren\'t counted.'):`
   <div class="grid g4">${kpi('Visits',num(V),'Each time someone opens the site or app')}${kpi('Visits not signed in',V?pct(tot('out'),V):'—',`${num(tot('out'))} of ${num(V)} visits`)}
    ${kpi('Website clicks',num(tot('site')),'Welcome, sign-in and plan pages')}${kpi('App clicks',num(tot('app')),'Inside the app, after sign-in')}</div>
+  <div class="grid g4" style="margin-top:16px">${kpi('Free scans',num(ev('try:result')),`${num(ev('try:open'))} opened the free scan`)}${kpi('Signups',num(t.signups),'New accounts in this period')}
+   ${kpi('Activated',num(t.activated),`Logged 3+ meals on 2+ days · ${num(t.activated_all)} all time`)}${kpi('Visit → signup',V?pct(t.signups,V):'—','Signups per visit')}</div>
   <div style="margin-top:16px">${card('Visits and clicks per day',`<div class="pad">${lineChart(days,[{key:'visits',label:'Visits',color:C1},{key:'clicks',label:'Clicks',color:C2}],{label:'Visits and clicks per day'})}</div>`)}</div>
+  <div class="grid g2" style="margin-top:16px">${card('Where visitors come from',trTable(src,'No visits in this period'))}${card('Free scan',trTable(t.rows.filter(r=>r.kind==='event'&&r.name.startsWith('try:')),'Nobody tried the free scan in this period'))}</div>
   <div class="grid g2" style="margin-top:16px">${card('Website: most clicked',trTable(top('site','click').slice(0,20),'No website clicks in this period'))}${card('App: most clicked',trTable(top('app','click').slice(0,20),'No app clicks in this period'))}</div>
   <div style="margin-top:16px">${card('Screens viewed',trTable([...top('site','view'),...top('app','view')],'No screens viewed in this period'))}</div>`}`};
 ACT['tr-range']=b=>{TR.days=+b.dataset.k;route()};
