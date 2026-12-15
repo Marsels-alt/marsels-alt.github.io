@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-vigUmaF5tBD6gvyh6XYSL7irLuhekTFMVhYnxizfys0=' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' blob: data: https://crsvvpklbpfdxndksogi.supabase.co https://cdn.jsdelivr.net https://huggingface.co https://*.huggingface.co https://*.hf.co https://world.openfoodfacts.org https://fastly.jsdelivr.net; font-src 'self' data:; media-src 'self' blob:; manifest-src 'self' data:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-Yj46wO4eVIaJm5Eqxs4FC+Gvx/PXM5y+47jmH4fZpFM=' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' blob: data: https://crsvvpklbpfdxndksogi.supabase.co https://cdn.jsdelivr.net https://huggingface.co https://*.huggingface.co https://*.hf.co https://world.openfoodfacts.org https://fastly.jsdelivr.net; font-src 'self' data:; media-src 'self' blob:; manifest-src 'self' data:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Today — Calora</title>
 <meta name="description" content="Snap a photo or describe your meal and Calora estimates its calories, protein, carbs and fat.">
@@ -352,6 +352,11 @@ main{container-type:inline-size}
 .stars input:focus-visible+label{outline:2.5px solid var(--acc);outline-offset:1px}
 .stars label:active{transform:scale(.9)}
 
+/* free scan on the welcome screen */
+.tryimg{display:block;width:100%;max-height:240px;object-fit:cover;border-radius:16px}
+.trytot{margin:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;font-weight:700}.trytot b{font-size:44px;line-height:1;letter-spacing:-.02em}.trytot .sub{flex-basis:100%}
+.tryitems{list-style:none;margin:0;padding:0;display:grid;gap:6px}.tryitems li{display:flex;justify-content:space-between;gap:12px}.tryitems li span:last-child{color:var(--ink2);white-space:nowrap;font-variant-numeric:tabular-nums}
+
 /* ================= Christmas edition (html.xm, until 31 December 2026; js/95-xmas.js turns it on and off) =================
    A winter night over Calora: midnight sky with aurora and stars, snow on the hills, one string of lights, frost on glass.
    The brand stays: the logo, cobalt, SF Pro Rounded, the same layout. Nothing here applies without html.xm. */
@@ -453,7 +458,7 @@ main{container-type:inline-size}
 <template id="privacy-page"><main class="pp">
 <a class="brand" href="./" style="text-decoration:none;color:inherit"><svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><rect x="1" y="1" width="62" height="62" rx="16" fill="#F4F0E9"/><g fill="#141414" transform="translate(4.5 0) skewX(-7)"><rect x="17" y="34" width="8" height="15" rx="4"/><rect x="28.5" y="25" width="8" height="24" rx="4"/><rect x="40" y="15" width="8" height="34" rx="4"/></g></svg>Calora</a>
 <h1>Privacy Policy</h1>
-<p class="sub">Last updated 10 December 2026</p>
+<p class="sub">Last updated 15 December 2026</p>
 <div class="card">
 <h2>Who we are</h2>
 <p>Calora is a calorie and macro tracker run by SIA "Fitsypro" (registration No. 40203120888, VAT No. LV40203120888), Alberta iela 1-17, Rīga, Latvia, in the European Union. We are responsible for your data (the "controller" under the GDPR). Questions? Email <a href="mailto:calora.scan@gmail.com">calora.scan@gmail.com</a>.</p>
@@ -478,6 +483,7 @@ main{container-type:inline-size}
 <h2>How Calora uses AI</h2>
 <ul>
 <li><b>Photo recognition:</b> an AI model (CLIP, made by OpenAI) runs on your own device and suggests what food is in your photo. The photo isn't sent to us or anyone else to be analysed.</li>
+<li><b>Free scan without an account:</b> if you try a scan on the welcome screen, the photo or text you send goes to Groq to estimate the meal, as described below, and isn't stored by us. To limit free scans to a few a day, we keep a one-way scrambled code made from your network address and the date, which can't be turned back into the address, and delete it after a day. Nothing else about you is kept.</li>
 <li><b>Calora AI: coach, meal estimates and label reading</b> (signed in only): when you message the coach, your message, recent chat, goals, today's food, allergies and the foods you log most are sent to Groq, an AI company, to write the reply. Groq is set not to store them (Zero Data Retention). Meal photos and food label photos are sent only after you agree, and Calora doesn't keep them. When you tap "Estimate with AI", or fix or add a food Calora's list doesn't know, what you typed about the food is sent the same way, as is what you type about your fridge for recipes. Calora counts how many AI requests you make each day to apply the daily limits.</li>
 <li><b>Earlier Premium waitlist:</b> if you joined it before subscriptions launched, we keep your email address only to tell you about Calora's plans. Email us and we'll remove it.</li>
 <li><b>Barcode lookups:</b> when you scan or type a barcode, only its number is sent to Open Food Facts to find the product.</li>
@@ -1147,7 +1153,7 @@ today(){const g=S.goals,s=sum(sel),d=dayR(sel),left=g.kcal-s.kcal,over=left<0,mo
  <div class="card fw"><div><span class="sub">Fiber</span><div class="val">${fmt(s.fib)} / ${g.fib} g${done(s.fib,g.fib)}</div></div>
  <div class="water"><div class="wave ${Date.now()<waveUntil?'go':''}" data-h="${(Math.min(d.water/g.water,1)*100).toFixed(1)}" style="translate:0 ${100-lastH}%" aria-hidden="true">${WAVE}${WAVE}</div><div><span class="sub">Water</span><div class="val">${+(d.water/1000).toFixed(2)} / ${+(g.water/1000).toFixed(2)} L${done(d.water,g.water)}</div></div><span class="steps"><button class="step bub" data-w="-250" aria-label="Remove 250 millilitres">${I('minus',2.4)}</button><button class="step plus bub" data-w="250" aria-label="Add 250 millilitres">${I('plus',2.4)}</button></span></div></div>
  <div class="acts"><button class="act gel bub" data-log="scan">${I('cam')}Scan<br>food</button><button class="act bub" data-log="describe">${I('text')}Describe</button><button class="act bub" data-log="manual">${I('pen')}Manual</button></div>
- ${newsCard()}<h2>Logged food</h2>${loggedHTML(d.items,i=>{const fl=flags(i);return`<div class="item"><div class="av" aria-hidden="true" style="${i.img?`background-image:url(${i.img})`:''}">${i.img?'':letterAv(i.name)}</div><${diaryOn()?`button class="ibtn bub" data-edit="${i.id}" aria-label="Edit ${esc(i.name)}"`:'div'}><span class="row"><b>${esc(i.name)}</b><span class="kc">${fmt(i.kcal)} kcal</span></span><span class="sub">${i.p}g protein · ${i.c}g carbs · ${i.f}g fat</span>${fl.length?`<br><span class="tag">${I('warn',2.4)}Contains ${esc(fl.join(', '))}</span>`:''}</${diaryOn()?'button':'div'}><button class="x bub" data-del="${i.id}" aria-label="Delete ${esc(i.name)}">${I('x',2.4)}</button></div>`})}${sel===T&&real&&left>=150?ideasHTML(left):''}`},
+ ${tipHTML()}${newsCard()}<h2>Logged food</h2>${loggedHTML(d.items,i=>{const fl=flags(i);return`<div class="item"><div class="av" aria-hidden="true" style="${i.img?`background-image:url(${i.img})`:''}">${i.img?'':letterAv(i.name)}</div><${diaryOn()?`button class="ibtn bub" data-edit="${i.id}" aria-label="Edit ${esc(i.name)}"`:'div'}><span class="row"><b>${esc(i.name)}</b><span class="kc">${fmt(i.kcal)} kcal</span></span><span class="sub">${i.p}g protein · ${i.c}g carbs · ${i.f}g fat</span>${fl.length?`<br><span class="tag">${I('warn',2.4)}Contains ${esc(fl.join(', '))}</span>`:''}</${diaryOn()?'button':'div'}><button class="x bub" data-del="${i.id}" aria-label="Delete ${esc(i.name)}">${I('x',2.4)}</button></div>`})}${sel===T&&real&&left>=150?ideasHTML(left):''}`},
 
 coach(){const sug=goalsReal()?['What should I eat for the rest of today?','How did my last 7 days go?',S.profile.target&&S.profile.goal!=='maintain'?'How close am I to my goal weight?':'How can I get more protein?']
   :["I'm 180cm, 85kg, 28 y/o male and want to lose 8kg",'I want to build muscle — what should I eat?','What should I eat for the rest of today?'];
@@ -1311,7 +1317,7 @@ function authView(){const tb=`<button class="tbtn glass bub" data-act="theme" ar
   ${v==='check'?`<button class="btn sec bub" data-auth="resend" ${busy||A.cool>0?'disabled':''}>${busy==='resend'?spin+'Sending…':A.cool>0?`Send again in ${A.cool}s`:'Send the link again'}</button>`:''}<button class="btn pri bub" data-auth="signin" ${dis}>Go to sign in</button><p class="note" style="margin:0">Can't find it? Check your spam folder.</p></div>`;
  else if(v==='forgot')body=`${hero()}<form class="card stack" data-authform="forgot" novalidate><h3 style="margin:0">Reset your password</h3><p class="sub" style="margin:0">Enter your email and we'll send you a link to choose a new password.</p>${msg}${em}${go('Send reset link','Sending…')}${back}</form>`;
  else if(v==='reset')body=`${hero()}<form class="card stack" data-authform="reset" novalidate><h3 style="margin:0">Choose a new password</h3>${msg}${pw('pw','New password','new-password')}${pw('pw2','Confirm new password','new-password')}<p class="sub" style="margin:-6px 0 0">At least 8 characters, with letters and numbers.</p>${go('Save new password','Saving…')}</form>`;
- else body=`${hero(1)}<ul class="perks">${[['cam','Snap a photo','Estimate calories and macros'],['warn','Allergy alerts','Flags foods that may contain your allergens'],['cal','Your month at a glance','Streaks, goals and progress']].map(([i,a,b])=>`<li><span class="ic">${I(i)}</span><span><b>${a}</b><span class="sub">${b}</span></span></li>`).join('')}</ul><button class="link pvlink" data-act="preview">${I('eye')}See inside the app</button>${fileWarn}${msg}
+ else body=`${hero(1)}<ul class="perks">${[['cam','Snap a photo','Estimate calories and macros'],['warn','Allergy alerts','Flags foods that may contain your allergens'],['cal','Your month at a glance','Streaks, goals and progress']].map(([i,a,b])=>`<li><span class="ic">${I(i)}</span><span><b>${a}</b><span class="sub">${b}</span></span></li>`).join('')}</ul>${SB_ON?`<button class="btn sec bub" data-act="tryscan">${I('cam')}Try a free scan, no sign-up</button>`:''}<button class="link pvlink" data-act="preview">${I('eye')}See inside the app</button>${fileWarn}${msg}
   ${SB_ON?`<div class="stack" style="gap:10px">${CALORA_CONFIG.appleSignIn?`<button class="btn sso apple bub" data-auth="apple" ${dis}>${busy==='apple'?spin+'Opening Apple…':'Continue with Apple'}</button>`:''}${CALORA_CONFIG.googleSignIn?`<button class="btn sso google bub" data-auth="google" ${dis}>${busy==='google'?spin+'Opening Google…':'Continue with Google'}</button>`:''}<button class="btn pri bub" data-auth="signup" ${dis}>Create account</button><button class="btn sec bub" data-auth="signin" ${dis}>I already have an account</button>${promoStartHTML(dis)}</div><p class="note" style="text-align:center;margin:0">€7.99 a month or €49.99 a year, or try it free for 14 days. Prices include VAT.</p>`
   :`<div class="card stack"><b>Accounts aren't connected yet</b><p class="sub" style="margin:0">This copy of Calora isn't linked to its account service, so sign-in is off. You can still use Calora, and your data stays on this device.</p><button class="btn pri bub" data-auth="guest">Continue without an account</button></div>`}
   <p class="note" style="text-align:center;margin:0">${SB_ON?'Only you can see your data.':'Your data stays private on this device.'} By continuing, you agree to the <a href="?terms" class="link" style="font-weight:800">Terms</a> and <a href="?privacy" class="link" style="font-weight:800">Privacy Policy</a>.</p>
@@ -1398,6 +1404,47 @@ function xmHero(big,tbtn){return`<header class="xm-hero${big?' big':''}">${big?x
 function xmCount(){const n=new Date(),d=n.getDate();if(n.getMonth()!==11)return'';const k=25-d;
  const t=d<24?`${k} day${k>1?'s':''} to Christmas`:d===24?'Christmas Eve':d===25?'Merry Christmas':d===26?'Happy holidays':d===31?"New Year's Eve":`${32-d} days to the New Year`;
  return`<span class="xm-count">${I('flake')}${t}</span>`}
+// ---------- Free scan on the welcome screen: one meal estimate without an account (capped by supabase/try.sql) ----------
+let TRY={busy:false,items:null,err:'',photo:null,text:'',left:null,card:null};
+const trySum=it=>it.reduce((a,i)=>({kcal:a.kcal+i.kcal,p:a.p+i.p,c:a.c+i.c,f:a.f+i.f}),{kcal:0,p:0,c:0,f:0});
+function tryHTML(){const T=TRY;
+ if(T.busy)return shh('Try a free scan')+`<div class="card stack" role="status" style="text-align:center">${T.photo?`<img class="tryimg" src="${T.photo}" alt="">`:''}<span class="spin lg" style="margin:8px auto" aria-hidden="true"></span><p class="sub" style="margin:0">Calora AI is working out your meal…</p></div>`;
+ if(T.items){const t=trySum(T.items);return shh('Your meal')+`<div class="card stack">${T.photo?`<img class="tryimg" src="${T.photo}" alt="Your meal">`:''}
+  <p class="trytot"><b>${r(t.kcal)}</b> kcal<span class="sub">${r(t.p)} g protein · ${r(t.c)} g carbs · ${r(t.f)} g fat</span></p>
+  <ul class="tryitems">${T.items.map(i=>`<li><span>${esc(i.name)}</span><span>${r(i.kcal)} kcal</span></li>`).join('')}</ul>
+  <p class="note" style="margin:0">An estimate from Calora AI. In the app you can change any amount${T.left>0?`. ${T.left} free scan${T.left>1?'s':''} left today`:''}.</p></div>
+  <button class="btn pri bub" data-act="trysignup">Create an account to start logging</button>${T.card?`<button class="btn sec bub" data-act="tryshare">Share this</button>`:''}<p style="text-align:center;margin:0"><button class="link" data-act="tryagain">Try another meal</button></p>`}
+ return shh('Try a free scan')+`<div class="card stack"><p style="margin:0">Snap a meal or type what you ate, and Calora AI estimates the calories, protein, carbs and fat. No account needed.</p>
+  <label class="btn pri bub" for="tryfile" tabindex="0" role="button">${I('cam')}Take or choose a photo</label><input type="file" id="tryfile" accept="image/*" hidden>
+  <form class="stack" data-tryform novalidate><label class="f">Or type it<textarea name="t" maxlength="600" placeholder="e.g. 2 scrambled eggs and a slice of toast">${esc(T.text)}</textarea></label><button class="btn sec bub">Estimate</button></form>
+  ${T.err?`<div class="alert" role="alert">${I('warn',2.2)}<div>${esc(T.err)}</div></div>`:''}</div>`}
+// photo (a data: URL) or typed text → the same AI meal estimate customers get
+async function tryRun(body){TRY={...TRY,busy:true,err:'',items:null,card:null};renderSheet();trk('event',body.kind==='photo'?'try:photo':'try:text');let d;
+ try{const res=await sb.functions.invoke('assistant',{body});if(res.error)throw Object.assign(new Error('try'),{status:res.error.context?.status});d=res.data}
+ catch(e){TRY.busy=false;if(e.status===429)trk('event','try:limit');
+  TRY.err=e.status===429?"That's all the free scans for today. Create an account to keep going.":"Calora AI couldn't look at this just now. Try again in a moment.";return renderSheet()}
+ TRY.busy=false;TRY.left=d.left;TRY.items=(d.items||[]).map(aiItem);
+ if(!TRY.items.length){TRY.items=null;TRY.err=body.kind==='photo'?"Couldn't spot any food. Try another photo, or type it.":"Couldn't work out any food from that. Try adding more detail.";return renderSheet()}
+ trk('event','try:result');renderSheet();tryCard().then(f=>{TRY.card=f;if(sheetKind==='try'&&$('#sheet').open&&TRY.items)renderSheet()}).catch(()=>{})}
+async function tryPhoto(f){if(!f)return;const im=new Image(),u=URL.createObjectURL(f);im.src=u;try{await im.decode()}catch(e){TRY.err="That file isn't a photo Calora can read.";return renderSheet()}
+ const cv=(m,sq)=>{const c=document.createElement('canvas'),s=Math.min(im.width,im.height),k=Math.min(1,m/Math.max(im.width,im.height));
+  if(sq){c.width=c.height=m;c.getContext('2d').drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,m,m)}else{c.width=r(im.width*k);c.height=r(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height)}return c};
+ TRY.photo=cv(720,1).toDataURL('image/jpeg',.85);const image=cv(1024).toDataURL('image/jpeg',.82);URL.revokeObjectURL(u);tryRun({kind:'photo',image})}
+// the share image (1080×1350): the meal, its numbers and calora.you. Made ahead of the tap, because iPhones only share straight from a tap.
+async function tryCard(){const W=1080,H=1350,c=document.createElement('canvas'),x=c.getContext('2d'),t=trySum(TRY.items),F=(w,s)=>`${w} ${s}px ui-rounded,"SF Pro Rounded",system-ui,sans-serif`;c.width=W;c.height=H;
+ x.fillStyle='#F3F4FA';x.fillRect(0,0,W,H);const top=TRY.photo?700:420;
+ if(TRY.photo){const im=new Image(),sh=720*top/W;im.src=TRY.photo;await im.decode();x.drawImage(im,0,(720-sh)/2,720,sh,0,0,W,top)}
+ else{const g=x.createLinearGradient(0,0,W,top);g.addColorStop(0,'#4A66F0');g.addColorStop(1,'#2B49D8');x.fillStyle=g;x.fillRect(0,0,W,top)}
+ x.fillStyle='#fff';x.beginPath();x.roundRect(48,top-90,W-96,H-top+90-48,48);x.fill();
+ x.fillStyle='#0E1020';x.font=F(800,150);x.fillText(String(r(t.kcal)),96,top+90);const kw=x.measureText(String(r(t.kcal))).width;x.font=F(700,56);x.fillStyle='#5A5F73';x.fillText('kcal',110+kw,top+90);
+ [['Protein',t.p,'#E0479E'],['Carbs',t.c,'#E89400'],['Fat',t.f,'#9B5CFF']].forEach(([l,v,col],i)=>{const X=96+i*300;x.fillStyle=col;x.font=F(800,64);x.fillText(`${r(v)} g`,X,top+210);x.fillStyle='#5A5F73';x.font=F(600,36);x.fillText(l,X,top+260)});
+ x.fillStyle='#3A3F52';x.font=F(600,38);const names=TRY.items.map(i=>i.name).join(' · ');let s=names;while(x.measureText(s).width>W-192&&s.length>4)s=s.slice(0,-2);x.fillText(s===names?s:s.trimEnd()+'…',96,top+350);
+ x.fillStyle='#2B50F0';x.font=F(800,52);x.fillText('calora.you',96,H-110);x.fillStyle='#5A5F73';x.font=F(600,34);x.fillText('Snap a meal. Get calories and macros.',96,H-68);
+ const b=await new Promise(ok=>c.toBlob(ok,'image/png'));return new File([b],'calora-meal.png',{type:'image/png'})}
+async function tryShare(){const f=TRY.card;if(!f)return;trk('event','try:share');const text='Calories and macros from one photo: https://calora.you/?utm_source=share';
+ if(navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f],text})}catch(e){}return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('Image saved. Share it from your downloads.')}
+document.addEventListener('change',e=>{if(e.target.id==='tryfile'){const f=e.target.files[0];e.target.value='';tryPhoto(f)}});
 // ---------- owners: accounts in Supabase's admin_emails table (they manage Calora at /admin) ----------
 const isOwner=()=>!!USER?.admin; // owners (admin_emails) never pay: any future paywall must check this first, and the server must check is_admin()
 const lsGet=k=>{try{return localStorage.getItem(k)}catch(_){return null}};
@@ -1516,7 +1563,7 @@ function paintWater(){const w=$('.fw .water');if(!w)return render();const d=dayR
 let sheetOpener=null;
 function openSheet(kind){sheetKind=kind;renderSheet();const d=$('#sheet');d.style.translate='';if(!d.open){sheetOpener=focusKey(document.activeElement,'body');d.showModal()}}
 function closeSheet(){const d=$('#sheet');if(!d.open)return;d.classList.remove('drag');d.style.translate='';d.close()} // the exit slide is CSS (dialog:not([open]))
-function renderSheet(){const fk=focusKey(document.activeElement,'#sh');$('#sh').innerHTML='<div class="grab" aria-hidden="true"></div>'+({log:logHTML,edit:editHTML,label:labelHTML,recipe:recipeHTML,product:productHTML,welcome:welcomeHTML,goals:goalsHTML,confirm:confirmHTML,home:homeHTML,preview:previewHTML,delacct:delHTML,applegone:appleGoneHTML,chpw:chpwHTML,news:newsHTML,post:postHTML,support:supportHTML,ticket:ticketHTML,feedback:feedbackHTML})[sheetKind]();restoreFocus(fk);if(sheetKind==='preview')previewMount();const ms=$('#meal');if(ms&&sheetKind==='log')ms.onchange=()=>SH.meal=ms.value;const bn=$('#barnum');if(bn)bn.onkeydown=e=>{if(e.key==='Enter')lookupBarcode(bn.value)};const ta=$('#desc');if(ta)ta.oninput=()=>{SH.text=ta.value;const q=$('#quick');if(q)q.hidden=!!SH.text.trim();SH.savedMeal='';if(!AI){SH.ai=false;SH.fix=null;SH.items=SH.text.trim()?localParse(SH.text):null;$('#res').innerHTML=resHTML();const eb=$('[data-act=estimate]');if(eb)eb.disabled=!SH.text.trim()}}}
+function renderSheet(){const fk=focusKey(document.activeElement,'#sh');$('#sh').innerHTML='<div class="grab" aria-hidden="true"></div>'+({log:logHTML,edit:editHTML,label:labelHTML,recipe:recipeHTML,product:productHTML,welcome:welcomeHTML,goals:goalsHTML,confirm:confirmHTML,home:homeHTML,preview:previewHTML,delacct:delHTML,applegone:appleGoneHTML,chpw:chpwHTML,news:newsHTML,post:postHTML,support:supportHTML,ticket:ticketHTML,feedback:feedbackHTML,try:tryHTML,invite:inviteHTML})[sheetKind]();restoreFocus(fk);if(sheetKind==='preview')previewMount();const ms=$('#meal');if(ms&&sheetKind==='log')ms.onchange=()=>SH.meal=ms.value;const bn=$('#barnum');if(bn)bn.onkeydown=e=>{if(e.key==='Enter')lookupBarcode(bn.value)};const ta=$('#desc');if(ta)ta.oninput=()=>{SH.text=ta.value;const q=$('#quick');if(q)q.hidden=!!SH.text.trim();SH.savedMeal='';if(!AI){SH.ai=false;SH.fix=null;SH.items=SH.text.trim()?localParse(SH.text):null;$('#res').innerHTML=resHTML();const eb=$('[data-act=estimate]');if(eb)eb.disabled=!SH.text.trim()}}}
 const shh=t=>`<div class="shh"><span></span><h2 id="shtitle">${t}</h2><button class="tbtn bub" data-close aria-label="Close">${I('x',2.4)}</button></div>`;
 function logHTML(){if(SH.mode==='barcode'&&!barcodeOn())SH.mode='describe';const m=SH.mode;
  const seg=`<div class="seg" role="group" aria-label="How to log">${[['scan','Scan','cam'],['describe','Describe','text'],['manual','Manual','pen']].map(([k,l,ic])=>`<button class="bub" data-mode="${k}" aria-pressed="${k===m||(k==='scan'&&m==='barcode')}">${I(ic)}${l}</button>`).join('')}</div>`;
@@ -1558,6 +1605,12 @@ const confirmHTML=()=>shh(esc(CONF.title))+`<div class="card stack"><p style="ma
 function confirmSheet(c){CONF=c;openSheet('confirm')}
 function setGoalsFromProfile(wasCut){const p=S.profile,steady=wasCut===true||(p.goal==='lose'&&noCut(p));S.goals=calcGoals(p);S.goalsSet=true;save();render();
  toast(steady?(p.age<18?"Because you're under 18, your goals keep your weight steady. Talk to a doctor before trying to lose weight.":"Your goals keep your weight steady, because losing more wouldn't be healthy. Talk to a doctor first."):`Your daily goal: ${fmt(S.goals.kcal)} kcal and ${S.goals.p} g protein`)}
+// once each, as a card on Today that never gets in the way: after the 2nd logged food how to add Calora to the Home Screen, after the 5th an invite
+function tipHTML(){if(sel!==T)return'';const n=Object.values(S.days).reduce((a,d)=>a+d.items.length,0),home=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+ const k=n>=5&&!S.hintInvite?'invite':n>=2&&!S.hintHome&&!home?'home':'';if(!k)return'';
+ const [t,b]=k==='home'?['Add Calora to your Home Screen','Opens like an app · Tap to see how']:['Know someone who tracks food?','Send them Calora · Tap to share'];
+ return`<div class="ann card tip">${I(k==='home'?'home2':'send')}<button class="annb bub" data-tip="${k}"><b>${t}</b><small>${b}</small></button><button class="x bub" data-tipx="${k}" aria-label="Dismiss">${I('x',2.4)}</button></div>`}
+const inviteHTML=()=>shh('Know someone who tracks food?')+`<div class="card stack"><p style="margin:0">You've logged 5 foods with Calora. If a friend would like snapping their meals too, send them a link.</p><button class="btn pri bub" data-act="invite">Share Calora</button></div>`;
 const homeHTML=()=>{const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
  return shh('Add to Home Screen')+(standalone?'<p style="text-align:center">Calora is already running from your Home Screen.</p>':`${installEvt?`<button class="btn pri bub" data-act="install">Install Calora</button>`:''}
  <div class="card" style="margin-top:var(--gap)"><h3>iPhone and iPad</h3><ol class="steplist sub"><li>Open this page's link in Safari.</li><li>Tap the Share button.</li><li>Choose <b>Add to Home Screen</b>, then <b>Add</b>.</li></ol></div>
@@ -2077,13 +2130,16 @@ function trkFlush(){clearTimeout(TRK.t);TRK.t=0;if(isOwner())TRK.q=[]; // an own
  if(!TRK.q.length)return;const p_events=TRK.q.splice(0,100);
  fetch(CALORA_CONFIG.supabaseUrl+'/rest/v1/rpc/track',{method:'POST',keepalive:true,headers:{apikey:CALORA_CONFIG.supabaseKey,'content-type':'application/json'},body:JSON.stringify({p_events})}).catch(()=>{})}
 // called by render(): one view per screen change, and the first real screen also counts as a visit
-function trackView(scr){if(!scr||scr===TRK.last)return;TRK.last=scr;const app=APPTABS.has(scr);if(!TRK.visit){TRK.visit=true;trk('visit',scr,app)}trk('view',scr,app)}
+function trackView(scr){if(!scr||scr===TRK.last)return;TRK.last=scr;const app=APPTABS.has(scr);if(!TRK.visit){TRK.visit=true;trk('visit',scr,app);trk('event','src:'+TRK.src,app)}trk('view',scr,app)}
+// where this visit came from: the link's ?utm_source=, else the site that linked here, else direct (no ids, just the name)
+function trkSource(){const u=new URLSearchParams(location.search).get('utm_source');if(u)return trkClean(u);try{const h=new URL(document.referrer).hostname.replace(/^www\./,'');if(h&&h!==location.hostname)return trkClean(h)}catch(_){}return'direct'}
 function clickName(el){const d=el.dataset;for(const k of['act','auth','tab'])if(d[k])return k+':'+trkClean(d[k]);
  if(el.tagName==='A'){const h=el.getAttribute('href')||'',m=h.match(/^\?(\w+)/);return m?'link:'+trkClean(m[1]):/^mailto:/.test(h)?'link:email':/^\/admin/.test(h)?'link:admin':/^https?:/.test(h)?'link:'+trkClean(new URL(h).hostname):'link'}
  const k=Object.keys(d)[0];return k?'btn:'+trkClean(k):'btn'}
 const APPTABS=new Set(TABS.map(t=>t[0]));
 addEventListener('click',e=>{const el=e.target.closest?.('button,a');if(el&&!el.disabled&&TRK.last)trk('click',clickName(el),APPTABS.has(TRK.last))},true);
 addEventListener('visibilitychange',()=>{if(document.hidden)trkFlush()});addEventListener('pagehide',trkFlush);
+TRK.src=trkSource(); // read at load: sign-in tidies the address bar before the first screen is counted
 // ---------- events ----------
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.tab)return go(d.tab);
@@ -2116,6 +2172,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(d.say)return sendMsg(d.say);
  if(d.ask){go('coach');return sendMsg(d.ask)}
  if(d.idea)return addItems([mk(FOODS[+d.idea])]);
+ if(d.tip||d.tipx){const k=d.tip||d.tipx;S[k==='home'?'hintHome':'hintInvite']=true;save();render();if(d.tip)openSheet(k);return}
  if(d.cal){calSel=d.cal;return render()}
  if(d.open){sel=d.open;return go('today')}
  if(d.m){const f=D(calM+'-01');f.setMonth(f.getMonth()+ +d.m);calM=K(f).slice(0,7);return render()}
@@ -2133,6 +2190,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  case'newslist':openSheet('news');break;
  case'support':supErr='';openSheet('support');loadTickets();break;
  case'feedback':FB={r:0,msg:'',err:''};openSheet('feedback');break;
+ case'tryscan':case'tryagain':TRY={...TRY,items:null,err:'',photo:null,card:null};if(d.act==='tryscan')trk('event','try:open');openSheet('try');break;
+ case'tryshare':tryShare();break;
+ case'invite':{const url='https://calora.you/?utm_source=invite',text='I log my meals with Calora: snap a photo, get calories and macros.';closeSheet();
+  if(navigator.share)navigator.share({title:'Calora',text,url}).catch(()=>{});else navigator.clipboard?.writeText(url).then(()=>toast('Link copied. Paste it to a friend.'),()=>{});break}
+ case'trysignup':trk('event','try:signup');closeSheet();authAction('signup');break;
  case'ticket':openTicket(d.id);break;
  case'theme':S.theme=isDark()?'light':'dark';save();render();break;
  case'estimate':estimate();break;
@@ -2206,6 +2268,7 @@ document.addEventListener('input',e=>{const t=e.target;if(t.id==='promo'){PROMO.
  if(t.id&&t.id.startsWith('m-')){const it={name:$('#m-name').value,ingredients:$('#m-ing').value.split(',')};$('#malert').innerHTML=alertHTML(flags(it))}});
 document.addEventListener('submit',e=>{if(e.target.dataset.supform){e.preventDefault();return supSubmit(e.target)}
  if('fbform' in e.target.dataset){e.preventDefault();return fbSubmit(e.target)}
+ if('tryform' in e.target.dataset){e.preventDefault();const t=e.target.t.value.trim();TRY.text=t;if(t.length<2){TRY.err='Type what you ate first, e.g. "a bowl of pasta with pesto".';return renderSheet()}return tryRun({kind:'meal',ask:t})}
  if('promostart' in e.target.dataset){e.preventDefault();return promoStart()}
  if('consent' in e.target.dataset){e.preventDefault();const t=$('#c-terms').checked,h=$('#c-health').checked;
   if(t&&h){S.consent={v:1,at:new Date().toISOString()};cErr='';save();render();syncNav();return maybeOnboard()}
