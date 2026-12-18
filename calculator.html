@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; script-src 'sha256-VgM9+EEbNTtTgPpHCdNeVxpI6VZgwYgpAcG02oKMXvg='">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Free Calorie and Macro Calculator | Calora</title>
+<meta name="description" content="Work out your daily calories, protein, carbs and fat in seconds. Free, no sign-up, the same formula Calora uses.">
+<link rel="canonical" href="https://calora.you/calculator">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free Calorie and Macro Calculator | Calora">
+<meta property="og:description" content="Work out your daily calories, protein, carbs and fat in seconds. Free, no sign-up, the same formula Calora uses.">
+<meta property="og:url" content="https://calora.you/calculator">
+<meta property="og:site_name" content="Calora">
+<meta name="theme-color" content="#F3F4FA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#06070B" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHZpZXdCb3g9IjAgMCA2NCA2NCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB4PSIxIiB5PSIxIiB3aWR0aD0iNjIiIGhlaWdodD0iNjIiIHJ4PSIxNiIgZmlsbD0iI0Y0RjBFOSIvPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI2MiIgaGVpZ2h0PSI2MiIgcng9IjE2IiBmaWxsPSJub25lIi8+PHJlY3QgeD0iMS41IiB5PSIxLjUiIHdpZHRoPSI2MSIgaGVpZ2h0PSI2MSIgcng9IjE1LjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzAwMCIgc3Ryb2tlLW9wYWNpdHk9Ii4wNyIvPjxnIGZpbGw9IiMxNDE0MTQiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQuNSAwKSBza2V3WCgtNykiPjxyZWN0IHg9IjE3IiB5PSIzNCIgd2lkdGg9IjgiIGhlaWdodD0iMTUiIHJ4PSI0Ii8+PHJlY3QgeD0iMjguNSIgeT0iMjUiIHdpZHRoPSI4IiBoZWlnaHQ9IjI0IiByeD0iNCIvPjxyZWN0IHg9IjQwIiB5PSIxNSIgd2lkdGg9IjgiIGhlaWdodD0iMzQiIHJ4PSI0Ii8+PC9nPjwvc3ZnPg==">
+<link rel="stylesheet" href="/pages.css">
+</head>
+<body>
+<main>
+<header class="top"><a class="brand" href="/"><svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><rect x="1" y="1" width="62" height="62" rx="16" fill="#F4F0E9"/><rect x="1" y="1" width="62" height="62" rx="16" fill="url(#g-tile)"/><rect x="1.5" y="1.5" width="61" height="61" rx="15.5" fill="none" stroke="#000" stroke-opacity=".07"/><g fill="#141414" transform="translate(4.5 0) skewX(-7)"><rect x="17" y="34" width="8" height="15" rx="4"/><rect x="28.5" y="25" width="8" height="24" rx="4"/><rect x="40" y="15" width="8" height="34" rx="4"/></g></svg>Calora</a></header>
+<h1>Free calorie and macro calculator</h1>
+<p class="lead">Find out how many calories you burn in a day, and how much protein, carbs and fat fit your goal. It uses the Mifflin-St Jeor formula, the same one Calora uses to set your goals.</p>
+<form class="card" novalidate>
+<span class="f">Goal</span><div class="seg" role="radiogroup"><label><input type="radio" name="goal" value="lose">Lose weight</label><label><input type="radio" name="goal" value="maintain" checked>Maintain</label><label><input type="radio" name="goal" value="build">Build muscle</label></div>
+<span class="f">Sex</span><div class="seg" role="radiogroup"><label><input type="radio" name="sex" value="female" checked>Female</label><label><input type="radio" name="sex" value="male">Male</label></div>
+<div class="row"><label><span class="f">Age</span><input id="age" type="number" inputmode="numeric" min="13" max="100" value="30"></label>
+<label><span class="f">Height (cm)</span><input id="height" type="number" inputmode="numeric" min="120" max="230" value="170"></label>
+<label><span class="f">Weight (kg)</span><input id="weight" type="number" inputmode="decimal" min="30" max="300" step="0.1" value="70"></label></div>
+<label><span class="f">Activity</span><select id="act">
+<option value="sedentary">Little or no exercise</option><option value="light">Light: 1–3 days a week</option>
+<option value="moderate" selected>Moderate: 3–5 days a week</option><option value="very">Hard: 6–7 days a week</option>
+<option value="athlete">Very hard or physical job</option></select></label>
+<div class="res" aria-live="polite"><div id="out"><span class="f">Your daily target</span><div class="big" id="kcal">–</div><b>kcal a day</b>
+<p class="note" id="why"></p>
+<div class="macros"><div class="p"><small>PROTEIN</small><b id="pro">–</b></div><div class="c"><small>CARBS</small><b id="carb">–</b></div><div class="x"><small>FAT</small><b id="fat">–</b></div></div></div>
+<p class="note" id="bad" hidden>Enter an age from 13 to 100, a height from 120 to 230 cm and a weight from 30 to 300 kg.</p></div>
+</form>
+<p class="note">An estimate for healthy adults, not medical advice. Ask a doctor or dietitian if you are pregnant, have a medical condition or a history of disordered eating. The target never goes below 1,200 kcal for women or 1,500 kcal for men.</p>
+<div class="card cta"><b>Hit your target without the paperwork</b><p>Calora sets these goals for you, then you snap your meals and see what’s left for the day. 14-day free trial, then €7.99 a month or €49.99 a year.</p><a class="btn pri" href="https://calora.you/?utm_source=calculator&amp;utm_medium=tool&amp;utm_campaign=free_tool">Try Calora free for 14 days</a></div>
+<h2>Keep reading</h2><ul class="more"><li><a href="/blog/track-calories-eating-out/">How to track calories when eating out<span>Typical calories and macros for 21 restaurant dishes.</span></a></li><li><a href="/blog/calorie-tracking-without-weighing/">Calorie tracking without weighing your food<span>Hand portions, a spoon and a photo instead of a scale.</span></a></li></ul>
+<footer><a href="/">Calora</a><a href="/calculator">Calorie calculator</a><a href="/?privacy">Privacy</a><a href="/?terms">Terms</a></footer>
+</main>
+<script>const $=s=>document.querySelector(s),r=Math.round,ACT={sedentary:1.2,light:1.375,moderate:1.55,very:1.725,athlete:1.9};
+function calc(){const v=n=>+$('#'+n).value,p={sex:$('[name=sex]:checked').value,goal:$('[name=goal]:checked').value,age:v('age'),height:v('height'),weight:v('weight'),activity:$('#act').value};
+ const ok=p.age>=13&&p.age<=100&&p.height>=120&&p.height<=230&&p.weight>=30&&p.weight<=300;
+ $('#out').hidden=!ok;$('#bad').hidden=ok;if(!ok)return;
+ const noCut=p.age<18||p.weight/(p.height/100)**2<18.5,bmr=10*p.weight+6.25*p.height-5*p.age+(p.sex==='male'?5:-161);
+ let k=bmr*ACT[p.activity]+(p.goal==='lose'?(noCut?0:-500):p.goal==='build'?300:0);k=r(Math.max(k,p.sex==='male'?1500:1200)/10)*10;
+ const pr=r(p.weight*(p.goal==='build'?2:p.goal==='lose'?1.8:1.6)),f=r(k*.27/9),c=Math.max(0,r((k-pr*4-f*9)/4));
+ $('#kcal').textContent=k.toLocaleString('en');$('#pro').textContent=pr+' g';$('#carb').textContent=c+' g';$('#fat').textContent=f+' g';
+ $('#why').textContent=p.goal==='lose'&&noCut?'Under 18 or underweight: this keeps your weight steady instead of setting a deficit.':p.goal==='lose'?'About 500 kcal under what you burn, roughly 0.5 kg a week.':p.goal==='build'?'About 300 kcal over what you burn, for slow, lean gains.':'About what you burn in a day.'}
+document.querySelector('form').addEventListener('input',calc);document.querySelector('form').addEventListener('submit',e=>e.preventDefault());calc();</script>
+</body>
+</html>
