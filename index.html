@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-VF0ZlpyNpytSpDQStO0WrbO4ttJBESV5rcT/ulHbYzU=' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' blob: data: https://crsvvpklbpfdxndksogi.supabase.co https://cdn.jsdelivr.net https://huggingface.co https://*.huggingface.co https://*.hf.co https://world.openfoodfacts.org https://fastly.jsdelivr.net; font-src 'self' data:; media-src 'self' blob:; manifest-src 'self' data:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-nfRHRWc/zEjOf6REzCOYK9RRHigJsK865BFCKKOtPRA=' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' blob: data: https://crsvvpklbpfdxndksogi.supabase.co https://cdn.jsdelivr.net https://huggingface.co https://*.huggingface.co https://*.hf.co https://world.openfoodfacts.org https://fastly.jsdelivr.net; font-src 'self' data:; media-src 'self' blob:; manifest-src 'self' data:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Calora: calorie and macro tracker from a photo</title>
 <link rel="canonical" href="https://calora.you/">
@@ -1423,6 +1423,9 @@ function xmCount(){const n=new Date(),d=n.getDate();if(n.getMonth()!==11)return'
  return`<span class="xm-count">${I('flake')}${t}</span>`}
 // ---------- Free scan on the welcome screen: one meal estimate without an account (capped by supabase/try.sql) ----------
 let TRY={busy:false,items:null,err:'',photo:null,text:'',left:null,card:null};
+// calora.you/?try opens the free scan straight away (read now: initAuth strips the query string later)
+let TRY_LINK=new URLSearchParams(location.search).has('try');
+const tryOpen=()=>{TRY={...TRY,items:null,err:'',photo:null,card:null};trk('event','try:open');openSheet('try')};
 const trySum=it=>it.reduce((a,i)=>({kcal:a.kcal+i.kcal,p:a.p+i.p,c:a.c+i.c,f:a.f+i.f}),{kcal:0,p:0,c:0,f:0});
 function tryHTML(){const T=TRY;
  if(T.busy)return shh('Try a free scan')+`<div class="card stack" role="status" style="text-align:center">${T.photo?`<img class="tryimg" src="${T.photo}" alt="">`:''}<span class="spin lg" style="margin:8px auto" aria-hidden="true"></span><p class="sub" style="margin:0">Calora AI is working out your meal…</p></div>`;
@@ -1545,7 +1548,7 @@ function restoreFocus(k){if(!k||(document.activeElement&&document.activeElement!
 let fabIO=null;
 function updateFab(show){const f=$('#fab');f.hidden=!show;fabIO?.disconnect();if(!show)return;f.dataset.log=S.logMode||'describe';const a=$('.acts');
  if(!a)return f.classList.remove('away');fabIO=new IntersectionObserver(([en])=>f.classList.toggle('away',en.isIntersecting),{rootMargin:'0px 0px -96px 0px'});fabIO.observe(a)}
-function render(){applyTheme();const gate=!authReady||firstPull||A.view==='reset'||(!USER&&!(S.skipped&&!SB_ON)),ask=!gate&&S.consent?.v!==1,pay=!gate&&!ask&&needsPlan(),fk=focusKey(document.activeElement,'#app');$('#nav').hidden=gate||ask||pay;$('#about').hidden=!gate||A.view==='reset';$('#app').innerHTML=gate?V.signin():ask?V.consent():pay?V.plans():V[tab]();document.title=gate||ask?'Calora: calorie and macro tracker from a photo':({today:'Today',coach:'Assistant',calendar:'Diary',progress:'Insights',profile:'Profile'})[tab]+' — Calora';
+function render(){applyTheme();const gate=!authReady||firstPull||A.view==='reset'||(!USER&&!(S.skipped&&!SB_ON)),ask=!gate&&S.consent?.v!==1,pay=!gate&&!ask&&needsPlan(),fk=focusKey(document.activeElement,'#app');$('#nav').hidden=gate||ask||pay;$('#about').hidden=!gate||A.view==='reset';if(TRY_LINK&&gate&&authReady&&!USER&&A.view!=='reset'){TRY_LINK=false;setTimeout(tryOpen,0)}$('#app').innerHTML=gate?V.signin():ask?V.consent():pay?V.plans():V[tab]();document.title=gate||ask?'Calora: calorie and macro tracker from a photo':({today:'Today',coach:'Assistant',calendar:'Diary',progress:'Insights',profile:'Profile'})[tab]+' — Calora';
  restoreFocus(fk);updateFab(!gate&&!ask&&!pay&&tab==='today');
  requestAnimationFrame(()=>requestAnimationFrame(()=>{$$('.arc[data-d]').forEach(a=>{a.style.strokeDasharray=a.dataset.d;if(a.dataset.zero)a.style.opacity=0;lastD[a.dataset.k]=a.dataset.d});$$('.wave[data-h]').forEach(w=>{w.style.translate='0 '+(100-w.dataset.h)+'%';lastH=w.dataset.h})}));
  if(!gate&&!ask&&!pay){if(tab==='coach')scrollTo(0,document.body.scrollHeight);syncNav()}
@@ -2207,7 +2210,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  case'newslist':openSheet('news');break;
  case'support':supErr='';openSheet('support');loadTickets();break;
  case'feedback':FB={r:0,msg:'',err:''};openSheet('feedback');break;
- case'tryscan':case'tryagain':TRY={...TRY,items:null,err:'',photo:null,card:null};if(d.act==='tryscan')trk('event','try:open');openSheet('try');break;
+ case'tryscan':tryOpen();break;case'tryagain':TRY={...TRY,items:null,err:'',photo:null,card:null};openSheet('try');break;
  case'tryshare':tryShare();break;
  case'invite':{const url='https://calora.you/?utm_source=invite',text='I log my meals with Calora: snap a photo, get calories and macros.';closeSheet();
   if(navigator.share)navigator.share({title:'Calora',text,url}).catch(()=>{});else navigator.clipboard?.writeText(url).then(()=>toast('Link copied. Paste it to a friend.'),()=>{});break}
