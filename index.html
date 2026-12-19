@@ -2,9 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-+4Q1zg0R8OTVmjodiSmledRRYWOsBVpcYw4cSFXEiP4=' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' blob: data: https://crsvvpklbpfdxndksogi.supabase.co https://cdn.jsdelivr.net https://huggingface.co https://*.huggingface.co https://*.hf.co https://world.openfoodfacts.org https://fastly.jsdelivr.net; font-src 'self' data:; media-src 'self' blob:; manifest-src 'self' data:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-VF0ZlpyNpytSpDQStO0WrbO4ttJBESV5rcT/ulHbYzU=' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' blob: data: https://crsvvpklbpfdxndksogi.supabase.co https://cdn.jsdelivr.net https://huggingface.co https://*.huggingface.co https://*.hf.co https://world.openfoodfacts.org https://fastly.jsdelivr.net; font-src 'self' data:; media-src 'self' blob:; manifest-src 'self' data:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Today — Calora</title>
+<title>Calora: calorie and macro tracker from a photo</title>
+<link rel="canonical" href="https://calora.you/">
 <meta name="description" content="Snap a photo or describe your meal and Calora estimates its calories, protein, carbs and fat.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -444,6 +445,12 @@ main{container-type:inline-size}
 @keyframes xm-up{from{transform:translateY(10px);opacity:0;filter:blur(4px)}}
 @keyframes xm-sheen{0%,72%{translate:-120% 0}100%{translate:120% 0}}
 @media (prefers-reduced-motion:reduce){#xm-sky,#xm-sky::after,.xm-bulb,.xm-flake,.xm .signin .btn.pri::after,.xm-intro .xm-hero *{animation:none!important}}
+
+.about{max-width:560px;margin:0 auto;padding:8px 22px 56px;color:var(--ink2);font-size:15px;line-height:1.55}
+.about h1{font-size:22px;color:var(--ink);font-weight:800;letter-spacing:-.02em;margin:0 0 8px}
+.about h2{font-size:16px;color:var(--ink);font-weight:800;margin:20px 0 4px}
+.about ul{padding-left:20px;margin:0}.about li{margin:3px 0}.about a{color:var(--acc);font-weight:700}
+main:has(~#about:not([hidden])){padding-bottom:16px}
 </style>
 </head>
 <body>
@@ -634,6 +641,16 @@ main{container-type:inline-size}
 <p class="sub" style="margin-top:8px">SIA "Fitsypro" · Reg.&nbsp;No.&nbsp;40203120888 · VAT&nbsp;No.&nbsp;LV40203120888 · Alberta iela 1-17, Rīga, Latvia · <a href="mailto:calora.scan@gmail.com">calora.scan@gmail.com</a></p>
 </main></template>
 <main id="app"></main>
+<section id="about" class="about" aria-labelledby="about-h">
+<h1 id="about-h">Track calories and macros from a photo</h1>
+<p>Take a photo of your meal and Calora estimates its calories, protein, carbs and fat. It works for home cooking and restaurant food, right in your browser, with nothing to install.</p>
+<h2>What you can do</h2>
+<ul><li>Snap a photo and Calora recognises the food and estimates calories, protein, carbs and fat.</li><li>No photo? Type what you ate, like "two eggs and toast".</li><li>Scan the barcode or nutrition label on packaged food.</li><li>See where you stand against your goals on the Today screen.</li><li>Ask the assistant what to eat for the rest of the day.</li></ul>
+<h2>Price</h2>
+<p>14-day free trial, then €7.99 a month or €49.99 a year. Cancel before the trial ends and you're not charged.</p>
+<h2>Free tools and guides</h2>
+<ul><li><a href="/calculator">Free calorie and macro calculator</a></li><li><a href="/blog/track-calories-eating-out/">How to track calories when eating out</a></li><li><a href="/blog/calorie-tracking-without-weighing/">Calorie tracking without weighing your food</a></li><li><a href="https://calora.subscribepage.io">Free eating-out cheat sheet (PDF)</a></li></ul>
+</section>
 <button id="fab" class="fab bub away" hidden data-log="describe" data-fab><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Log food</button>
 <nav id="nav" class="glass" aria-label="Sections"></nav>
 <dialog id="sheet" aria-labelledby="shtitle"><input type="file" id="file" accept="image/*" hidden><input type="file" id="barfile" accept="image/*" capture="environment" hidden><input type="file" id="labelfile" accept="image/*" hidden><input type="file" id="prodfile" accept="image/*" capture="environment" hidden><div class="sh" id="sh" tabindex="-1" autofocus></div></dialog>
@@ -1528,7 +1545,7 @@ function restoreFocus(k){if(!k||(document.activeElement&&document.activeElement!
 let fabIO=null;
 function updateFab(show){const f=$('#fab');f.hidden=!show;fabIO?.disconnect();if(!show)return;f.dataset.log=S.logMode||'describe';const a=$('.acts');
  if(!a)return f.classList.remove('away');fabIO=new IntersectionObserver(([en])=>f.classList.toggle('away',en.isIntersecting),{rootMargin:'0px 0px -96px 0px'});fabIO.observe(a)}
-function render(){applyTheme();const gate=!authReady||firstPull||A.view==='reset'||(!USER&&!(S.skipped&&!SB_ON)),ask=!gate&&S.consent?.v!==1,pay=!gate&&!ask&&needsPlan(),fk=focusKey(document.activeElement,'#app');$('#nav').hidden=gate||ask||pay;$('#app').innerHTML=gate?V.signin():ask?V.consent():pay?V.plans():V[tab]();document.title=gate||ask?'Calora':({today:'Today',coach:'Assistant',calendar:'Diary',progress:'Insights',profile:'Profile'})[tab]+' — Calora';
+function render(){applyTheme();const gate=!authReady||firstPull||A.view==='reset'||(!USER&&!(S.skipped&&!SB_ON)),ask=!gate&&S.consent?.v!==1,pay=!gate&&!ask&&needsPlan(),fk=focusKey(document.activeElement,'#app');$('#nav').hidden=gate||ask||pay;$('#about').hidden=!gate||A.view==='reset';$('#app').innerHTML=gate?V.signin():ask?V.consent():pay?V.plans():V[tab]();document.title=gate||ask?'Calora: calorie and macro tracker from a photo':({today:'Today',coach:'Assistant',calendar:'Diary',progress:'Insights',profile:'Profile'})[tab]+' — Calora';
  restoreFocus(fk);updateFab(!gate&&!ask&&!pay&&tab==='today');
  requestAnimationFrame(()=>requestAnimationFrame(()=>{$$('.arc[data-d]').forEach(a=>{a.style.strokeDasharray=a.dataset.d;if(a.dataset.zero)a.style.opacity=0;lastD[a.dataset.k]=a.dataset.d});$$('.wave[data-h]').forEach(w=>{w.style.translate='0 '+(100-w.dataset.h)+'%';lastH=w.dataset.h})}));
  if(!gate&&!ask&&!pay){if(tab==='coach')scrollTo(0,document.body.scrollHeight);syncNav()}
